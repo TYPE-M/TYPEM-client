@@ -6,7 +6,7 @@ export type Fit = {
   percent: number;
 };
 
-/** 검사하지 않은 타입의 전공이면 null */
+/** 결과에 점수가 없는 전공이면 null. 서버는 2문항 이상 답한 전공의 점수만 준다. */
 export function findFit(
   result: TestResult | null,
   majorId: string,
@@ -34,4 +34,20 @@ export function pickMajorsToCompare(
   return candidates
     .filter(({ majorId }) => majorId !== major.majorId)
     .slice(0, COMPARE_COUNT);
+}
+
+/** 주소로 받은 두 전공. 없거나 잘못됐거나 같은 전공이면 어울리는 전공으로 채운다. */
+export function pickPair(
+  requestedIds: unknown[],
+  majors: MajorSummary[],
+  result: TestResult | null,
+): [MajorSummary, MajorSummary] | null {
+  const find = (id: unknown) => majors.find(({ majorId }) => majorId === id);
+  const requested = requestedIds.flatMap((id) => find(id) ?? []);
+  const first = requested[0] ?? find(result?.top[0].majorId) ?? majors[0];
+  if (!first) return null;
+  const second =
+    requested.find((major) => major !== first) ??
+    pickMajorsToCompare(first, majors, result)[0];
+  return second ? [first, second] : null;
 }

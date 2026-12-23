@@ -12,7 +12,10 @@ export const ROUTES = {
   results: "/results",
   result: (resultId: string) => `/results/${resultId}`,
   resultImage: (resultId: string) => `/results/${resultId}/image`,
+  resultMajors: (resultId: string) => `/results/${resultId}/majors`,
   major: (majorId: string) => `/majors/${majorId}`,
   majors: (track: Track) => `/majors?track=${track}`,
+  compareMajors: (firstId: string, secondId: string) =>
+    `/majors/compare?a=${firstId}&b=${secondId}`,
   roadmap: (majorId: string) => `/majors/${majorId}/roadmap`,
 };
