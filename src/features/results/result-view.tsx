@@ -6,7 +6,6 @@ import { Faq } from "@/components/ui/faq";
 import { Icon } from "@/components/ui/icon";
 import { Tabs } from "@/components/ui/tabs";
 import { Tag } from "@/components/ui/tag";
-import { MAJOR_WORKS } from "@/features/majors/major-works";
 import { TRACK_TAGLINES } from "@/features/majors/tracks";
 import { ResourceLink } from "@/features/roadmap/resource-link";
 import { getRoadmap } from "@/lib/api/majors";
@@ -48,7 +47,11 @@ export function ResultView({ result, major }: ResultWithMajor) {
           {
             title: "하는 일",
             content: (
-              <Panel>{MAJOR_WORKS[major.majorId] ?? major.description}</Panel>
+              <Panel>
+                <p className="whitespace-pre-line">
+                  {major.detail ?? major.description}
+                </p>
+              </Panel>
             ),
           },
           {
