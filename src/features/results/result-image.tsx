@@ -87,17 +87,17 @@ export async function createResultImage({
             {major.description}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <div style={{ fontSize: 14, color: "#4a566b" }}>핵심 기술</div>
+            <div style={{ color: "#4a566b" }}>핵심 기술</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {major.coreSkills.map((skill) => (
                 <div
                   key={skill}
                   style={{
                     ...PILL,
-                    padding: "4px 12px",
+                    padding: "4px 14px",
                     background: "#f3f7fb",
                     color: "#4a566b",
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: 500,
                   }}
                 >
@@ -112,11 +112,12 @@ export async function createResultImage({
               style={{
                 display: "flex",
                 flexDirection: "column",
+                fontSize: 18,
                 color: "#4a566b",
               }}
             >
               {`“${major.seniorAdvice}”`.split(/\r?\n/).map((line, index) => (
-                <div key={index} style={{ minHeight: 23 }}>
+                <div key={index} style={{ minHeight: 26 }}>
                   {line}
                 </div>
               ))}
