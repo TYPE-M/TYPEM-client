@@ -11,6 +11,7 @@ import {
   startTest,
 } from "@/lib/api/tests";
 import type { AnswerValue, TestState, Track } from "@/lib/api/types";
+import { rememberResult } from "@/features/results/last-result";
 import { REPEATED_PARAM, ROUTES } from "@/lib/routes";
 import { forgetTest, readTestId, rememberTest } from "./active-test";
 
@@ -52,6 +53,7 @@ export async function finishTestAction(
     return;
   }
   await forgetTest();
+  await rememberResult(resultId);
   // 쿠키만 지우고 돌아가면 검사 화면이 다시 그려지면서 새 검사가 시작된다.
   const query = repeatedAnswers ? `?${REPEATED_PARAM}=1` : "";
   redirect(ROUTES.result(resultId) + query, RedirectType.replace);

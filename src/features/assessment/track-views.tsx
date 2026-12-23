@@ -5,10 +5,9 @@ import {
   TRACK_DESCRIPTIONS,
   TRACK_NAMES,
   TRACK_TAGLINES,
+  TRACKS,
 } from "@/features/majors/tracks";
 import type { Track } from "@/lib/api/types";
-
-const TRACKS: Track[] = ["GENERAL", "SKILL"];
 
 /** 성향 분석이 끝나고 세부 분석으로 넘어가기 전 화면 */
 export function TrackResult({

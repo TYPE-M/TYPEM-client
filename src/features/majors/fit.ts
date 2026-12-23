@@ -1,0 +1,37 @@
+import type { MajorSummary, TestResult } from "@/lib/api/types";
+
+export type Fit = {
+  /** 1부터 시작한다. */
+  rank: number;
+  percent: number;
+};
+
+/** 검사하지 않은 타입의 전공이면 null */
+export function findFit(
+  result: TestResult | null,
+  majorId: string,
+): Fit | null {
+  // 서버가 적합도가 높은 순서로 준다.
+  const index = result?.scores.findIndex((score) => score.majorId === majorId);
+  if (!result || index === undefined || index < 0) return null;
+  return { rank: index + 1, percent: result.scores[index].fit };
+}
+
+const COMPARE_COUNT = 2;
+
+/** 추천받은 다른 전공을 먼저 고르고, 검사 결과가 없으면 같은 타입에서 고른다. */
+export function pickMajorsToCompare(
+  major: MajorSummary,
+  majors: MajorSummary[],
+  result: TestResult | null,
+): MajorSummary[] {
+  const recommended = (result?.top ?? []).flatMap(
+    ({ majorId }) => majors.find((other) => other.majorId === majorId) ?? [],
+  );
+  const candidates = recommended.length
+    ? recommended
+    : majors.filter(({ track }) => track === major.track);
+  return candidates
+    .filter(({ majorId }) => majorId !== major.majorId)
+    .slice(0, COMPARE_COUNT);
+}
