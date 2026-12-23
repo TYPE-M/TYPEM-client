@@ -1,14 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
-
 const TONES = {
   warning: "border-warning bg-warning text-warning",
   success: "border-success bg-success text-success",
   danger: "border-danger bg-danger text-danger",
 };
-
-const VISIBLE_MS = 6000;
 
 export type ToastMessage = {
   tone: keyof typeof TONES;
@@ -16,7 +12,7 @@ export type ToastMessage = {
   description: string;
 };
 
-/** 잠시 보였다가 사라지는 알림. 아래에 있는 버튼을 가리지 않도록 클릭을 받지 않는다. */
+/** 오른쪽에서 나와 3초 동안 보였다가 다시 오른쪽으로 들어가는 알림. 아래에 있는 버튼을 가리지 않도록 클릭을 받지 않는다. */
 export function Toast({
   message,
   onClose,
@@ -24,12 +20,6 @@ export function Toast({
   message: ToastMessage | null;
   onClose: () => void;
 }) {
-  useEffect(() => {
-    if (!message) return;
-    const timer = setTimeout(onClose, VISIBLE_MS);
-    return () => clearTimeout(timer);
-  }, [message, onClose]);
-
   return (
     <div
       role="status"
@@ -37,7 +27,10 @@ export function Toast({
     >
       {message && (
         <div
-          className={`flex flex-col gap-1 rounded-md border px-6 py-5 shadow-raised ${TONES[message.tone]}`}
+          // 다른 알림으로 바뀌면 처음부터 다시 움직인다.
+          key={message.title}
+          onAnimationEnd={onClose}
+          className={`flex animate-toast flex-col gap-1 rounded-md border px-6 py-5 shadow-raised motion-reduce:animate-toast-fade ${TONES[message.tone]}`}
         >
           <p className="text-title-m">{message.title}</p>
           <p className="text-caption-m text-body">{message.description}</p>
