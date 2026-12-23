@@ -22,6 +22,8 @@ export const ROUTES = {
   resume: "/resume",
   results: "/results",
   result: (resultId: string) => `/results/${resultId}`,
+  /** 결과를 공유받은 사람이 보는 화면 */
+  share: (resultId: string) => `/share/${resultId}`,
   resultImage: (resultId: string) => `/results/${resultId}/image`,
   resultMajors: (resultId: string) => `/results/${resultId}/majors`,
   major: (majorId: string) => `/majors/${majorId}`,

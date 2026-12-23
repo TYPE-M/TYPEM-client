@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { LoadFailed } from "@/components/ui/load-failed";
 import { loadResult } from "@/features/results/load-result";
 import { getResultName } from "@/features/results/result-name";
+import { ResultSkeleton } from "@/features/results/result-skeleton";
 import { ResultView } from "@/features/results/result-view";
 import { getResult } from "@/lib/api/results";
 
@@ -41,20 +42,4 @@ async function Result({ params }: Pick<Props, "params">) {
   }
   if (!data) notFound();
   return <ResultView {...data} />;
-}
-
-function ResultSkeleton() {
-  return (
-    <div
-      role="status"
-      aria-label="결과를 불러오는 중"
-      className="flex animate-pulse flex-col gap-8 motion-reduce:animate-none"
-    >
-      <div className="h-28.25 max-w-105 rounded-lg bg-disabled" />
-      <div className="grid gap-6 xl:grid-cols-2">
-        <div className="h-84.5 rounded-lg bg-disabled" />
-        <div className="h-84.5 rounded-lg bg-disabled" />
-      </div>
-    </div>
-  );
 }
