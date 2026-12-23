@@ -73,7 +73,7 @@ export function ResultView({ result, major }: ResultWithMajor) {
       />
       <div className="flex flex-wrap justify-end gap-3">
         <Link
-          href={ROUTES.major(major.majorId)}
+          href={ROUTES.resultMajors(result.resultId)}
           className={buttonStyles("secondary", "m")}
         >
           전공 더 알아보기
