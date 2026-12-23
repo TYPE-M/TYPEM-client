@@ -71,7 +71,7 @@ async function ResultsMenu() {
       href={ROUTES.results}
       icon="chart"
       label="내 검사 결과"
-      count={String(viewer.resultCount)}
+      count={String(viewer.results.length)}
     />
   );
 }

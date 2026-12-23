@@ -20,7 +20,7 @@ export async function forgetLastResult() {
 /** 내 결과 중 가장 최근 것. 로그인하지 않았으면 이 브라우저에서 마지막으로 끝낸 검사 결과. 없으면 null */
 export const getLastResult = cache(async (): Promise<TestResult | null> => {
   const savedId = (await cookies()).get(RESULT_COOKIE)?.value;
-  const resultId = (await getViewer())?.latestResultId ?? savedId;
+  const resultId = (await getViewer())?.results[0]?.resultId ?? savedId;
   if (!resultId) return null;
   // 미리 불러올 때는 요청하지 않고, 실제로 화면을 열 때까지 기다린다.
   await connection();
