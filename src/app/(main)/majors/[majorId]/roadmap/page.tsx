@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { Icon } from "@/components/ui/icon";
+import { LoadFailed } from "@/components/ui/load-failed";
+import { loadMajor } from "@/features/majors/load-majors";
+import {
+  loadCheckedItemIds,
+  loadRoadmap,
+} from "@/features/roadmap/load-roadmap";
+import { MAJOR_NOTICES } from "@/features/roadmap/major-notices";
+import { RoadmapChecklist } from "@/features/roadmap/roadmap-checklist";
+
+type Props = PageProps<"/majors/[majorId]/roadmap">;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { majorId } = await params;
+  const major = await loadMajor(majorId);
+  return {
+    title: major && major !== "failed" ? `${major.name} 로드맵` : "로드맵",
+  };
+}
+
+export default function RoadmapPage({ params }: Props) {
+  return (
+    <Suspense fallback={<div className="min-h-dvh" />}>
+      <RoadmapContent params={params} />
+    </Suspense>
+  );
+}
+
+async function RoadmapContent({ params }: Pick<Props, "params">) {
+  const { majorId } = await params;
+  const [major, roadmap, savedIds] = await Promise.all([
+    loadMajor(majorId),
+    loadRoadmap(majorId),
+    loadCheckedItemIds(majorId),
+  ]);
+  if (major === "failed" || roadmap === "failed" || savedIds === "failed") {
+    return <LoadFailed title="로드맵을 불러오지 못했어요" />;
+  }
+  if (!major || !roadmap) notFound();
+  const notice = MAJOR_NOTICES[majorId];
+  return (
+    <div className="flex flex-col gap-8">
+      <header className="flex flex-col gap-1.5">
+        <h1 className="text-heading-3 sm:text-heading-2">
+          {major.name} 로드맵
+        </h1>
+        <p className="text-body-s text-body sm:text-body-l">
+          한 단계씩 따라가며 끝낸 항목을 체크해 보세요.
+        </p>
+      </header>
+      {notice && (
+        <p className="flex gap-3 rounded-md border border-warning bg-warning px-5 py-4 text-body-m">
+          <Icon name="info" className="mt-0.5 text-warning" />
+          {notice}
+        </p>
+      )}
+      {roadmap.stages.length > 0 ? (
+        <RoadmapChecklist
+          name={major.name}
+          roadmap={roadmap}
+          savedIds={savedIds}
+        />
+      ) : (
+        <p className="text-body-m text-body">아직 로드맵이 없어요.</p>
+      )}
+    </div>
+  );
+}

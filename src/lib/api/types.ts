@@ -1,0 +1,83 @@
+// TYPEM-server의 응답 DTO와 같은 모양을 유지한다.
+
+export type Track = "GENERAL" | "SKILL";
+
+export type MajorSummary = {
+  majorId: string;
+  name: string;
+  track: Track;
+  description: string | null;
+};
+
+export type MajorDetail = MajorSummary & {
+  /** 하는 일 */
+  detail: string | null;
+  coreSkills: string[];
+  seniorAdvice: string | null;
+};
+
+export type RoadmapItem = {
+  itemId: string;
+  text: string;
+  resource: { title: string; url: string } | null;
+};
+
+export type Roadmap = {
+  majorId: string;
+  totalCount: number;
+  stages: { stage: number; title: string; items: RoadmapItem[] }[];
+};
+
+/** 1: 매우 아니다, 2: 아니다, 3: 보통, 4: 그렇다, 5: 매우 그렇다 */
+export type AnswerValue = 1 | 2 | 3 | 4 | 5;
+
+/** TYPE: 성향 분석, MAJOR: 세부 분석 */
+export type TestPhase = "TYPE" | "MAJOR";
+
+export type TestQuestion = { id: number; text: string; source: "BANK" | "AI" };
+
+/** 시작과 답 저장 응답에는 testId, typeResult, finished 중 일부가 없다. */
+export type TestState = {
+  testId?: string;
+  phase: TestPhase;
+  /** TYPE 단계는 total, MAJOR 단계는 min과 max를 준다. */
+  progress: { answered: number; total?: number; min?: number; max?: number };
+  /** 동점이라 타입을 골라야 하거나 검사가 끝났으면 null이다. */
+  question: TestQuestion | null;
+  /** 동점이고 아직 고르지 않았으면 type이 null이다. */
+  typeResult?: { type: Track | null; tie: boolean } | null;
+  finished?: boolean;
+};
+
+export type TestResult = {
+  resultId: string;
+  type: Track;
+  top: { majorId: string; name: string; fit: number }[];
+  scores: { majorId: string; fit: number }[];
+  reason: string;
+  createdAt: string;
+};
+
+export type Tokens = { accessToken: string; refreshToken: string };
+
+/** DataGSM에 정보가 없는 계정은 name이, 학생이 아니면 grade가 null이다. */
+export type MyInfo = { name: string | null; grade: number | null };
+
+export type MyResult = Pick<
+  TestResult,
+  "resultId" | "type" | "top" | "createdAt"
+>;
+
+export type MyRoadmap = {
+  majorId: string;
+  name: string;
+  doneCount: number;
+  totalCount: number;
+};
+
+export type ErrorResponse = {
+  status: number;
+  code: string;
+  message: string;
+  errors: { field: string; reason: string }[];
+};
