@@ -1,14 +1,29 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { getActiveTest } from "@/features/assessment/active-test";
+import { LoadFailed } from "@/features/assessment/load-failed";
 import { ResumeCard } from "@/features/home/home-cards";
 import { HomeView } from "@/features/home/home-view";
-import { getViewer } from "@/lib/auth/viewer";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = { title: "검사 이어하기" };
 
-export default async function ResumePage() {
-  const viewer = await getViewer();
-  if (!viewer?.testProgress) redirect(ROUTES.home);
-  return <HomeView card={<ResumeCard progress={viewer.testProgress} />} />;
+export default function ResumePage() {
+  return (
+    <HomeView
+      card={
+        <Suspense fallback={<div className="h-[106px]" />}>
+          <Resume />
+        </Suspense>
+      }
+    />
+  );
+}
+
+async function Resume() {
+  const active = await getActiveTest();
+  if (active === "failed") return <LoadFailed />;
+  if (!active) redirect(ROUTES.home);
+  return <ResumeCard state={active.state} />;
 }

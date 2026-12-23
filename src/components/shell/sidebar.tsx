@@ -1,6 +1,8 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
+import { getActiveTest } from "@/features/assessment/active-test";
+import { getProgress } from "@/features/assessment/progress";
 import { MajorTree, MajorTreeSkeleton } from "@/features/majors/major-tree";
 import type { Progress, Viewer } from "@/lib/auth/viewer";
 import { ROUTES } from "@/lib/routes";
@@ -13,7 +15,15 @@ export function Sidebar({ viewer }: { viewer: Viewer | null }) {
     <SidebarFrame>
       <nav aria-label="주 메뉴" className="flex flex-col gap-1.5">
         <SectionTitle>검사</SectionTitle>
-        {viewer ? <StudentMenu viewer={viewer} /> : <GuestMenu />}
+        <MenuLink
+          href={viewer ? ROUTES.home : ROUTES.test}
+          icon="play"
+          label="검사 시작하기"
+        />
+        <Suspense>
+          <ResumeMenu />
+        </Suspense>
+        {viewer && <StudentMenu viewer={viewer} />}
         <Divider />
         <SectionTitle>전공 도감</SectionTitle>
         <Suspense fallback={<MajorTreeSkeleton />}>
@@ -28,23 +38,23 @@ export function Sidebar({ viewer }: { viewer: Viewer | null }) {
   );
 }
 
-function GuestMenu() {
-  return <MenuLink href={ROUTES.test} icon="play" label="검사 시작하기" />;
+async function ResumeMenu() {
+  const active = await getActiveTest();
+  if (!active || active === "failed") return null;
+  return (
+    <MenuLink
+      href={ROUTES.resume}
+      icon="test"
+      label="검사 이어하기"
+      count={formatProgress(getProgress(active.state))}
+    />
+  );
 }
 
 function StudentMenu({ viewer }: { viewer: Viewer }) {
-  const { testProgress, resultCount, roadmap } = viewer;
+  const { resultCount, roadmap } = viewer;
   return (
     <>
-      <MenuLink href={ROUTES.home} icon="play" label="검사 시작하기" />
-      {testProgress && (
-        <MenuLink
-          href={ROUTES.resume}
-          icon="test"
-          label="검사 이어하기"
-          count={formatProgress(testProgress)}
-        />
-      )}
       <MenuLink
         href={ROUTES.results}
         icon="chart"
