@@ -17,3 +17,11 @@ export async function getMyResults(accessToken: string): Promise<MyResult[]> {
   );
   return results;
 }
+
+/** 결과와 함께 그 검사도 지운다. 공유한 링크도 열리지 않는다. */
+export function deleteMyResult(accessToken: string, resultId: string) {
+  return apiFetch<void>(`/users/me/results/${encodeURIComponent(resultId)}`, {
+    method: "DELETE",
+    headers: bearer(accessToken),
+  });
+}
