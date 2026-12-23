@@ -56,6 +56,16 @@ export type TestResult = {
   createdAt: string;
 };
 
+export type Tokens = { accessToken: string; refreshToken: string };
+
+/** DataGSM에 정보가 없는 계정은 name이, 학생이 아니면 grade가 null이다. */
+export type MyInfo = { name: string | null; grade: number | null };
+
+export type MyResult = Pick<
+  TestResult,
+  "resultId" | "type" | "top" | "createdAt"
+>;
+
 export type ErrorResponse = {
   status: number;
   code: string;
