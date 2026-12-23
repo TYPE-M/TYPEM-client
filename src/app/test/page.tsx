@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Window, WindowContent } from "@/components/shell/window";
 import { startTestAction } from "@/features/assessment/actions";
 import { getActiveTest } from "@/features/assessment/active-test";
-import { LoadFailed } from "@/features/assessment/load-failed";
+import { LoadFailed } from "@/components/ui/load-failed";
 import { TestRunner } from "@/features/assessment/test-runner";
 import { TestSkeleton, WaitingView } from "@/features/assessment/waiting-view";
 
@@ -31,7 +31,8 @@ async function Test({
   const { restart } = await searchParams;
   const active = restart ? null : await getActiveTest();
   // 여기서 새 검사를 시작하면 풀던 검사를 잃는다.
-  if (active === "failed") return <LoadFailed />;
+  if (active === "failed")
+    return <LoadFailed title="풀던 검사를 불러오지 못했어요" />;
   if (!active) {
     return (
       <WaitingView
