@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { LoginLink } from "@/features/auth/login-link";
 import { getProgress } from "@/features/assessment/progress";
 import type { TestState } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
@@ -42,9 +43,9 @@ export function LoginCard() {
           검사 결과와 로드맵 기록이 저장돼요.
         </p>
       </div>
-      <Link href={ROUTES.login} className={buttonStyles("datagsm", "l")}>
+      <LoginLink className={buttonStyles("datagsm", "l")}>
         DataGSM으로 로그인
-      </Link>
+      </LoginLink>
     </section>
   );
 }
