@@ -38,6 +38,7 @@
   --border-color-default: #d7e1ec;
   --border-color-strong: #99acbf;
   --border-color-brand: #003b7a;
+  --border-color-recommended: #7dace8;
   --border-color-warning: #e0ab1c;
   --border-color-danger: #dc2626;
   --border-color-success: #15803d;
@@ -122,6 +123,9 @@
     rgb(250 251 253 / 0.96),
     rgb(230 233 237 / 0.92)
   );
+  --background-image-rank-card-1: linear-gradient(#cee0f9, #e8f1fd);
+  --background-image-rank-card-2: linear-gradient(#deeafb, #f1f7fe);
+  --background-image-rank-card-3: linear-gradient(#ecf3fc, #f9fbff);
   --background-image-modal: linear-gradient(
     rgb(255 255 255 / 0.9),
     rgb(236 244 254 / 0.74)
