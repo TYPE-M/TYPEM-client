@@ -2,7 +2,6 @@ import { Suspense, type ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { getActiveTest } from "@/features/assessment/active-test";
 import { getProgress, type Progress } from "@/features/assessment/progress";
-import { logoutAction } from "@/features/auth/actions";
 import { LoginLink } from "@/features/auth/login-link";
 import { MajorTree, MajorTreeSkeleton } from "@/features/majors/major-tree";
 import { getViewer } from "@/lib/auth/viewer";
@@ -71,7 +70,7 @@ async function ResultsMenu() {
       href={ROUTES.results}
       icon="chart"
       label="내 검사 결과"
-      count={String(viewer.resultCount)}
+      count={String(viewer.results.length)}
     />
   );
 }
@@ -87,22 +86,12 @@ async function Profile() {
   }
   const { name, grade } = viewer;
   return (
-    <>
-      <div className={PROFILE}>
-        <ProfileContent
-          title={name ?? "이름 없음"}
-          description={grade ? `${grade}학년` : "학교 계정"}
-        />
-      </div>
-      <form action={logoutAction} className="ml-auto">
-        <button
-          type="submit"
-          className="rounded-sm px-2 py-1.5 text-caption-m text-body hover:bg-subtle"
-        >
-          로그아웃
-        </button>
-      </form>
-    </>
+    <div className={PROFILE}>
+      <ProfileContent
+        title={name ?? "이름 없음"}
+        description={grade ? `${grade}학년` : "학교 계정"}
+      />
+    </div>
   );
 }
 

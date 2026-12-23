@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { buttonStyles } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 
 export function GuideDialog() {
@@ -19,15 +20,7 @@ export function GuideDialog() {
       >
         <Icon name="info" />
       </button>
-      <dialog
-        ref={dialogRef}
-        aria-labelledby="guide-title"
-        onClick={(event) => {
-          // 안쪽 여백은 아래 div가 채우므로, dialog가 직접 눌리면 바깥을 누른 것이다.
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
-        className="m-auto w-[560px] max-w-[calc(100vw-32px)] rounded-xl border border-white/95 bg-modal text-title shadow-modal backdrop:bg-white/45 backdrop:backdrop-blur-[8px]"
-      >
+      <Dialog ref={dialogRef} titleId="guide-title" className="w-[560px]">
         <div className="flex flex-col gap-6 p-6 sm:p-10">
           <h2 id="guide-title" className="text-heading-2 text-brand">
             이용 안내
@@ -70,7 +63,7 @@ export function GuideDialog() {
             닫기
           </button>
         </div>
-      </dialog>
+      </Dialog>
     </>
   );
 }
