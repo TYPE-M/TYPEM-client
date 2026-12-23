@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Window, WindowContent } from "@/components/shell/window";
+import { Window } from "@/components/shell/window";
+import { WindowContent } from "@/components/shell/window-content";
 import { startTestAction } from "@/features/assessment/actions";
 import { getActiveTest } from "@/features/assessment/active-test";
 import { LoadFailed } from "@/components/ui/load-failed";
