@@ -11,12 +11,12 @@ import { TRACK_TAGLINES } from "@/features/majors/tracks";
 import { getRoadmap } from "@/lib/api/majors";
 import type { MajorDetail, TestResult } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
+import { FitList } from "./fit-list";
 import type { ResultWithMajor } from "./load-result";
 import { ResultActions } from "./result-actions";
 
 const CARD =
   "flex flex-col rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
-const RANK_COLORS = ["bg-rank-1", "bg-rank-2", "bg-rank-3"];
 
 export function ResultView({ result, major }: ResultWithMajor) {
   return (
@@ -120,27 +120,7 @@ function FitCard({ top }: Pick<TestResult, "top">) {
       <h2 id="fit-title" className="text-title-m">
         전공 적합도 TOP 3
       </h2>
-      <ol className="flex flex-col gap-[22px]">
-        {top.map(({ majorId, name, fit }, index) => (
-          <li key={majorId} className="flex flex-col gap-2.5">
-            <p className="flex justify-between gap-4">
-              <span>
-                {index + 1}순위 · {name}
-              </span>
-              <span className="text-label-m">{fit}%</span>
-            </p>
-            <div
-              aria-hidden
-              className="h-3 overflow-hidden rounded-full bg-track shadow-inset"
-            >
-              <div
-                className={`h-full rounded-full ${RANK_COLORS[index]}`}
-                style={{ width: `${fit}%` }}
-              />
-            </div>
-          </li>
-        ))}
-      </ol>
+      <FitList top={top} className="flex flex-col gap-[22px]" />
       <p className="text-caption-m text-body">
         ※ 1순위와 2, 3순위의 점수 차이가 크지 않다면, 해당 전공들도 함께
         고려해보세요.
