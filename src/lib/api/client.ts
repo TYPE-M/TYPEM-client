@@ -24,7 +24,25 @@ export async function apiFetch<T>(
 
   const response = await fetch(`${baseUrl}${API_PREFIX}${path}`, init);
   if (!response.ok) throw await toApiError(response);
+  if (response.status === 204) return undefined as T;
   return response.json();
+}
+
+export function post<T>(
+  path: string,
+  body: object = {},
+  headers?: Record<string, string>,
+): Promise<T> {
+  return apiFetch<T>(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body: JSON.stringify(body),
+  });
+}
+
+/** 로그인한 사용자로 요청할 때 붙이는 헤더 */
+export function bearer(accessToken: string) {
+  return { Authorization: `Bearer ${accessToken}` };
 }
 
 /** 프록시가 준 HTML처럼 공통 에러 형식이 아닌 응답도 ApiError로 바꾼다. */

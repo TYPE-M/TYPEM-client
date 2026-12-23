@@ -1,12 +1,13 @@
 import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { ApiError } from "@/lib/api/client";
 import { getTest } from "@/lib/api/tests";
 import type { TestState } from "@/lib/api/types";
+import { cookieOptions, DAY } from "@/lib/cookies";
 
 const TEST_COOKIE = "typem_test";
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 
 export type ActiveTest = { testId: string; state: TestState };
 
@@ -16,6 +17,8 @@ export const getActiveTest = cache(
     // 미리 렌더링할 때 cookies()가 던지는 신호를 잡지 않도록 try 밖에서 읽는다.
     const testId = await readTestId();
     if (!testId) return null;
+    // 미리 불러올 때는 요청하지 않고, 실제로 화면을 열 때까지 기다린다.
+    await connection();
     try {
       return { testId, state: await getTest(testId) };
     } catch (error) {
@@ -31,12 +34,7 @@ export async function readTestId(): Promise<string | undefined> {
 }
 
 export async function rememberTest(testId: string) {
-  (await cookies()).set(TEST_COOKIE, testId, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    maxAge: COOKIE_MAX_AGE,
-  });
+  (await cookies()).set(TEST_COOKIE, testId, cookieOptions(30 * DAY));
 }
 
 export async function forgetTest() {
