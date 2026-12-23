@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { Icon } from "@/components/ui/icon";
 import { LoadFailed } from "@/components/ui/load-failed";
 import { loadMajor } from "@/features/majors/load-majors";
 import {
   loadCheckedItemIds,
   loadRoadmap,
 } from "@/features/roadmap/load-roadmap";
+import { MAJOR_NOTICES } from "@/features/roadmap/major-notices";
 import { RoadmapChecklist } from "@/features/roadmap/roadmap-checklist";
 
 type Props = PageProps<"/majors/[majorId]/roadmap">;
@@ -38,6 +40,7 @@ async function RoadmapContent({ params }: Pick<Props, "params">) {
     return <LoadFailed title="로드맵을 불러오지 못했어요" />;
   }
   if (!major || !roadmap) notFound();
+  const notice = MAJOR_NOTICES[majorId];
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1.5">
@@ -48,6 +51,12 @@ async function RoadmapContent({ params }: Pick<Props, "params">) {
           한 단계씩 따라가며 끝낸 항목을 체크해 보세요.
         </p>
       </header>
+      {notice && (
+        <p className="flex gap-3 rounded-md border border-warning bg-warning px-5 py-4 text-body-m">
+          <Icon name="info" className="mt-0.5 text-warning" />
+          {notice}
+        </p>
+      )}
       {roadmap.stages.length > 0 ? (
         <RoadmapChecklist
           name={major.name}
