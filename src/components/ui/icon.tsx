@@ -1,5 +1,6 @@
 const ICONS = {
   "arrow-right": "M4 12H20M13 19L20 12L13 5",
+  "arrow-left": "M20 12H4M11 19L4 12L11 5",
   plus: "M12 5V19M5 12H19",
   minus: "M5 12H19",
   close: "M6 6L18 18M18 6L6 18",
@@ -15,7 +16,13 @@ const ICONS = {
 export type IconName = keyof typeof ICONS;
 
 // Figma에서 선 끝이 각진 아이콘이다. 나머지는 둥글다.
-const SQUARE_ICONS: IconName[] = ["arrow-right", "plus", "minus", "close"];
+const SQUARE_ICONS: IconName[] = [
+  "arrow-right",
+  "arrow-left",
+  "plus",
+  "minus",
+  "close",
+];
 
 export function Icon({
   name,
