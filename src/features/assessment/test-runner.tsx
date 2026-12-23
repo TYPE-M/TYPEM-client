@@ -1,6 +1,11 @@
 "use client";
 
-import { useState, useSyncExternalStore, useTransition } from "react";
+import {
+  useCallback,
+  useState,
+  useSyncExternalStore,
+  useTransition,
+} from "react";
 import type { AnswerValue, TestState, Track } from "@/lib/api/types";
 import {
   chooseTrackAction,
@@ -10,6 +15,7 @@ import {
 import {
   findNext,
   findPrevious,
+  hasRepeatedAnswers,
   recordAnswer,
   type AnsweredQuestion,
 } from "./history";
@@ -43,6 +49,11 @@ export function TestRunner({
   const [trackResultSeen, setTrackResultSeen] = useState(false);
   const [failed, setFailed] = useState(false);
   const [pending, startTransition] = useTransition();
+
+  const finish = useCallback(
+    () => finishTestAction(hasRepeatedAnswers(getHistory(testId))),
+    [testId],
+  );
 
   const { phase, progress, question, typeResult } = state;
   const number = revisited?.number ?? progress.answered + 1;
@@ -101,7 +112,7 @@ export function TestRunner({
       <WaitingView
         message="결과를 정리하고 있어요"
         failedMessage="결과를 만들지 못했어요"
-        action={finishTestAction}
+        action={finish}
       />
     );
   }

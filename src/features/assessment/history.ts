@@ -12,6 +12,21 @@ export type AnsweredQuestion = {
 
 export type History = readonly AnsweredQuestion[];
 
+/** 같은 답을 이만큼 연속으로 고르면 결과가 부정확할 수 있다고 알린다. */
+const REPEAT_LIMIT = 10;
+
+export function hasRepeatedAnswers(history: History): boolean {
+  const answers = [
+    ...history.filter(({ phase }) => phase === "TYPE"),
+    ...history.filter(({ phase }) => phase === "MAJOR"),
+  ].map(({ answer }) => answer);
+  let streak = 0;
+  return answers.some((answer, index) => {
+    streak = answer === answers[index - 1] ? streak + 1 : 1;
+    return streak >= REPEAT_LIMIT;
+  });
+}
+
 /** 이미 답한 문항이면 답만 바꾼다. */
 export function recordAnswer(
   history: History,

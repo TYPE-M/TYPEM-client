@@ -11,7 +11,7 @@ import {
   startTest,
 } from "@/lib/api/tests";
 import type { AnswerValue, TestState, Track } from "@/lib/api/types";
-import { ROUTES } from "@/lib/routes";
+import { REPEATED_PARAM, ROUTES } from "@/lib/routes";
 import { forgetTest, readTestId, rememberTest } from "./active-test";
 
 /** 성공하면 검사 화면으로 이동하고, 실패했을 때만 돌아온다. */
@@ -41,7 +41,9 @@ export async function chooseTrackAction(
 }
 
 /** 성공하면 결과 화면으로 이동하고, 실패했을 때만 돌아온다. */
-export async function finishTestAction(): Promise<void> {
+export async function finishTestAction(
+  repeatedAnswers: boolean,
+): Promise<void> {
   let resultId: string;
   try {
     ({ resultId } = await completeTest(await requireTestId()));
@@ -51,7 +53,8 @@ export async function finishTestAction(): Promise<void> {
   }
   await forgetTest();
   // 쿠키만 지우고 돌아가면 검사 화면이 다시 그려지면서 새 검사가 시작된다.
-  redirect(ROUTES.result(resultId), RedirectType.replace);
+  const query = repeatedAnswers ? `?${REPEATED_PARAM}=1` : "";
+  redirect(ROUTES.result(resultId) + query, RedirectType.replace);
 }
 
 /** 새 상태를 준다. 저장하지 못했으면 null */
