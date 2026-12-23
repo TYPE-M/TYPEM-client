@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { ImageResponse } from "next/og";
 import { readPretendard } from "@/lib/pretendard";
 import type { ResultWithMajor } from "./load-result";
+import { getResultName } from "./result-name";
 
 const SIZE = { width: 1484, height: 640 };
 const RANK_COLORS = ["#003b7a", "#7fa5d0", "#b5cce6"];
@@ -74,7 +75,7 @@ export async function createResultImage({
             최종 추천 결과
           </div>
           <div style={{ fontSize: 55, fontWeight: 500, lineHeight: 1.2 }}>
-            {major.name}
+            {getResultName(major.majorId, major.name)}
           </div>
         </div>
         <div style={{ fontSize: 22, fontWeight: 500, color: "#003b7a" }}>
@@ -132,7 +133,7 @@ export async function createResultImage({
               style={{ display: "flex", flexDirection: "column", gap: 10 }}
             >
               <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <div>{`${index + 1}순위 · ${name}`}</div>
+                <div>{`${index + 1}순위 · ${getResultName(majorId, name)}`}</div>
                 <div style={{ fontWeight: 500 }}>{`${fit}%`}</div>
               </div>
               <div style={{ ...PILL, height: 12, background: "#f3f7fb" }}>
