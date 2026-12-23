@@ -34,7 +34,7 @@ npm run dev
 
 ### DataGSM 로그인
 
-로그인하려면 돌아올 주소 `http://localhost:3000/login/callback`을 DataGSM에 등록하고, TYPEM-server의 `DATAGSM_REDIRECT_URI`에도 같은 주소를 넣어야 합니다. 배포한 주소는 `https://배포한-주소/login/callback`입니다.
+로그인하려면 돌아올 주소 `http://localhost:3000/auth/callback`을 DataGSM에 등록하고, TYPEM-server의 `DATAGSM_REDIRECT_URI`에도 같은 주소를 넣어야 합니다. 배포한 주소는 `https://배포한-주소/auth/callback`입니다.
 
 ## 폴더 구조
 

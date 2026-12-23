@@ -66,6 +66,13 @@ export type MyResult = Pick<
   "resultId" | "type" | "top" | "createdAt"
 >;
 
+export type MyRoadmap = {
+  majorId: string;
+  name: string;
+  doneCount: number;
+  totalCount: number;
+};
+
 export type ErrorResponse = {
   status: number;
   code: string;

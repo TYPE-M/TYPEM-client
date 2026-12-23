@@ -8,6 +8,7 @@ import { Tabs } from "@/components/ui/tabs";
 import { Tag } from "@/components/ui/tag";
 import { MAJOR_WORKS } from "@/features/majors/major-works";
 import { TRACK_TAGLINES } from "@/features/majors/tracks";
+import { ResourceLink } from "@/features/roadmap/resource-link";
 import { getRoadmap } from "@/lib/api/majors";
 import type { MajorDetail, TestResult } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
@@ -153,17 +154,7 @@ async function RoadmapPanel({ majorId }: { majorId: string }) {
                     className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-default py-4 last:border-b-0"
                   >
                     {text}
-                    {resource && (
-                      <a
-                        href={resource.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`추천 자료: ${resource.title} (새 창)`}
-                        className="text-caption-m text-brand hover:underline"
-                      >
-                        추천 자료
-                      </a>
-                    )}
+                    {resource && <ResourceLink resource={resource} />}
                   </li>
                 ))}
               </ul>

@@ -39,6 +39,13 @@ export function MajorDetailView({ major }: { major: MajorDetail }) {
             </blockquote>
           </Section>
         )}
+        <Link
+          href={ROUTES.roadmap(major.majorId)}
+          className={`self-end ${buttonStyles("primary", "l")}`}
+        >
+          로드맵 보기
+          <Icon name="arrow-right" />
+        </Link>
       </article>
       <aside className="flex flex-col gap-6 xl:w-[420px] xl:shrink-0">
         <Suspense>

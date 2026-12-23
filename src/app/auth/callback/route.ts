@@ -12,12 +12,12 @@ import { ROUTES } from "@/lib/routes";
 /** DataGSM에서 로그인을 마치거나 취소하면 돌아오는 주소. DataGSM에 등록되어 있다. */
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
-  const startedHere = await takeLoginState(params.get("state"));
+  const returnTo = await takeLoginState(params.get("state"));
   if (params.get("error") === "access_denied") {
     redirect(ROUTES.loginFailed("cancelled"));
   }
   const code = params.get("code");
-  if (!startedHere || !code) redirect(ROUTES.loginFailed("error"));
+  if (!returnTo || !code) redirect(ROUTES.loginFailed("error"));
 
   const tokens = await login(code, await readFinishedTests()).catch((error) => {
     console.error("로그인하지 못했습니다.", error);
@@ -26,5 +26,5 @@ export async function GET(request: NextRequest) {
   if (!tokens) redirect(ROUTES.loginFailed("error"));
   await saveSession(tokens);
   await forgetFinishedTests();
-  redirect(ROUTES.home);
+  redirect(returnTo);
 }

@@ -9,6 +9,7 @@ const ICONS = {
   "chevron-down": "M5 9L12 16L19 9",
   plus: "M12 5V19M5 12H19",
   minus: "M5 12H19",
+  check: "M5 12L9.5 16.5L19 7",
   close: "M6 6L18 18M18 6L6 18",
   test: "M8 5.5H5V20H19V5.5H16M9 13L11 15L15 11M8 4H16V7H8V4Z",
   map: "M6 4V20M6 5H17L14.5 9L17 13H6",
