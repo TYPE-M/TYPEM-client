@@ -1,8 +1,21 @@
 import type { ReactNode } from "react";
 
-export function Tag({ children }: { children: ReactNode }) {
+const SIZES = {
+  s: "px-3 py-1 text-caption-s",
+  m: "px-3.5 py-1 text-label-s",
+};
+
+export function Tag({
+  size = "s",
+  children,
+}: {
+  size?: keyof typeof SIZES;
+  children: ReactNode;
+}) {
   return (
-    <span className="rounded-full bg-tag px-3 py-1 text-caption-s text-body shadow-inset">
+    <span
+      className={`rounded-full bg-tag text-body shadow-inset ${SIZES[size]}`}
+    >
       {children}
     </span>
   );

@@ -45,7 +45,7 @@ export function GuideDialog() {
             </button>
           </GuideRow>
           {showCredits && (
-            <p className="text-caption-m text-body">
+            <p className="text-body-s text-body">
               FrontEnd 9기 김지유 선배님, Backend 9기 김수빈 선배님, DevOps 9기
               박채은 선배님, IOS 9기 김준표 선배님, UI/UX 8기 모태환 선배님,
               게임 개발 9기 박시온 선배님, Flutter/모바일앱개발 9기 류수연
