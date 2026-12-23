@@ -6,6 +6,7 @@ import {
   useSyncExternalStore,
   useTransition,
 } from "react";
+import { Toast, type ToastMessage } from "@/components/ui/toast";
 import type { AnswerValue, TestState, Track } from "@/lib/api/types";
 import {
   chooseTrackAction,
@@ -33,6 +34,12 @@ import { WaitingView } from "./waiting-view";
 /** 저장이 빨라도 누른 답의 색이 보이도록 다음 문항으로 넘어가기 전에 두는 시간 */
 const SELECTED_MS = 300;
 
+const SAVE_FAILED: ToastMessage = {
+  tone: "danger",
+  title: "저장하지 못했어요",
+  description: "잠시 후 다시 눌러주세요.",
+};
+
 export function TestRunner({
   testId,
   initialState,
@@ -50,7 +57,8 @@ export function TestRunner({
   const [revisited, setRevisited] = useState<AnsweredQuestion | null>(null);
   const [sentAnswer, setSentAnswer] = useState<AnswerValue | null>(null);
   const [trackResultSeen, setTrackResultSeen] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
+  const closeToast = useCallback(() => setToast(null), []);
   const [pending, startTransition] = useTransition();
 
   const finish = useCallback(
@@ -100,14 +108,14 @@ export function TestRunner({
     action: () => Promise<TestState | null>,
     onSaved: (next: TestState) => void,
   ) {
-    setFailed(false);
+    setToast(null);
     startTransition(async () => {
       const next = await action().catch(() => null);
       // await 뒤의 상태 변경은 다시 transition으로 감싸야 한 번에 반영된다.
       startTransition(() => {
         setSentAnswer(null);
         if (!next) {
-          setFailed(true);
+          setToast(SAVE_FAILED);
           return;
         }
         setState(next);
@@ -154,11 +162,7 @@ export function TestRunner({
       ) : (
         <TrackChoice disabled={pending} onChoose={choose} />
       )}
-      {failed && (
-        <p role="alert" className="text-center text-body-m text-danger">
-          저장하지 못했어요. 잠시 후 다시 눌러주세요.
-        </p>
-      )}
+      <Toast message={toast} onClose={closeToast} />
     </>
   );
 }

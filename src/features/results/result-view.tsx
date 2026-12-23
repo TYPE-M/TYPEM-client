@@ -1,37 +1,34 @@
-import { Suspense, type ReactNode } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import { StepBadge } from "@/components/ui/badge";
 import { buttonStyles } from "@/components/ui/button";
 import { Faq } from "@/components/ui/faq";
 import { Icon } from "@/components/ui/icon";
+import { Panel } from "@/components/ui/panel";
 import { Tabs } from "@/components/ui/tabs";
-import { Tag } from "@/components/ui/tag";
+import { AboutMajor } from "@/features/majors/about-major";
 import { TRACK_TAGLINES } from "@/features/majors/tracks";
 import { ResourceLink } from "@/features/roadmap/resource-link";
 import { getRoadmap } from "@/lib/api/majors";
-import type { MajorDetail, TestResult } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
-import { FitList } from "./fit-list";
 import type { ResultWithMajor } from "./load-result";
 import { ResultActions } from "./result-actions";
-
-const CARD =
-  "flex flex-col rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
+import { getResultName } from "./result-name";
+import { ResultSummary } from "./result-summary";
+import { ResultTitle } from "./result-title";
 
 export function ResultView({ result, major }: ResultWithMajor) {
+  const majorName = getResultName(major.majorId, major.name);
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-6 xl:flex-row xl:items-end xl:gap-3">
         <div className="flex flex-1 flex-col items-start gap-3.5">
           <StepBadge>최종 추천 결과</StepBadge>
-          <h1 className="text-heading-2 sm:text-heading-1">{major.name}</h1>
+          <ResultTitle>{majorName}</ResultTitle>
         </div>
-        <ResultActions resultId={result.resultId} majorName={major.name} />
+        <ResultActions resultId={result.resultId} majorName={majorName} />
       </header>
-      <div className="grid gap-6 xl:grid-cols-2">
-        <MajorCard major={major} />
-        <FitCard top={result.top} />
-      </div>
+      <ResultSummary result={result} major={major} />
       <Tabs
         label="추천 결과 자세히 보기"
         tabs={[
@@ -48,9 +45,7 @@ export function ResultView({ result, major }: ResultWithMajor) {
             title: "하는 일",
             content: (
               <Panel>
-                <p className="whitespace-pre-line">
-                  {major.detail ?? major.description}
-                </p>
+                <AboutMajor major={major} />
               </Panel>
             ),
           },
@@ -92,47 +87,6 @@ export function ResultView({ result, major }: ResultWithMajor) {
   );
 }
 
-function MajorCard({ major }: { major: MajorDetail }) {
-  return (
-    <section
-      aria-label="추천 전공"
-      className={`${CARD} justify-between gap-4.5`}
-    >
-      <p className="text-title-m">{major.description}</p>
-      <div className="flex flex-col gap-2.5">
-        <h2 className="text-body-s text-body">핵심 기술</h2>
-        <ul className="flex flex-wrap gap-2">
-          {major.coreSkills.map((skill) => (
-            <li key={skill} className="flex">
-              <Tag size="m">{skill}</Tag>
-            </li>
-          ))}
-        </ul>
-      </div>
-      {major.seniorAdvice && (
-        <blockquote className="text-body-m whitespace-pre-line text-body">
-          &ldquo;{major.seniorAdvice}&rdquo;
-        </blockquote>
-      )}
-    </section>
-  );
-}
-
-function FitCard({ top }: Pick<TestResult, "top">) {
-  return (
-    <section aria-labelledby="fit-title" className={`${CARD} gap-5.5`}>
-      <h2 id="fit-title" className="text-title-m">
-        전공 적합도 TOP 3
-      </h2>
-      <FitList top={top} className="flex flex-col gap-5.5" />
-      <p className="text-caption-m text-body">
-        ※ 1순위와 2, 3순위의 점수 차이가 크지 않다면, 해당 전공들도 함께
-        고려해보세요.
-      </p>
-    </section>
-  );
-}
-
 async function RoadmapPanel({ majorId }: { majorId: string }) {
   const roadmap = await getRoadmap(majorId).catch((error) => {
     console.error("로드맵을 불러오지 못했습니다.", error);
@@ -166,13 +120,5 @@ async function RoadmapPanel({ majorId }: { majorId: string }) {
         ))}
       </ol>
     </Panel>
-  );
-}
-
-function Panel({ children }: { children: ReactNode }) {
-  return (
-    <div className="rounded-lg border border-default bg-surface px-6 py-6 text-body-m sm:px-8 sm:py-7">
-      {children}
-    </div>
   );
 }

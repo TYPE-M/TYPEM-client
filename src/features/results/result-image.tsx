@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { ImageResponse } from "next/og";
 import { readPretendard } from "@/lib/pretendard";
 import type { ResultWithMajor } from "./load-result";
+import { getResultName } from "./result-name";
 
 const SIZE = { width: 1484, height: 640 };
 const RANK_COLORS = ["#003b7a", "#7fa5d0", "#b5cce6"];
@@ -74,7 +75,7 @@ export async function createResultImage({
             최종 추천 결과
           </div>
           <div style={{ fontSize: 55, fontWeight: 500, lineHeight: 1.2 }}>
-            {major.name}
+            {getResultName(major.majorId, major.name)}
           </div>
         </div>
         <div style={{ fontSize: 22, fontWeight: 500, color: "#003b7a" }}>
@@ -87,17 +88,17 @@ export async function createResultImage({
             {major.description}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <div style={{ fontSize: 14, color: "#4a566b" }}>핵심 기술</div>
+            <div style={{ color: "#4a566b" }}>핵심 기술</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {major.coreSkills.map((skill) => (
                 <div
                   key={skill}
                   style={{
                     ...PILL,
-                    padding: "4px 12px",
+                    padding: "4px 14px",
                     background: "#f3f7fb",
                     color: "#4a566b",
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: 500,
                   }}
                 >
@@ -107,8 +108,20 @@ export async function createResultImage({
             </div>
           </div>
           {major.seniorAdvice && (
-            <div style={{ color: "#4a566b", whiteSpace: "pre-wrap" }}>
-              {`“${major.seniorAdvice}”`}
+            // ImageResponse는 keep-all과 함께 쓰면 줄바꿈 문자를 무시해서 줄마다 나눈다.
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                fontSize: 18,
+                color: "#4a566b",
+              }}
+            >
+              {`“${major.seniorAdvice}”`.split(/\r?\n/).map((line, index) => (
+                <div key={index} style={{ minHeight: 26 }}>
+                  {line}
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -120,7 +133,7 @@ export async function createResultImage({
               style={{ display: "flex", flexDirection: "column", gap: 10 }}
             >
               <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <div>{`${index + 1}순위 · ${name}`}</div>
+                <div>{`${index + 1}순위 · ${getResultName(majorId, name)}`}</div>
                 <div style={{ fontWeight: 500 }}>{`${fit}%`}</div>
               </div>
               <div style={{ ...PILL, height: 12, background: "#f3f7fb" }}>

@@ -21,7 +21,7 @@ const COPIED: ToastMessage = {
 const COPY_FAILED: ToastMessage = {
   tone: "danger",
   title: "링크를 복사하지 못했어요",
-  description: "주소창의 주소를 직접 복사해 주세요.",
+  description: "브라우저에서 복사를 허용한 뒤 다시 눌러 주세요.",
 };
 const SAVE_FAILED: ToastMessage = {
   tone: "danger",
@@ -49,7 +49,9 @@ export function ResultActions({
 
   async function share() {
     try {
-      await navigator.clipboard.writeText(window.location.origin + pathname);
+      await navigator.clipboard.writeText(
+        window.location.origin + ROUTES.share(resultId),
+      );
       setToast(COPIED);
     } catch {
       setToast(COPY_FAILED);
