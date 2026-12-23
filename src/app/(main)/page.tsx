@@ -9,7 +9,7 @@ export default function HomePage() {
     <>
       <HomeView
         card={
-          <Suspense fallback={<div className="h-[180px]" />}>
+          <Suspense fallback={<div className="h-45" />}>
             <MainCard />
           </Suspense>
         }

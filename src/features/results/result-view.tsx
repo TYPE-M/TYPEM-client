@@ -96,7 +96,7 @@ function MajorCard({ major }: { major: MajorDetail }) {
   return (
     <section
       aria-label="추천 전공"
-      className={`${CARD} justify-between gap-[18px]`}
+      className={`${CARD} justify-between gap-4.5`}
     >
       <p className="text-title-m">{major.description}</p>
       <div className="flex flex-col gap-2.5">
@@ -120,11 +120,11 @@ function MajorCard({ major }: { major: MajorDetail }) {
 
 function FitCard({ top }: Pick<TestResult, "top">) {
   return (
-    <section aria-labelledby="fit-title" className={`${CARD} gap-[22px]`}>
+    <section aria-labelledby="fit-title" className={`${CARD} gap-5.5`}>
       <h2 id="fit-title" className="text-title-m">
         전공 적합도 TOP 3
       </h2>
-      <FitList top={top} className="flex flex-col gap-[22px]" />
+      <FitList top={top} className="flex flex-col gap-5.5" />
       <p className="text-caption-m text-body">
         ※ 1순위와 2, 3순위의 점수 차이가 크지 않다면, 해당 전공들도 함께
         고려해보세요.

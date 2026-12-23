@@ -50,7 +50,7 @@ export function MajorDetailView({ major }: { major: MajorDetail }) {
           <Icon name="arrow-right" />
         </Link>
       </article>
-      <aside className="flex flex-col gap-6 xl:w-[420px] xl:shrink-0">
+      <aside className="flex flex-col gap-6 xl:w-105 xl:shrink-0">
         <Suspense>
           <FitCard majorId={major.majorId} />
           <CompareCard major={major} />

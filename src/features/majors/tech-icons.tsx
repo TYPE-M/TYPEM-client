@@ -39,7 +39,13 @@ export function TechIcons({ skills }: { skills: string[] }) {
           key={file}
           className="rounded-md bg-surface shadow-raised inset-ring inset-ring-[#d7e1ec]"
         >
-          <Image src={`/tech/${file}.svg`} alt="" width={56} height={56} />
+          <Image
+            src={`/tech/${file}.svg`}
+            alt=""
+            width={56}
+            height={56}
+            className="size-14"
+          />
         </span>
       ))}
     </div>

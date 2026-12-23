@@ -52,7 +52,7 @@ async function ResultMajors({ params }: Pick<Props, "params">) {
       >
         <FitList
           top={result.top}
-          className="grid gap-x-12 gap-y-[22px] xl:grid-cols-3"
+          className="grid gap-x-12 gap-y-5.5 xl:grid-cols-3"
         />
       </section>
       <div className="grid gap-6 lg:grid-cols-2 2xl:grid-cols-3">

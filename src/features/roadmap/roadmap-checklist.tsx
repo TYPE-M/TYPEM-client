@@ -120,7 +120,7 @@ function ChecklistItem({
 }) {
   return (
     <li className="flex items-center gap-4 border-b border-default">
-      <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 py-[15.5px]">
+      <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 py-[0.96875rem]">
         <span className="relative flex shrink-0">
           <input
             type="checkbox"
