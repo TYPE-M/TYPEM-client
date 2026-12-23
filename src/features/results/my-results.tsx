@@ -11,6 +11,7 @@ import { ROUTES } from "@/lib/routes";
 import { deleteResultAction } from "./actions";
 import { DeleteDialog } from "./delete-dialog";
 import { formatDate } from "./format-date";
+import { getResultName } from "./result-name";
 
 const DELETE_FAILED: ToastMessage = {
   tone: "danger",
@@ -87,7 +88,7 @@ function ResultItem({
   onDelete: () => void;
 }) {
   const date = formatDate(createdAt);
-  const majorName = top[0].name;
+  const majorName = getResultName(top[0].majorId, top[0].name);
   return (
     <li className="relative flex items-center gap-6 border-b border-default py-5">
       {/* 링크의 after가 줄 전체를 덮어서, 휴지통 말고는 어디를 눌러도 결과로 간다. */}

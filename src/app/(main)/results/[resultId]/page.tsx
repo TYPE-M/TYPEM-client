@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { LoadFailed } from "@/components/ui/load-failed";
 import { loadResult } from "@/features/results/load-result";
+import { getResultName } from "@/features/results/result-name";
 import { ResultView } from "@/features/results/result-view";
 import { getResult } from "@/lib/api/results";
 
@@ -14,7 +15,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await connection();
   const result = await getResult(resultId).catch(() => null);
   return {
-    title: result ? `${result.top[0].name} 추천 결과` : "검사 결과",
+    title: result
+      ? `${getResultName(result.top[0].majorId, result.top[0].name)} 추천 결과`
+      : "검사 결과",
     // 링크를 받은 사람만 보는 화면이라 검색에 나오지 않게 한다.
     robots: { index: false },
   };

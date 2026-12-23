@@ -14,19 +14,21 @@ import { ROUTES } from "@/lib/routes";
 import { FitList } from "./fit-list";
 import type { ResultWithMajor } from "./load-result";
 import { ResultActions } from "./result-actions";
+import { getResultName } from "./result-name";
 
 const CARD =
   "flex flex-col rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
 
 export function ResultView({ result, major }: ResultWithMajor) {
+  const majorName = getResultName(major.majorId, major.name);
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-6 xl:flex-row xl:items-end xl:gap-3">
         <div className="flex flex-1 flex-col items-start gap-3.5">
           <StepBadge>최종 추천 결과</StepBadge>
-          <h1 className="text-heading-2 sm:text-heading-1">{major.name}</h1>
+          <h1 className="text-heading-2 sm:text-heading-1">{majorName}</h1>
         </div>
-        <ResultActions resultId={result.resultId} majorName={major.name} />
+        <ResultActions resultId={result.resultId} majorName={majorName} />
       </header>
       <div className="grid gap-6 xl:grid-cols-2">
         <MajorCard major={major} />
