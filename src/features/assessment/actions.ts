@@ -11,9 +11,11 @@ import {
   startTest,
 } from "@/lib/api/tests";
 import type { AnswerValue, TestState, Track } from "@/lib/api/types";
+import { readAccessToken } from "@/lib/auth/session";
 import { rememberResult } from "@/features/results/last-result";
 import { REPEATED_PARAM, ROUTES } from "@/lib/routes";
 import { forgetTest, readTestId, rememberTest } from "./active-test";
+import { rememberFinishedTest } from "./finished-tests";
 
 /** 성공하면 검사 화면으로 이동하고, 실패했을 때만 돌아온다. */
 export async function startTestAction(): Promise<void> {
@@ -47,7 +49,9 @@ export async function finishTestAction(
 ): Promise<void> {
   let resultId: string;
   try {
-    ({ resultId } = await completeTest(await requireTestId()));
+    const testId = await requireTestId();
+    ({ resultId } = await completeTest(testId, await readAccessToken()));
+    await rememberFinishedTest(testId);
   } catch (error) {
     console.error("검사 결과를 만들지 못했습니다.", error);
     return;

@@ -1,29 +1,30 @@
 import { Suspense, type ReactNode } from "react";
-import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { getActiveTest } from "@/features/assessment/active-test";
-import { getProgress } from "@/features/assessment/progress";
+import { getProgress, type Progress } from "@/features/assessment/progress";
+import { logoutAction } from "@/features/auth/actions";
+import { LoginLink } from "@/features/auth/login-link";
 import { MajorTree, MajorTreeSkeleton } from "@/features/majors/major-tree";
-import type { Progress, Viewer } from "@/lib/auth/viewer";
+import { getViewer } from "@/lib/auth/viewer";
 import { ROUTES } from "@/lib/routes";
 import { GuideDialog } from "./guide-dialog";
 import { MenuLink } from "./menu-link";
 import { SidebarFrame } from "./sidebar-frame";
 
-export function Sidebar({ viewer }: { viewer: Viewer | null }) {
+export function Sidebar() {
   return (
     <SidebarFrame>
       <nav aria-label="주 메뉴" className="flex flex-col gap-1.5">
         <SectionTitle>검사</SectionTitle>
-        <MenuLink
-          href={viewer ? ROUTES.home : ROUTES.test}
-          icon="play"
-          label="검사 시작하기"
-        />
+        <Suspense fallback={<StartMenu href={ROUTES.test} />}>
+          <CurrentStartMenu />
+        </Suspense>
         <Suspense>
           <ResumeMenu />
         </Suspense>
-        {viewer && <StudentMenu viewer={viewer} />}
+        <Suspense>
+          <ResultsMenu />
+        </Suspense>
         <Divider />
         <SectionTitle>전공 도감</SectionTitle>
         <Suspense fallback={<MajorTreeSkeleton />}>
@@ -31,11 +32,22 @@ export function Sidebar({ viewer }: { viewer: Viewer | null }) {
         </Suspense>
       </nav>
       <div className="mt-auto flex items-center justify-between pt-6">
-        <Profile viewer={viewer} />
+        <Suspense fallback={<div className="h-13" />}>
+          <Profile />
+        </Suspense>
         <GuideDialog />
       </div>
     </SidebarFrame>
   );
+}
+
+/** 로그인하면 시작 카드가 있는 메인 화면으로, 아니면 바로 검사로 간다. */
+async function CurrentStartMenu() {
+  return <StartMenu href={(await getViewer()) ? ROUTES.home : ROUTES.test} />;
+}
+
+function StartMenu({ href }: { href: string }) {
+  return <MenuLink href={href} icon="play" label="검사 시작하기" />;
 }
 
 async function ResumeMenu() {
@@ -51,54 +63,68 @@ async function ResumeMenu() {
   );
 }
 
-function StudentMenu({ viewer }: { viewer: Viewer }) {
-  const { resultCount, roadmap } = viewer;
+async function ResultsMenu() {
+  const viewer = await getViewer();
+  if (!viewer) return null;
+  return (
+    <MenuLink
+      href={ROUTES.results}
+      icon="chart"
+      label="내 검사 결과"
+      count={String(viewer.resultCount)}
+    />
+  );
+}
+
+async function Profile() {
+  const viewer = await getViewer();
+  if (!viewer) {
+    return (
+      <LoginLink className={PROFILE}>
+        <ProfileContent title="로그인하세요" description="학교 계정으로 시작" />
+      </LoginLink>
+    );
+  }
+  const { name, grade } = viewer;
   return (
     <>
-      <MenuLink
-        href={ROUTES.results}
-        icon="chart"
-        label="내 검사 결과"
-        count={String(resultCount)}
-      />
-      {roadmap && (
-        <>
-          <Divider />
-          <SectionTitle>로드맵</SectionTitle>
-          <MenuLink
-            href={ROUTES.roadmap(roadmap.majorId)}
-            icon="map"
-            label={roadmap.majorName}
-            count={formatProgress(roadmap.progress)}
-          />
-        </>
-      )}
+      <div className={PROFILE}>
+        <ProfileContent
+          title={name ?? "이름 없음"}
+          description={grade ? `${grade}학년` : "학교 계정"}
+        />
+      </div>
+      <form action={logoutAction} className="ml-auto">
+        <button
+          type="submit"
+          className="rounded-sm px-2 py-1.5 text-caption-m text-body hover:bg-subtle"
+        >
+          로그아웃
+        </button>
+      </form>
     </>
   );
 }
 
-function Profile({ viewer }: { viewer: Viewer | null }) {
-  const content = (
+const PROFILE = "flex items-center gap-3.5 rounded-full px-0.5";
+
+function ProfileContent({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
     <>
       <span className="flex size-13 items-center justify-center rounded-full border border-default bg-surface text-brand shadow-raised">
         <Icon name="user" />
       </span>
       <span>
-        <span className="block text-label-l">
-          {viewer ? viewer.name : "로그인하세요"}
-        </span>
-        <span className="block text-caption-m text-body">
-          {viewer ? viewer.studentNumber : "학교 계정으로 시작"}
-        </span>
+        <span className="block text-label-l">{title}</span>
+        <span className="block text-caption-m text-body">{description}</span>
       </span>
     </>
-  );
-  const className = "flex items-center gap-3.5 rounded-full px-0.5";
-  if (viewer) return <div className={className}>{content}</div>;
-  return (
-    <Link href={ROUTES.login} className={className}>
-      {content}
-    </Link>
   );
 }
 

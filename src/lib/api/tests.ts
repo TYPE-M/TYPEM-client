@@ -1,5 +1,5 @@
 import "server-only";
-import { apiFetch } from "./client";
+import { apiFetch, bearer, post } from "./client";
 import type { AnswerValue, TestResult, TestState, Track } from "./types";
 
 export function startTest(): Promise<TestState> {
@@ -24,19 +24,18 @@ export function chooseTrack(testId: string, track: Track): Promise<TestState> {
   return post(`${testPath(testId)}/answers`, { chosenType: track });
 }
 
-/** 여러 번 불러도 같은 결과를 준다. */
-export function completeTest(testId: string): Promise<TestResult> {
-  return post(`${testPath(testId)}/complete`);
+/** 여러 번 불러도 같은 결과를 준다. access 토큰을 보내면 내 결과로 저장된다. */
+export function completeTest(
+  testId: string,
+  accessToken?: string,
+): Promise<TestResult> {
+  return post(
+    `${testPath(testId)}/complete`,
+    {},
+    accessToken ? bearer(accessToken) : undefined,
+  );
 }
 
 function testPath(testId: string) {
   return `/tests/${encodeURIComponent(testId)}`;
-}
-
-function post<T>(path: string, body?: object): Promise<T> {
-  return apiFetch<T>(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body ?? {}),
-  });
 }
