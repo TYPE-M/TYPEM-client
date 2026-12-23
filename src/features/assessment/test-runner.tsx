@@ -30,6 +30,9 @@ import { QuestionView } from "./question-view";
 import { TrackChoice, TrackResult } from "./track-views";
 import { WaitingView } from "./waiting-view";
 
+/** 저장이 빨라도 누른 답의 색이 보이도록 다음 문항으로 넘어가기 전에 두는 시간 */
+const SELECTED_MS = 300;
+
 export function TestRunner({
   testId,
   initialState,
@@ -71,7 +74,13 @@ export function TestRunner({
     };
     setSentAnswer(value);
     send(
-      () => saveAnswerAction(current.id, value),
+      async () => {
+        const [next] = await Promise.all([
+          saveAnswerAction(current.id, value),
+          new Promise((resolve) => setTimeout(resolve, SELECTED_MS)),
+        ]);
+        return next;
+      },
       (next) => {
         setHistory(testId, recordAnswer(history, answered));
         setRevisited(findNext(history, answered, next) ?? null);

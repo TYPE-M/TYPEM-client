@@ -61,7 +61,7 @@ export function QuestionView({
             aria-pressed={selected === value}
             disabled={disabled}
             onClick={() => onAnswer(value)}
-            className={`h-14 rounded-md text-title-m transition-colors disabled:cursor-default sm:h-18 ${
+            className={`h-14 rounded-md text-title-m disabled:cursor-default sm:h-18 ${
               selected === value
                 ? "bg-brand bg-gloss text-on-brand shadow-accent"
                 : "border border-default bg-surface shadow-raised enabled:hover:bg-subtle"
