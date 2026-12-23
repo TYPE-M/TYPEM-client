@@ -1,8 +1,7 @@
 import "server-only";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import type { CSSProperties } from "react";
 import { ImageResponse } from "next/og";
+import { readPretendard } from "@/lib/pretendard";
 import type { ResultWithMajor } from "./load-result";
 
 const SIZE = { width: 1484, height: 640 };
@@ -27,8 +26,8 @@ export async function createResultImage({
   major,
 }: ResultWithMajor): Promise<ImageResponse> {
   const [regular, medium] = await Promise.all([
-    readFont("Regular"),
-    readFont("Medium"),
+    readPretendard("Regular"),
+    readPretendard("Medium"),
   ]);
   return new ImageResponse(
     <div
@@ -150,14 +149,5 @@ export async function createResultImage({
       ],
       headers: { "Cache-Control": "no-store" },
     },
-  );
-}
-
-function readFont(weight: "Regular" | "Medium") {
-  return readFile(
-    join(
-      process.cwd(),
-      `node_modules/pretendard/dist/public/static/Pretendard-${weight}.otf`,
-    ),
   );
 }
