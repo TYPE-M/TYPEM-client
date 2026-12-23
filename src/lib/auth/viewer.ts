@@ -5,8 +5,6 @@ export type Progress = { current: number; total: number };
 export type Viewer = {
   name: string;
   studentNumber: string;
-  /** 풀다가 멈춘 검사. 없으면 null */
-  testProgress: Progress | null;
   resultCount: number;
   /** 진행 중인 로드맵. 없으면 null */
   roadmap: { majorId: string; majorName: string; progress: Progress } | null;

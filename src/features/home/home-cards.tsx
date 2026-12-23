@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { TRACK_QUESTIONS } from "@/features/assessment/questions";
-import type { Progress } from "@/lib/auth/viewer";
+import { getProgress } from "@/features/assessment/progress";
+import type { TestState } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
+
+// 서버의 성향 문항 수와 같다. 검사를 시작하기 전에는 서버가 알려주지 않는다.
+const TRACK_QUESTION_COUNT = 12;
 
 const CARD =
   "flex flex-col gap-6 rounded-lg border border-default bg-surface shadow-card sm:flex-row sm:items-center sm:justify-between";
@@ -15,7 +18,7 @@ export function StartCard() {
         <h2 className="text-body-m text-body">성향 분석</h2>
         <p className="flex items-center gap-3">
           <span className="text-display-number text-brand">
-            {TRACK_QUESTIONS.length}
+            {TRACK_QUESTION_COUNT}
           </span>
           <span className="text-heading-3">문항</span>
         </p>
@@ -46,7 +49,8 @@ export function LoginCard() {
   );
 }
 
-export function ResumeCard({ progress }: { progress: Progress }) {
+export function ResumeCard({ state }: { state: TestState }) {
+  const progress = getProgress(state);
   return (
     <section className={`${CARD} px-6 py-6 sm:px-8`}>
       <div className="flex items-center gap-8">
@@ -56,13 +60,14 @@ export function ResumeCard({ progress }: { progress: Progress }) {
         <div className="flex flex-col gap-1">
           <h2 className="text-title-m">진행하던 검사가 있어요</h2>
           <p className="text-body-s text-body">
-            {progress.current}번 문항부터 이어서 풀 수 있어요.
+            {state.question && `${progress.current + 1}번 문항부터 `}이어서 풀
+            수 있어요.
           </p>
         </div>
       </div>
       <div className="flex gap-3">
         <Link
-          href={`${ROUTES.test}?restart=1`}
+          href={ROUTES.restartTest}
           className={buttonStyles("secondary", "m")}
         >
           새로 시작
