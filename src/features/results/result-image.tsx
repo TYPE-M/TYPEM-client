@@ -107,8 +107,19 @@ export async function createResultImage({
             </div>
           </div>
           {major.seniorAdvice && (
-            <div style={{ color: "#4a566b", whiteSpace: "pre-wrap" }}>
-              {`“${major.seniorAdvice}”`}
+            // ImageResponse는 keep-all과 함께 쓰면 줄바꿈 문자를 무시해서 줄마다 나눈다.
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                color: "#4a566b",
+              }}
+            >
+              {`“${major.seniorAdvice}”`.split(/\r?\n/).map((line, index) => (
+                <div key={index} style={{ minHeight: 23 }}>
+                  {line}
+                </div>
+              ))}
             </div>
           )}
         </div>
