@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MajorSummary, TestResult, Track } from "@/lib/api/types";
-import { findFit, pickMajorsToCompare } from "./fit";
+import { findFit, pickMajorsToCompare, pickPair } from "./fit";
 
 function major(majorId: string, track: Track = "GENERAL"): MajorSummary {
   return { majorId, name: majorId, track, description: null };
@@ -40,7 +40,7 @@ describe("findFit", () => {
     expect(findFit(RESULT, "frontend")).toEqual({ rank: 4, percent: 10 });
   });
 
-  it("검사하지 않았거나 다른 타입의 전공이면 null이다", () => {
+  it("결과나 전공의 점수가 없으면 null이다", () => {
     expect(findFit(null, "frontend")).toBeNull();
     expect(findFit(RESULT, "security")).toBeNull();
   });
@@ -66,5 +66,29 @@ describe("pickMajorsToCompare", () => {
       "backend",
       "devops",
     ]);
+  });
+});
+
+describe("pickPair", () => {
+  const pair = (requested: unknown[], result: TestResult | null = null) =>
+    ids(pickPair(requested, MAJORS, result) ?? []);
+
+  it("주소로 받은 두 전공을 순서대로 준다", () => {
+    expect(pair(["cloud", "frontend"])).toEqual(["cloud", "frontend"]);
+  });
+
+  it("하나가 없거나 잘못됐거나 같으면 어울리는 전공으로 채운다", () => {
+    expect(pair(["security", undefined])).toEqual(["security", "cloud"]);
+    expect(pair(["nope", "ios"])).toEqual(["ios", "frontend"]);
+    expect(pair(["ios", "ios"], RESULT)).toEqual(["ios", "devops"]);
+  });
+
+  it("받은 전공이 없으면 추천 전공, 결과도 없으면 앞의 두 전공을 고른다", () => {
+    expect(pair([], RESULT)).toEqual(["devops", "ios"]);
+    expect(pair([])).toEqual(["frontend", "backend"]);
+  });
+
+  it("비교할 전공이 부족하면 null이다", () => {
+    expect(pickPair([], [], null)).toBeNull();
   });
 });

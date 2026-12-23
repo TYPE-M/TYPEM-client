@@ -1,7 +1,9 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
+import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Tag } from "@/components/ui/tag";
+import { FitBar } from "@/features/results/fit-list";
 import { getLastResult } from "@/features/results/last-result";
 import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
@@ -11,7 +13,6 @@ import { MAJOR_WORKS } from "./major-works";
 
 const CARD =
   "flex flex-col gap-5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
-const RANK_COLORS = ["bg-rank-1", "bg-rank-2", "bg-rank-3"];
 
 export function MajorDetailView({ major }: { major: MajorDetail }) {
   const works = MAJOR_WORKS[major.majorId] ?? major.description;
@@ -70,15 +71,7 @@ async function FitCard({ majorId }: { majorId: string }) {
         <span className="text-body">{fit.rank}순위</span>
         <span className="text-heading-2 text-brand">{fit.percent}%</span>
       </p>
-      <div
-        aria-hidden
-        className="h-3 overflow-hidden rounded-full bg-track shadow-inset"
-      >
-        <div
-          className={`h-full rounded-full ${RANK_COLORS[fit.rank - 1] ?? "bg-rank-3"}`}
-          style={{ width: `${fit.percent}%` }}
-        />
-      </div>
+      <FitBar rank={fit.rank} percent={fit.percent} />
     </section>
   );
 }
@@ -113,6 +106,13 @@ async function CompareCard({ major }: { major: MajorDetail }) {
           </li>
         ))}
       </ul>
+      <Link
+        href={ROUTES.compareMajors(major.majorId, others[0].majorId)}
+        className={buttonStyles("secondary", "m")}
+      >
+        전공 비교하기
+        <Icon name="arrow-right" />
+      </Link>
     </section>
   );
 }

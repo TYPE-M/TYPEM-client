@@ -22,14 +22,29 @@ export async function loadMajorDetails(
   await connection();
   try {
     const majors = await getMajors(track);
-    const details = await Promise.all(
-      majors.map(({ majorId }) => getMajor(majorId)),
-    );
-    return details.filter((major) => major !== null);
+    return await getDetails(majors.map(({ majorId }) => majorId));
   } catch (error) {
     console.error("전공 목록을 불러오지 못했습니다.", error);
     return null;
   }
+}
+
+/** 받은 순서대로 준다. 없는 전공은 빠지고, 실패하면 null */
+export async function loadMajorsByIds(
+  majorIds: string[],
+): Promise<MajorDetail[] | null> {
+  await connection();
+  try {
+    return await getDetails(majorIds);
+  } catch (error) {
+    console.error("전공 정보를 불러오지 못했습니다.", error);
+    return null;
+  }
+}
+
+async function getDetails(majorIds: string[]) {
+  const majors = await Promise.all(majorIds.map((id) => getMajor(id)));
+  return majors.filter((major) => major !== null);
 }
 
 /** 없는 전공이면 null, 서버 오류면 "failed" */
