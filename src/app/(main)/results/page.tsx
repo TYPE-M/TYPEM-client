@@ -5,6 +5,8 @@ import { buttonStyles } from "@/components/ui/button";
 import { LoadFailed } from "@/components/ui/load-failed";
 import { logoutAction } from "@/features/auth/actions";
 import { MyResults } from "@/features/results/my-results";
+import { loadMyRoadmaps } from "@/features/roadmap/load-roadmap";
+import { MyRoadmaps } from "@/features/roadmap/my-roadmaps";
 import { loadViewer } from "@/lib/auth/viewer";
 import { ROUTES } from "@/lib/routes";
 
@@ -24,6 +26,9 @@ export default function MyPage() {
       <Suspense fallback={<ResultsSkeleton />}>
         <Results />
       </Suspense>
+      <Suspense>
+        <Roadmaps />
+      </Suspense>
     </div>
   );
 }
@@ -35,6 +40,12 @@ async function Results() {
   }
   if (!viewer) redirect(ROUTES.home);
   return <MyResults results={viewer.results} />;
+}
+
+async function Roadmaps() {
+  const roadmaps = await loadMyRoadmaps();
+  // 로그인하지 않았으면 위의 Results가 메인으로 보낸다.
+  return roadmaps && <MyRoadmaps roadmaps={roadmaps} />;
 }
 
 function ResultsSkeleton() {
