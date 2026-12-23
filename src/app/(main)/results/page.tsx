@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { buttonStyles } from "@/components/ui/button";
+import { LoadFailed } from "@/components/ui/load-failed";
+import { logoutAction } from "@/features/auth/actions";
+import { MyResults } from "@/features/results/my-results";
+import { loadViewer } from "@/lib/auth/viewer";
+import { ROUTES } from "@/lib/routes";
+
+export const metadata: Metadata = { title: "마이페이지" };
+
+export default function MyPage() {
+  return (
+    <div className="flex flex-col gap-8">
+      <header className="flex items-center justify-between gap-4">
+        <h1 className="text-heading-3 sm:text-heading-2">마이페이지</h1>
+        <form action={logoutAction}>
+          <button type="submit" className={buttonStyles("secondary", "m")}>
+            로그아웃
+          </button>
+        </form>
+      </header>
+      <Suspense fallback={<ResultsSkeleton />}>
+        <Results />
+      </Suspense>
+    </div>
+  );
+}
+
+async function Results() {
+  const viewer = await loadViewer();
+  if (viewer === "failed") {
+    return <LoadFailed title="검사 결과를 불러오지 못했어요" />;
+  }
+  if (!viewer) redirect(ROUTES.home);
+  return <MyResults results={viewer.results} />;
+}
+
+function ResultsSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-label="검사 결과를 불러오는 중"
+      className="h-[325px] animate-pulse rounded-lg bg-disabled motion-reduce:animate-none"
+    />
+  );
+}
