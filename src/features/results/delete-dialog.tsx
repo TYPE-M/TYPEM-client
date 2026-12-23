@@ -13,7 +13,7 @@ export function DeleteDialog({
   onConfirm: () => void;
 }) {
   return (
-    <Dialog ref={ref} titleId="delete-title" className="w-[480px]">
+    <Dialog ref={ref} titleId="delete-title" className="w-120">
       <div className="flex flex-col gap-7 p-6 sm:px-8 sm:pt-8 sm:pb-7">
         <div className="flex flex-col gap-1.5">
           <span className="mb-3.5 flex size-13 items-center justify-center rounded-full border border-white bg-danger-chip text-danger shadow-danger-chip">

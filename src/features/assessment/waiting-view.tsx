@@ -63,7 +63,7 @@ export function TestSkeleton({ message }: { message: string }) {
       <h1 className="text-center text-heading-3 sm:text-heading-2">
         {message}
       </h1>
-      <div className="flex w-full max-w-[640px] animate-pulse flex-col gap-3.5 motion-reduce:animate-none">
+      <div className="flex w-full max-w-160 animate-pulse flex-col gap-3.5 motion-reduce:animate-none">
         {[1, 2, 3, 4, 5].map((row) => (
           <div key={row} className="h-14 rounded-md bg-disabled sm:h-18" />
         ))}

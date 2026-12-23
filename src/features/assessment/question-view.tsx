@@ -38,7 +38,7 @@ export function QuestionView({
   return (
     <>
       <Progress answered={answered} total={total} />
-      <div className="flex w-full max-w-[892px] flex-col items-center gap-6">
+      <div className="flex w-full max-w-223 flex-col items-center gap-6">
         <StepBadge>{STEP_NAMES[phase]}</StepBadge>
         {/* 문항이 한 줄이어도 답 버튼 위치가 움직이지 않도록 두 줄 높이를 잡아 둔다. */}
         <h1
@@ -52,7 +52,7 @@ export function QuestionView({
       <div
         role="group"
         aria-labelledby="question"
-        className="flex w-full max-w-[640px] flex-col gap-3.5"
+        className="flex w-full max-w-160 flex-col gap-3.5"
       >
         {OPTIONS.map(({ value, label }) => (
           <button
@@ -86,7 +86,7 @@ export function QuestionView({
 
 function Progress({ answered, total }: { answered: number; total: number }) {
   return (
-    <div className="flex w-full max-w-[892px] flex-col items-center gap-3">
+    <div className="flex w-full max-w-223 flex-col items-center gap-3">
       <p className="flex items-center gap-1">
         <span className="text-heading-3 text-brand">{answered}</span>
         <span className="text-body-m text-caption">/ {total}</span>

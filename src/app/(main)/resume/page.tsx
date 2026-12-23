@@ -13,7 +13,7 @@ export default function ResumePage() {
   return (
     <HomeView
       card={
-        <Suspense fallback={<div className="h-[106px]" />}>
+        <Suspense fallback={<div className="h-26.5" />}>
           <Resume />
         </Suspense>
       }
