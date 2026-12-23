@@ -13,13 +13,13 @@ export function Faq({
   return (
     <details
       open={defaultOpen}
-      className="group border-b border-default py-6 text-title transition-colors duration-300 open:text-brand"
+      className="group details-slide border-b border-default py-6 text-title transition-colors duration-300 open:text-brand"
     >
       <summary className="flex cursor-pointer list-none items-center gap-4 text-title-m">
         <span className="flex-1">{question}</span>
         <PlusMinusIcon />
       </summary>
-      <p className="mt-3 text-body-m text-body">{children}</p>
+      <p className="pt-3 text-body-m text-body">{children}</p>
     </details>
   );
 }
