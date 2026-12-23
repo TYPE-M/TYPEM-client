@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
+import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Tag } from "@/components/ui/tag";
 import { FitBar } from "@/features/results/fit-list";
@@ -105,6 +106,13 @@ async function CompareCard({ major }: { major: MajorDetail }) {
           </li>
         ))}
       </ul>
+      <Link
+        href={ROUTES.compareMajors(major.majorId, others[0].majorId)}
+        className={buttonStyles("secondary", "m")}
+      >
+        전공 비교하기
+        <Icon name="arrow-right" />
+      </Link>
     </section>
   );
 }
