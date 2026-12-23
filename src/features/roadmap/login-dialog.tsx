@@ -12,7 +12,7 @@ export function LoginDialog({
   majorId: string;
 }) {
   return (
-    <Dialog ref={ref} titleId="login-title" className="w-[480px]">
+    <Dialog ref={ref} titleId="login-title" className="w-120">
       <div className="flex flex-col gap-7 p-6 sm:px-8 sm:pt-8 sm:pb-7">
         <div className="flex flex-col gap-1.5">
           <h2 id="login-title" className="text-modal-title text-brand">

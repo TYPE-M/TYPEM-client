@@ -53,7 +53,7 @@ function ResultsSkeleton() {
     <div
       role="status"
       aria-label="검사 결과를 불러오는 중"
-      className="h-[325px] animate-pulse rounded-lg bg-disabled motion-reduce:animate-none"
+      className="h-81.25 animate-pulse rounded-lg bg-disabled motion-reduce:animate-none"
     />
   );
 }

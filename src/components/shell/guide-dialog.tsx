@@ -20,7 +20,7 @@ export function GuideDialog() {
       >
         <Icon name="info" />
       </button>
-      <Dialog ref={dialogRef} titleId="guide-title" className="w-[560px]">
+      <Dialog ref={dialogRef} titleId="guide-title" className="w-140">
         <div className="flex flex-col gap-6 p-6 sm:p-10">
           <h2 id="guide-title" className="text-heading-2 text-brand">
             이용 안내

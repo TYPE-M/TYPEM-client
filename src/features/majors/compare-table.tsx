@@ -51,7 +51,7 @@ export function CompareTable({ majors }: { majors: Majors }) {
 }
 
 const ROW =
-  "grid grid-cols-2 gap-x-6 gap-y-2 py-5 sm:grid-cols-[148px_1fr_1fr]";
+  "grid grid-cols-2 gap-x-6 gap-y-2 py-5 sm:grid-cols-[9.25rem_1fr_1fr]";
 
 function CompareRow({
   title,

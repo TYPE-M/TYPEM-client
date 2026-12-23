@@ -3,8 +3,8 @@ export function TrashIcon({ open = false }: { open?: boolean }) {
   return (
     <svg
       aria-hidden
-      width={24}
-      height={24}
+      width="1.5rem"
+      height="1.5rem"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

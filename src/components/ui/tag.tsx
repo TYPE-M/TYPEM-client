@@ -11,7 +11,7 @@ export function Tag({ children }: { children: ReactNode }) {
 /** 메뉴 옆에 붙는 개수나 진행도 */
 export function Count({ children }: { children: ReactNode }) {
   return (
-    <span className="shrink-0 rounded-full bg-tag px-[9px] py-px text-caption-s text-body shadow-inset">
+    <span className="shrink-0 rounded-full bg-tag px-2.25 py-px text-caption-s text-body shadow-inset">
       {children}
     </span>
   );

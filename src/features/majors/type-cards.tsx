@@ -46,7 +46,7 @@ function TypeCard({ track }: { track: Track }) {
           </span>
         ))}
       </p>
-      <div className="min-h-[25px]">
+      <div className="min-h-6.25">
         <Suspense>
           <MajorTags track={track} />
         </Suspense>

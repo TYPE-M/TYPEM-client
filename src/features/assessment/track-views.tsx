@@ -28,7 +28,7 @@ export function TrackResult({
           {TRACK_TAGLINES[track]}
         </p>
       </div>
-      <div className="flex w-full max-w-[640px] flex-col items-center gap-6 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-10">
+      <div className="flex w-full max-w-160 flex-col items-center gap-6 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-10">
         <p className="text-center text-heading-3">
           나에게 딱 맞는 전공은 무엇일까요?
         </p>
@@ -64,7 +64,7 @@ export function TrackChoice({
           더 끌리는 타입을 직접 골라주세요.
         </p>
       </div>
-      <div className="grid w-full max-w-[900px] gap-4 md:grid-cols-2">
+      <div className="grid w-full max-w-225 gap-4 md:grid-cols-2">
         {TRACKS.map((track) => (
           <button
             key={track}
