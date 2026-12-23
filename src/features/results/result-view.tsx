@@ -18,6 +18,7 @@ import { FitList } from "./fit-list";
 import type { ResultWithMajor } from "./load-result";
 import { ResultActions } from "./result-actions";
 import { getResultName } from "./result-name";
+import { ResultTitle } from "./result-title";
 import { ScoreRadar } from "./score-radar";
 
 const CARD =
@@ -36,7 +37,7 @@ export function ResultView({ result, major }: ResultWithMajor) {
       <header className="flex flex-col gap-6 xl:flex-row xl:items-end xl:gap-3">
         <div className="flex flex-1 flex-col items-start gap-3.5">
           <StepBadge>최종 추천 결과</StepBadge>
-          <h1 className="text-heading-2 sm:text-heading-1">{majorName}</h1>
+          <ResultTitle>{majorName}</ResultTitle>
         </div>
         <ResultActions resultId={result.resultId} majorName={majorName} />
       </header>
