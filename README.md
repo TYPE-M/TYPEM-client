@@ -8,7 +8,6 @@
 ![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![TanStack Query](https://img.shields.io/badge/TanStack%20Query-5-FF4154?style=flat-square&logo=reactquery&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-5-6E9F18?style=flat-square&logo=vitest&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-24-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)
 
@@ -40,10 +39,21 @@ npm run dev
 
 ```
 src
-├── app                  페이지와 레이아웃
-├── components           공통 컴포넌트
-├── features/assessment  검사 문항과 점수 계산
-└── lib/api              TYPEM-server 호출 (서버 전용)
+├── app            페이지와 레이아웃
+├── components
+│   ├── shell      창, 사이드바처럼 모든 화면이 쓰는 틀
+│   └── ui         버튼, 창, 탭 같은 공통 컴포넌트
+├── features
+│   ├── home       메인 화면
+│   ├── assessment 전공 매칭 검사
+│   ├── results    검사 결과와 마이페이지
+│   ├── majors     전공 도감과 비교
+│   ├── roadmap    학습 로드맵
+│   └── auth       로그인과 로그아웃
+├── lib
+│   ├── api        TYPEM-server 호출 (서버 전용)
+│   └── auth       로그인 토큰
+└── proxy.ts       화면을 그리기 전에 로그인 토큰 갱신
 ```
 
 ## Git 규칙
@@ -52,4 +62,5 @@ src
 - `develop`에서 분기하고 `develop`으로 PR을 보냅니다. `hotfix`만 `main`에서 분기합니다.
 - 커밋: `type :: 작업내용 #이슈번호` (예: `fix :: 로그인 API 연결 오류 수정 #1`)
 - PR 제목: `[type/#이슈번호] 작업 내용`, 이슈 제목: `[type] 작업 내용`
+- PR을 올리면 포맷, ESLint, 타입, 테스트, 빌드를 자동으로 검사합니다.
 - 타입: `feat`, `fix`, `design`, `style`, `refactor`, `docs`, `revert`, `test`, `chore`
