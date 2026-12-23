@@ -100,17 +100,17 @@ function MajorCard({ major }: { major: MajorDetail }) {
     >
       <p className="text-title-m">{major.description}</p>
       <div className="flex flex-col gap-2.5">
-        <h2 className="text-caption-m text-body">핵심 기술</h2>
+        <h2 className="text-body-s text-body">핵심 기술</h2>
         <ul className="flex flex-wrap gap-2">
           {major.coreSkills.map((skill) => (
             <li key={skill} className="flex">
-              <Tag>{skill}</Tag>
+              <Tag size="m">{skill}</Tag>
             </li>
           ))}
         </ul>
       </div>
       {major.seniorAdvice && (
-        <blockquote className="text-body-s whitespace-pre-line text-body">
+        <blockquote className="text-body-m whitespace-pre-line text-body">
           &ldquo;{major.seniorAdvice}&rdquo;
         </blockquote>
       )}
