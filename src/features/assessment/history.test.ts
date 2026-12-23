@@ -3,6 +3,7 @@ import type { TestState } from "@/lib/api/types";
 import {
   findNext,
   findPrevious,
+  hasRepeatedAnswers,
   recordAnswer,
   type AnsweredQuestion,
 } from "./history";
@@ -33,6 +34,37 @@ describe("recordAnswer", () => {
       [1, 5],
       [2, 3],
     ]);
+  });
+});
+
+describe("hasRepeatedAnswers", () => {
+  const same = (count: number, phase: "TYPE" | "MAJOR" = "TYPE") =>
+    Array.from({ length: count }, (_, i) =>
+      item(phase === "TYPE" ? i : 100 + i, i + 1, phase),
+    );
+
+  it("같은 답이 10번 이어질 때만 알린다", () => {
+    expect(hasRepeatedAnswers(same(9))).toBe(false);
+    expect(hasRepeatedAnswers(same(10))).toBe(true);
+  });
+
+  it("중간에 다른 답을 고르면 처음부터 다시 센다", () => {
+    const history = same(12).map((answered, i) =>
+      i === 6 ? { ...answered, answer: 5 as const } : answered,
+    );
+    expect(hasRepeatedAnswers(history)).toBe(false);
+  });
+
+  it("성향 분석에서 세부 분석으로 이어진 답도 센다", () => {
+    const [first, ...rest] = same(12);
+    const history = [
+      ...same(3, "MAJOR"),
+      { ...first, answer: 1 as const },
+      ...rest.map((answered, i) =>
+        i < 4 ? { ...answered, answer: 2 as const } : answered,
+      ),
+    ];
+    expect(hasRepeatedAnswers(history)).toBe(true);
   });
 });
 
