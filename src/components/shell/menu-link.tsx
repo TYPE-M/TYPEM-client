@@ -1,22 +1,41 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { Count } from "@/components/ui/tag";
 
-export function MenuLink({
-  href,
-  icon,
-  label,
-  count,
-}: {
+type MenuItemProps = {
   href: string;
   icon: IconName;
   label: string;
   count?: string;
-}) {
-  const selected = usePathname() === href;
+};
+
+export function MenuLink(props: MenuItemProps) {
+  // 주소에 id가 있는 화면은 미리 렌더링할 때 주소를 모른다. 그동안 선택하지 않은 모양을 보여준다.
+  return (
+    <Suspense fallback={<MenuItem {...props} selected={false} />}>
+      <CurrentMenuItem {...props} />
+    </Suspense>
+  );
+}
+
+function CurrentMenuItem(props: MenuItemProps) {
+  const pathname = usePathname();
+  const selected =
+    pathname === props.href || pathname.startsWith(`${props.href}/`);
+  return <MenuItem {...props} selected={selected} />;
+}
+
+function MenuItem({
+  href,
+  icon,
+  label,
+  count,
+  selected,
+}: MenuItemProps & { selected: boolean }) {
   const content = (
     <>
       <Icon
