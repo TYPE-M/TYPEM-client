@@ -4,7 +4,6 @@ import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 import type { Fit } from "./fit";
 import { MAJOR_MAKES } from "./major-makes";
-import { MAJOR_WORKS } from "./major-works";
 import { TechIcons } from "./tech-icons";
 
 const RANK_BACKGROUNDS = ["bg-rank-card-1", "bg-rank-card-2", "bg-rank-card-3"];
@@ -20,7 +19,6 @@ export function MajorCard({
   className?: string;
 }) {
   const rankBackground = fit && RANK_BACKGROUNDS[fit.rank - 1];
-  const works = MAJOR_WORKS[major.majorId];
   const makes = MAJOR_MAKES[major.majorId];
   return (
     <article
@@ -55,7 +53,9 @@ export function MajorCard({
           </p>
         )}
         <TechIcons skills={major.coreSkills} />
-        {works && <p className="text-body">{works}</p>}
+        {major.detail && (
+          <p className="whitespace-pre-line text-body">{major.detail}</p>
+        )}
       </div>
       {makes && (
         <div

@@ -9,18 +9,21 @@ import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 import { findFit, pickMajorsToCompare } from "./fit";
 import { loadMajors } from "./load-majors";
-import { MAJOR_WORKS } from "./major-works";
 
 const CARD =
   "flex flex-col gap-5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
 
 export function MajorDetailView({ major }: { major: MajorDetail }) {
-  const works = MAJOR_WORKS[major.majorId] ?? major.description;
+  const works = major.detail ?? major.description;
   return (
     <div className="flex flex-col gap-10 xl:flex-row xl:gap-16">
       <article className="flex min-w-0 flex-1 flex-col gap-6">
         <h1 className="text-heading-2 sm:text-heading-1">{major.name}</h1>
-        {works && <Section title="하는 일">{works}</Section>}
+        {works && (
+          <Section title="하는 일">
+            <p className="whitespace-pre-line">{works}</p>
+          </Section>
+        )}
         {major.coreSkills.length > 0 && (
           <Section title="핵심 기술">
             <ul className="flex flex-wrap gap-2">

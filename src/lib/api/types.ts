@@ -10,6 +10,8 @@ export type MajorSummary = {
 };
 
 export type MajorDetail = MajorSummary & {
+  /** 하는 일 */
+  detail: string | null;
   coreSkills: string[];
   seniorAdvice: string | null;
 };
