@@ -82,7 +82,7 @@
   --text-label-s--font-weight: 500;
   --text-caption-m: 0.875rem;
   --text-caption-m--line-height: 1.45;
-  --text-caption-s: 0.75rem;
+  --text-caption-s: max(0.75rem, 11px);
   --text-caption-s--line-height: 1.45;
   --text-caption-s--font-weight: 500;
 
@@ -164,6 +164,13 @@
 }
 
 @layer base {
+  /* 시안은 가로 1920 기준이다. 화면이 좁으면 rem을 줄여서 글자, 여백, 카드를 같은 비율로 줄인다. */
+  @media (width >= 64rem) {
+    html {
+      font-size: clamp(84.375%, 53.125% + 0.390625vw, 100%);
+    }
+  }
+
   body {
     @apply bg-page text-body-s text-title;
     word-break: keep-all;
