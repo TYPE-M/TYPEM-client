@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
+import { buttonStyles } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { LoadFailed } from "@/components/ui/load-failed";
 import { CompareSelects } from "@/features/majors/compare-selects";
 import { CompareTable } from "@/features/majors/compare-table";
 import { pickPair } from "@/features/majors/fit";
 import { loadMajorsByIds, loadMajors } from "@/features/majors/load-majors";
 import { getLastResult } from "@/features/results/last-result";
+import type { MajorDetail } from "@/lib/api/types";
+import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = { title: "전공 비교" };
 
@@ -47,6 +52,25 @@ async function Compare({ searchParams }: Pick<Props, "searchParams">) {
         selected={[first.majorId, second.majorId]}
       />
       <CompareTable majors={[first, second]} />
+      <div className="flex flex-wrap justify-end gap-3">
+        <RoadmapLink major={second} variant="secondary" />
+        <RoadmapLink major={first} variant="primary" />
+      </div>
     </>
+  );
+}
+
+function RoadmapLink({
+  major: { majorId, name },
+  variant,
+}: {
+  major: MajorDetail;
+  variant: "primary" | "secondary";
+}) {
+  return (
+    <Link href={ROUTES.roadmap(majorId)} className={buttonStyles(variant, "m")}>
+      {name} 로드맵 보기
+      <Icon name="arrow-right" />
+    </Link>
   );
 }
