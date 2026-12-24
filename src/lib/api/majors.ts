@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { ApiError, apiFetch } from "./client";
 import type { MajorDetail, MajorSummary, Roadmap, Track } from "./types";
 
@@ -8,6 +8,9 @@ import type { MajorDetail, MajorSummary, Roadmap, Track } from "./types";
  * expire가 5분보다 짧으면 Next.js가 미리 렌더링하지 않는다.
  */
 const MAJOR_CACHE = { stale: 60, revalidate: 60, expire: 300 };
+
+/** 로드맵 캐시를 비울 때 쓰는 태그 */
+export const ROADMAP_TAG = "roadmap";
 
 export async function getMajors(track?: Track): Promise<MajorSummary[]> {
   "use cache";
@@ -32,6 +35,7 @@ export async function getMajor(majorId: string): Promise<MajorDetail | null> {
 export async function getRoadmap(majorId: string): Promise<Roadmap | null> {
   "use cache";
   cacheLife(MAJOR_CACHE);
+  cacheTag(ROADMAP_TAG);
   return nullIfNotFound(
     apiFetch<Roadmap>(`/majors/${encodeURIComponent(majorId)}/roadmap`),
   );
