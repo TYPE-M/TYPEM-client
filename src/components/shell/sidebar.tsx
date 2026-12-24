@@ -36,7 +36,8 @@ export function Sidebar() {
           <MajorTree />
         </Suspense>
       </nav>
-      <div className="mt-auto flex items-center justify-between pt-6">
+      {/* 메뉴가 길어서 스크롤해도 아래에 그대로 보인다. */}
+      <div className="sticky bottom-0 mt-auto flex items-center justify-between bg-surface pt-6 pb-4 lg:pb-7">
         <Suspense fallback={<div className="h-13" />}>
           <Profile />
         </Suspense>

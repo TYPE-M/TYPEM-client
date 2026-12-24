@@ -7,8 +7,6 @@ import { ROUTES } from "@/lib/routes";
 import { loadMajors } from "./load-majors";
 import { TRACK_NAMES } from "./tracks";
 
-const VISIBLE_MAJORS = 3;
-
 export async function MajorTree() {
   const majors = await loadMajors();
   if (!majors) {
@@ -31,7 +29,7 @@ export async function MajorTree() {
 export function MajorTreeSkeleton() {
   return (
     <TreeBox>
-      <div className="h-55" />
+      <div className="h-111" />
     </TreeBox>
   );
 }
@@ -62,14 +60,12 @@ function TrackFolder({
         <Count>{trackMajors.length}</Count>
       </summary>
       <ul className="mt-0.5 flex flex-col gap-0.5">
-        {trackMajors.slice(0, VISIBLE_MAJORS).map((major) => (
+        {trackMajors.map((major) => (
           <TreeLink key={major.majorId} href={ROUTES.major(major.majorId)}>
             {major.name}
           </TreeLink>
         ))}
-        {trackMajors.length > VISIBLE_MAJORS && (
-          <TreeLink href={ROUTES.majors(track)}>더 보기</TreeLink>
-        )}
+        <TreeLink href={ROUTES.majors(track)}>전체 전공 보기</TreeLink>
       </ul>
     </details>
   );
