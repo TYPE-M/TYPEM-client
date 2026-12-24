@@ -6,9 +6,7 @@ const API_PREFIX = "/api/v1";
 /** 서버의 응답을 기다리는 시간. 넘으면 다른 오류처럼 실패한다. */
 export const TIMEOUT_MS = {
   default: 10_000,
-  /** 화면을 그리기 전에 기다리는 요청 */
-  short: 5_000,
-  /** 서버가 AI나 DataGSM의 응답을 기다렸다가 답하는 요청 */
+  /** 서버가 AI나 DataGSM을 기다렸다가 답하거나, 중간에 끊으면 안 되는 요청 */
   long: 25_000,
 };
 

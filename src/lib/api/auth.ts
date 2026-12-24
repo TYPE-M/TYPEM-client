@@ -19,12 +19,15 @@ export function login(
   );
 }
 
-/** 보낸 refresh 토큰은 더 쓸 수 없다. */
+/**
+ * 보낸 refresh 토큰은 더 쓸 수 없다.
+ * 서버가 처리한 뒤 응답을 받지 못하면 로그인이 풀리므로 넉넉하게 기다린다.
+ */
 export function refresh(refreshToken: string): Promise<Tokens> {
   return post(
     "/auth/refresh",
     { refreshToken },
-    { timeoutMs: TIMEOUT_MS.short },
+    { timeoutMs: TIMEOUT_MS.long },
   );
 }
 

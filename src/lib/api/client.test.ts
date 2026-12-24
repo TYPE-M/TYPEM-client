@@ -32,7 +32,7 @@ it("서버가 응답하지 않으면 정한 시간 뒤에 실패한다", async (
   });
 });
 
-it("토큰 갱신은 짧게, 답 저장은 길게 기다린다", async () => {
+it("토큰 갱신과 답 저장은 길게 기다린다", async () => {
   vi.stubGlobal("fetch", async () => Response.json({}));
 
   await getTest("test");
@@ -40,9 +40,8 @@ it("토큰 갱신은 짧게, 답 저장은 길게 기다린다", async () => {
   await saveAnswer("test", 1, 5);
   expect(timeout.mock.calls.flat()).toEqual([
     TIMEOUT_MS.default,
-    TIMEOUT_MS.short,
+    TIMEOUT_MS.long,
     TIMEOUT_MS.long,
   ]);
-  expect(TIMEOUT_MS.short).toBeLessThan(TIMEOUT_MS.default);
   expect(TIMEOUT_MS.long).toBeGreaterThan(TIMEOUT_MS.default);
 });
