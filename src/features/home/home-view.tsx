@@ -3,13 +3,7 @@ import { Faq } from "@/components/ui/faq";
 import { TypeCards } from "@/features/majors/type-cards";
 
 /** 메인 화면의 공통 틀. 맨 위 카드만 로그인, 검사 시작, 이어하기로 바뀐다. */
-export function HomeView({
-  card,
-  faq = <HomeFaq />,
-}: {
-  card: ReactNode;
-  faq?: ReactNode;
-}) {
+export function HomeView({ card }: { card: ReactNode }) {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1.5">
@@ -22,12 +16,12 @@ export function HomeView({
       </header>
       {card}
       <TypeCards />
-      {faq}
+      <HomeFaq />
     </div>
   );
 }
 
-export function HomeFaq() {
+function HomeFaq() {
   return (
     <section aria-labelledby="faq-title">
       <h2 id="faq-title" className="text-heading-3">
