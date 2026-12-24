@@ -3,9 +3,10 @@
 import { startTransition, useOptimistic, useRef } from "react";
 import { Icon } from "@/components/ui/icon";
 import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
+import { LoginDialog } from "@/features/auth/login-dialog";
 import type { Roadmap, RoadmapItem } from "@/lib/api/types";
+import { ROUTES } from "@/lib/routes";
 import { checkItemAction } from "./actions";
-import { LoginDialog } from "./login-dialog";
 import { ResourceLink } from "./resource-link";
 import { RoadmapProgress } from "./roadmap-progress";
 
@@ -96,7 +97,12 @@ export function RoadmapChecklist({
           </li>
         ))}
       </ol>
-      <LoginDialog ref={loginRef} majorId={majorId} />
+      <LoginDialog
+        ref={loginRef}
+        title="로그인하고 체크해 보세요"
+        description="학교 계정으로 로그인하면 체크한 항목이 저장돼요."
+        href={ROUTES.loginToRoadmap(majorId)}
+      />
       <Toast toast={toast} onClose={hideToast} />
     </>
   );
