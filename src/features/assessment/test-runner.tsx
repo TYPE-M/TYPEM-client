@@ -12,7 +12,9 @@ import {
   chooseTrackAction,
   finishTestAction,
   saveAnswerAction,
+  type SaveOutcome,
 } from "./actions";
+import { EndedView, type EndReason } from "./ended-view";
 import {
   findNext,
   findPrevious,
@@ -58,12 +60,17 @@ export function TestRunner({
   const [sentAnswer, setSentAnswer] = useState<AnswerValue | null>(null);
   const [trackResultSeen, setTrackResultSeen] = useState(false);
   const { toast, showToast, hideToast } = useToast();
+  /** 이 탭에서 검사를 더 진행할 수 없는 이유 */
+  const [ended, setEnded] = useState<EndReason | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const finish = useCallback(
-    () => finishTestAction(hasRepeatedAnswers(getHistory(testId))),
-    [testId],
-  );
+  const finish = useCallback(async () => {
+    const refusal = await finishTestAction(
+      testId,
+      hasRepeatedAnswers(getHistory(testId)),
+    );
+    if (refusal !== "failed") setEnded(refusal);
+  }, [testId]);
 
   const { phase, progress, question, typeResult } = state;
   const number = revisited?.number ?? progress.answered + 1;
@@ -82,11 +89,11 @@ export function TestRunner({
     setSentAnswer(value);
     send(
       async () => {
-        const [next] = await Promise.all([
-          saveAnswerAction(current.id, value),
+        const [outcome] = await Promise.all([
+          saveAnswerAction(testId, current.id, value),
           new Promise((resolve) => setTimeout(resolve, SELECTED_MS)),
         ]);
-        return next;
+        return outcome;
       },
       (next) => {
         setHistory(testId, recordAnswer(history, answered));
@@ -98,31 +105,40 @@ export function TestRunner({
   function choose(track: Track) {
     // 직접 고른 타입이라 결과 화면을 따로 보여주지 않는다.
     send(
-      () => chooseTrackAction(track),
+      () => chooseTrackAction(testId, track),
       () => setTrackResultSeen(true),
     );
   }
 
   function send(
-    action: () => Promise<TestState | null>,
+    action: () => Promise<SaveOutcome>,
     onSaved: (next: TestState) => void,
   ) {
     hideToast();
     startTransition(async () => {
-      const next = await action().catch(() => null);
+      // 네트워크가 끊기면 액션이 값을 주지 못하고 던진다.
+      const outcome = await action().catch(
+        () => ({ status: "failed" }) as const,
+      );
       // await 뒤의 상태 변경은 다시 transition으로 감싸야 한 번에 반영된다.
       startTransition(() => {
         setSentAnswer(null);
-        if (!next) {
-          showToast(SAVE_FAILED);
-          return;
+        switch (outcome.status) {
+          case "saved":
+            setState(outcome.state);
+            onSaved(outcome.state);
+            break;
+          case "failed":
+            showToast(SAVE_FAILED);
+            break;
+          default:
+            setEnded(outcome.status);
         }
-        setState(next);
-        onSaved(next);
       });
     });
   }
 
+  if (ended) return <EndedView reason={ended} />;
   if (state.finished) {
     return (
       <WaitingView
