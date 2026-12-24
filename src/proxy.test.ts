@@ -74,6 +74,24 @@ it("일시적인 오류면 쿠키를 그대로 두고 다음에 다시 갱신한
   expect(fetchMock).toHaveBeenCalledTimes(2);
 });
 
+it("늦게 온 응답을 기다리는 동안 같은 토큰을 다시 보내지 않는다", async () => {
+  let respond: (response: Response) => void = () => {};
+  fetchMock.mockReturnValue(
+    new Promise((resolve) => {
+      respond = resolve;
+    }),
+  );
+  const first = open({ typem_refresh: "f" });
+  vi.advanceTimersByTime(MINUTE / 3);
+  const second = open({ typem_refresh: "f" });
+  respond(Response.json({ accessToken: "access", refreshToken: "g" }));
+
+  for (const response of await Promise.all([first, second])) {
+    expect(response.cookies.get("typem_refresh")?.value).toBe("g");
+  }
+  expect(fetchMock).toHaveBeenCalledOnce();
+});
+
 it("로그인하고 돌아온 요청에서는 쿠키를 바꾸지 않는다", () => {
   const matches = (url: string) =>
     unstable_doesMiddlewareMatch({

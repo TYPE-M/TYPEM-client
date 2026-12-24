@@ -80,7 +80,10 @@ function refreshOnce(refreshToken: string): Promise<Refreshed> {
     return "failed";
   });
   refreshing.set(refreshToken, started);
-  setTimeout(() => refreshing.delete(refreshToken), REUSE_MS);
+  // 응답이 늦어도 같은 토큰을 또 보내지 않도록, 끝난 뒤부터 센다.
+  void started.then(() =>
+    setTimeout(() => refreshing.delete(refreshToken), REUSE_MS),
+  );
   return started;
 }
 
