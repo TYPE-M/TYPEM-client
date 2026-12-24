@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { LoginToast } from "@/features/auth/login-toast";
 import { LoginCard, StartCard } from "@/features/home/home-cards";
-import { HomeView } from "@/features/home/home-view";
+import { HomeFaq, HomeView } from "@/features/home/home-view";
 import { getViewer } from "@/lib/auth/viewer";
 
 export default function HomePage() {
@@ -11,6 +11,11 @@ export default function HomePage() {
         card={
           <Suspense fallback={<div className="h-45" />}>
             <MainCard />
+          </Suspense>
+        }
+        faq={
+          <Suspense>
+            <StudentFaq />
           </Suspense>
         }
       />
@@ -23,4 +28,8 @@ export default function HomePage() {
 
 async function MainCard() {
   return (await getViewer()) ? <StartCard /> : <LoginCard />;
+}
+
+async function StudentFaq() {
+  return (await getViewer()) && <HomeFaq />;
 }
