@@ -12,7 +12,7 @@ import {
 } from "@/lib/api/tests";
 import type { AnswerValue, TestState, Track } from "@/lib/api/types";
 import { readAccessToken } from "@/lib/auth/session";
-import { rememberResult } from "@/features/results/last-result";
+import { rememberResult } from "@/features/results/finished-results";
 import { REPEATED_PARAM, ROUTES } from "@/lib/routes";
 import { forgetTest, readTestId, rememberTest } from "./active-test";
 import { rememberFinishedTest } from "./finished-tests";
