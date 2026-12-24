@@ -73,12 +73,12 @@ export function ResultActions({
   }
 
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
       <button
         type="button"
         disabled={saving}
         onClick={save}
-        className={buttonStyles("secondary", "m")}
+        className={`${buttonStyles("secondary", "m")} max-sm:gap-2 max-sm:px-4`}
       >
         이미지 저장
         <Icon name="download" />
@@ -86,7 +86,7 @@ export function ResultActions({
       <button
         type="button"
         onClick={share}
-        className={buttonStyles("primary", "m")}
+        className={`${buttonStyles("primary", "m")} max-sm:gap-2 max-sm:px-4`}
       >
         결과 공유
         <Icon name="link" />
