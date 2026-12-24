@@ -1,5 +1,8 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+
 const TONES = {
   warning: "border-warning bg-warning text-warning",
   success: "border-success bg-success text-success",
@@ -12,7 +15,13 @@ export type ToastMessage = {
   description: string;
 };
 
-/** 오른쪽에서 나와 3초 동안 보였다가 다시 오른쪽으로 들어가는 알림. 아래에 있는 버튼을 가리지 않도록 클릭을 받지 않는다. */
+const subscribe = () => () => {};
+
+/**
+ * 오른쪽에서 나와 3초 동안 보였다가 다시 오른쪽으로 들어가는 알림.
+ * 아래에 있는 버튼을 가리지 않도록 클릭을 받지 않는다.
+ * 카드 안에서 써도 다른 카드에 가려지지 않게 body에 바로 그린다.
+ */
 export function Toast({
   message,
   onClose,
@@ -20,7 +29,14 @@ export function Toast({
   message: ToastMessage | null;
   onClose: () => void;
 }) {
-  return (
+  // 서버에는 body가 없어서 브라우저에서만 그린다.
+  const inBrowser = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+  if (!inBrowser) return null;
+  return createPortal(
     <div
       role="status"
       className="pointer-events-none fixed inset-x-4 bottom-4 z-20 sm:left-auto sm:w-140 lg:right-18 lg:bottom-18"
@@ -36,6 +52,7 @@ export function Toast({
           <p className="text-caption-m text-body">{message.description}</p>
         </div>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }
