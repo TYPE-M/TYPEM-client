@@ -6,9 +6,10 @@ import {
 } from "./actions";
 
 const cookieStore = vi.hoisted(() => new Map<string, string>());
+const revalidatePath = vi.hoisted(() => vi.fn());
 
 vi.mock("server-only", () => ({}));
-vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+vi.mock("next/cache", () => ({ revalidatePath }));
 vi.mock("next/server", () => ({ connection: vi.fn() }));
 vi.mock("next/navigation", () => ({
   redirect: (url: string) => {
@@ -44,6 +45,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   fetchMock.mockReset();
+  revalidatePath.mockReset();
   cookieStore.clear();
 });
 
@@ -75,6 +77,21 @@ describe("같은 검사를 두 탭에서 풀 때", () => {
       status: "synced",
       state: STATE,
     });
+  });
+
+  it("다른 탭이 먼저 끝냈으면 화면을 다시 그리지 않는다", async () => {
+    // 쿠키 없이 검사 화면을 다시 그리면 새 검사가 시작된다.
+    const finished = { ...STATE, finished: true };
+    fetchMock.mockImplementation(async () => Response.json(finished));
+    await saveAnswerAction("mine", 1, 5);
+    expect(revalidatePath).toHaveBeenCalledOnce();
+
+    cookieStore.delete("typem_test");
+    await expect(saveAnswerAction("mine", 1, 5)).resolves.toEqual({
+      status: "saved",
+      state: finished,
+    });
+    expect(revalidatePath).toHaveBeenCalledOnce();
   });
 
   it("다른 탭이 먼저 끝냈으면 같은 결과로 이동한다", async () => {
