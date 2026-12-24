@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { MajorSummary, TestResult, Track } from "@/lib/api/types";
-import { findFit, pickMajorsToCompare, pickPair } from "./fit";
+import {
+  findFit,
+  pickMajorsToCompare,
+  pickPair,
+  putRecommendedFirst,
+} from "./fit";
 
 function major(majorId: string, track: Track = "GENERAL"): MajorSummary {
   return { majorId, name: majorId, track, description: null };
@@ -43,6 +48,25 @@ describe("findFit", () => {
   it("결과나 전공의 점수가 없으면 null이다", () => {
     expect(findFit(null, "frontend")).toBeNull();
     expect(findFit(RESULT, "security")).toBeNull();
+  });
+});
+
+describe("putRecommendedFirst", () => {
+  it("추천받은 전공을 순위대로 앞에 놓고 나머지 순서는 지킨다", () => {
+    expect(ids(putRecommendedFirst(MAJORS, RESULT))).toEqual([
+      "devops",
+      "ios",
+      "backend",
+      "frontend",
+      "security",
+      "cloud",
+    ]);
+  });
+
+  it("결과가 없거나 추천받은 전공이 목록에 없으면 순서를 바꾸지 않는다", () => {
+    const skills = MAJORS.slice(4);
+    expect(putRecommendedFirst(MAJORS, null)).toEqual(MAJORS);
+    expect(putRecommendedFirst(skills, RESULT)).toEqual(skills);
   });
 });
 
