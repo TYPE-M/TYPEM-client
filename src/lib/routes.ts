@@ -10,12 +10,17 @@ export type LoginFailure = "cancelled" | "error";
 /** 로그인하고 돌아올 로드맵의 전공 id를 알리는 주소 값 */
 export const ROADMAP_PARAM = "roadmap";
 
+/** 로그인하고 마이페이지로 돌아온다고 알리는 주소 값 */
+export const RESULTS_PARAM = "results";
+
 export const ROUTES = {
   home: "/",
   login: "/login",
   /** 로그인하면 그 전공의 로드맵으로 돌아온다. */
   loginToRoadmap: (majorId: string) =>
     `/login?${ROADMAP_PARAM}=${encodeURIComponent(majorId)}`,
+  /** 로그인하면 마이페이지로 돌아온다. */
+  loginToResults: `/login?${RESULTS_PARAM}=1`,
   loginFailed: (failure: LoginFailure) => `/?${LOGIN_PARAM}=${failure}`,
   test: "/test",
   restartTest: "/test?restart=1",
