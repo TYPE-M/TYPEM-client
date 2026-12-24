@@ -9,6 +9,8 @@ import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 import { findFit, pickMajorsToCompare } from "./fit";
 import { loadMajors } from "./load-majors";
+import { getFullName } from "./major-name";
+import { MajorTitle } from "./major-title";
 
 const CARD =
   "flex flex-col gap-5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
@@ -18,7 +20,7 @@ export function MajorDetailView({ major }: { major: MajorDetail }) {
   return (
     <div className="flex flex-col gap-10 xl:flex-row xl:gap-16">
       <article className="flex min-w-0 flex-1 flex-col gap-6">
-        <h1 className="text-heading-2 sm:text-heading-1">{major.name}</h1>
+        <MajorTitle>{getFullName(major)}</MajorTitle>
         {works && (
           <Section title="하는 일">
             <p className="whitespace-pre-line">{works}</p>

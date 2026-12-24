@@ -4,6 +4,7 @@ import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 import type { Fit } from "./fit";
 import { MAJOR_MAKES } from "./major-makes";
+import { getFullName } from "./major-name";
 import { TechIcons } from "./tech-icons";
 
 const RANK_BACKGROUNDS = ["bg-rank-card-1", "bg-rank-card-2", "bg-rank-card-3"];
@@ -36,7 +37,7 @@ export function MajorCard({
               href={ROUTES.major(major.majorId)}
               className="after:absolute after:inset-0 after:rounded-lg"
             >
-              {major.name}
+              {getFullName(major)}
             </Link>
           </h2>
           {rankBackground && (
