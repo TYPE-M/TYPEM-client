@@ -14,6 +14,11 @@ const CHECK_FAILED: ToastMessage = {
   title: "저장하지 못했어요",
   description: "잠시 후 다시 시도해 주세요.",
 };
+const ROADMAP_CHANGED: ToastMessage = {
+  tone: "warning",
+  title: "로드맵이 바뀌었어요",
+  description: "방금 누른 항목이 없어져서 새 로드맵을 불러왔어요.",
+};
 
 export function RoadmapChecklist({
   name,
@@ -48,6 +53,7 @@ export function RoadmapChecklist({
         () => "failed" as const,
       );
       if (outcome === "login") loginRef.current?.showModal();
+      if (outcome === "changed") showToast(ROADMAP_CHANGED);
       if (outcome === "failed") showToast(CHECK_FAILED);
     });
   }
