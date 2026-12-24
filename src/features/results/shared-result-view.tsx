@@ -4,11 +4,11 @@ import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Panel } from "@/components/ui/panel";
 import { AboutMajor } from "@/features/majors/about-major";
+import { getFullName } from "@/features/majors/major-name";
+import { MajorTitle } from "@/features/majors/major-title";
 import { ROUTES } from "@/lib/routes";
 import type { ResultWithMajor } from "./load-result";
-import { getResultName } from "./result-name";
 import { ResultSummary } from "./result-summary";
-import { ResultTitle } from "./result-title";
 
 /** 링크를 받은 사람이 보는 결과. 검사에서 고른 답이 드러나는 추천 이유는 넣지 않는다. */
 export function SharedResultView({ result, major }: ResultWithMajor) {
@@ -17,7 +17,7 @@ export function SharedResultView({ result, major }: ResultWithMajor) {
       <header className="flex flex-col gap-6 xl:flex-row xl:items-end xl:gap-3">
         <div className="flex flex-1 flex-col items-start gap-3.5">
           <StepBadge>친구의 검사 결과</StepBadge>
-          <ResultTitle>{getResultName(major.majorId, major.name)}</ResultTitle>
+          <MajorTitle>{getFullName(major)}</MajorTitle>
         </div>
         <TestLink />
       </header>

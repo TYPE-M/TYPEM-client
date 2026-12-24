@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { LoadFailed } from "@/components/ui/load-failed";
 import { loadResult } from "@/features/results/load-result";
-import { getResultName } from "@/features/results/result-name";
+import { getFullName } from "@/features/majors/major-name";
 import { ResultSkeleton } from "@/features/results/result-skeleton";
 import { SharedResultView } from "@/features/results/shared-result-view";
 import { getResult } from "@/lib/api/results";
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await connection();
   const result = await getResult(resultId).catch(() => null);
   const title = result
-    ? `친구의 추천 전공은 ${getResultName(result.top[0].majorId, result.top[0].name)}`
+    ? `친구의 추천 전공은 ${getFullName(result.top[0])}`
     : "친구의 검사 결과";
   const description = "나에게 맞는 전공도 TYPE:M에서 찾아보세요.";
   return {
