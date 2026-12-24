@@ -6,6 +6,7 @@ import {
   pickPair,
   putRecommendedFirst,
 } from "./fit";
+import { SIMILAR_MAJORS } from "./similar-majors";
 
 function major(majorId: string, track: Track = "GENERAL"): MajorSummary {
   return { majorId, name: majorId, track, description: null };
@@ -87,6 +88,15 @@ describe("pickMajorsToCompare", () => {
       "frontend",
       "backend",
     ]);
+  });
+
+  it("비슷한 전공은 모두 정해 둔 전공이고 자기 자신이 아니다", () => {
+    for (const [majorId, similar] of Object.entries(SIMILAR_MAJORS)) {
+      expect(similar).not.toContain(majorId);
+      expect(Object.keys(SIMILAR_MAJORS)).toEqual(
+        expect.arrayContaining(similar),
+      );
+    }
   });
 });
 
