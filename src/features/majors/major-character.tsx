@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type CharacterTheme = {
   /** 피그마 캐릭터의 배경색 */
   background: string;
@@ -64,3 +66,59 @@ export const CHARACTERS: Record<string, CharacterTheme> = {
     nickname: "손안에 세상을 담는 제작자",
   },
 };
+
+/** 흰 카드들 사이에서 튀지 않게 캐릭터의 배경색을 흰색에 섞어 옅게 쓴다. */
+function tint(majorId: string, percent: number) {
+  const color =
+    CHARACTERS[majorId]?.background ?? "var(--background-color-brand)";
+  return `color-mix(in oklab, ${color} ${percent}%, var(--background-color-surface))`;
+}
+
+/** CharacterScene을 담는 카드의 배경 */
+export function getSceneBackground(majorId: string) {
+  return tint(majorId, 25);
+}
+
+/** 언덕은 화면보다 넓은 타원이라 어느 폭에서나 완만하게 보인다. */
+const HILL = "absolute left-1/2 -z-10 -translate-x-1/2 rounded-[50%]";
+
+/**
+ * 언덕 위에 선 전공 캐릭터. 언덕이 바깥으로 넘치므로 isolate overflow-hidden인 카드 안에 둔다.
+ * 움직임은 SVG 파일 안에 있고, 동작 줄이기를 켠 기기에서는 멈춰 있다.
+ */
+export function CharacterScene({
+  major: { majorId, name },
+}: {
+  major: { majorId: string; name: string };
+}) {
+  return (
+    <div className="relative shrink-0">
+      <div
+        aria-hidden
+        style={{ background: tint(majorId, 45) }}
+        className={`${HILL} top-[62%] h-300 w-500`}
+      />
+      <div
+        aria-hidden
+        style={{ background: tint(majorId, 80) }}
+        className={`${HILL} top-[78%] h-300 w-400`}
+      />
+      {CHARACTERS[majorId] && (
+        <>
+          <div
+            aria-hidden
+            className="absolute top-[91.5%] left-1/2 -z-10 h-[5%] w-2/5 -translate-x-1/2 rounded-[50%] bg-inverse/10"
+          />
+          <Image
+            src={`/characters/${majorId}.svg`}
+            alt={`${name} 캐릭터`}
+            width={760}
+            height={800}
+            loading="eager"
+            className="h-auto w-80"
+          />
+        </>
+      )}
+    </div>
+  );
+}
