@@ -6,6 +6,7 @@ import { FitBar } from "@/features/results/fit-list";
 import { getLastResult } from "@/features/results/last-result";
 import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
+import { AboutMajor } from "./about-major";
 import { findFit, pickMajorsToCompare } from "./fit";
 import { loadMajors } from "./load-majors";
 import {
@@ -21,19 +22,14 @@ const CARD =
   "flex flex-col gap-5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
 
 export function MajorDetailView({ major }: { major: MajorDetail }) {
-  const works = major.detail ?? major.description;
   return (
     <div className="flex flex-col gap-6">
       <Header major={major} />
       <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
         <div className="flex min-w-0 flex-1 flex-col gap-6">
-          {works && (
-            <Section title="하는 일">
-              <p className="text-body-m whitespace-pre-line text-body">
-                {works}
-              </p>
-            </Section>
-          )}
+          <Section title="하는 일">
+            <AboutMajor major={major} />
+          </Section>
           {major.seniorAdvice && (
             <Section title="선배 조언">
               <blockquote className="border-l-4 border-recommended pl-5 text-body-m whitespace-pre-line">
