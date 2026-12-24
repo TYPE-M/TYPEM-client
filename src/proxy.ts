@@ -84,11 +84,12 @@ function refreshOnce(refreshToken: string): Promise<Refreshed> {
   return started;
 }
 
+// 로그인하고 돌아오는 /auth/callback은 새 토큰을 저장하므로, 여기서 같은 쿠키를 바꾸지 않는다.
 export const config = {
   matcher: [
     {
       source:
-        "/((?!_next/static|_next/image|tech/|characters/|favicon.ico|icon.svg).*)",
+        "/((?!auth/callback|_next/static|_next/image|tech/|characters/|favicon.ico|icon.svg).*)",
       has: [{ type: "cookie", key: "typem_refresh" }],
     },
   ],

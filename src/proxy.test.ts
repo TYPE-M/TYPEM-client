@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
-import { proxy } from "./proxy";
+import { config, proxy } from "./proxy";
 
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
@@ -71,4 +72,16 @@ it("일시적인 오류면 쿠키를 그대로 두고 다음에 다시 갱신한
   vi.advanceTimersByTime(MINUTE);
   await open({ typem_refresh: "e" });
   expect(fetchMock).toHaveBeenCalledTimes(2);
+});
+
+it("로그인하고 돌아온 요청에서는 쿠키를 바꾸지 않는다", () => {
+  const matches = (url: string) =>
+    unstable_doesMiddlewareMatch({
+      config,
+      url,
+      cookies: { typem_refresh: "a" },
+    });
+  expect(matches("/auth/callback?code=a&state=b")).toBe(false);
+  expect(matches("/")).toBe(true);
+  expect(matches("/results")).toBe(true);
 });
