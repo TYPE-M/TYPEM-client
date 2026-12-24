@@ -45,9 +45,9 @@ it("다른 기기에서 검사했어도 로그인하면 내 결과다", async ()
   await expect(isMyResult("friend")).resolves.toBe(false);
 });
 
-it("결과 목록을 불러오지 못하면 내 결과로 보지 않는다", async () => {
+it("결과 목록을 불러오지 못하면 남의 결과와 구분한다", async () => {
   viewer.getViewer.mockResolvedValue({ results: "failed" });
-  await expect(isMyResult("account")).resolves.toBe(false);
+  await expect(isMyResult("account")).resolves.toBe("failed");
 });
 
 it("최근에 끝낸 20개만 기억한다", async () => {
