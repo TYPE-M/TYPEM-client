@@ -53,7 +53,8 @@ function refreshOnce(refreshToken: string): Promise<Tokens | null> {
 export const config = {
   matcher: [
     {
-      source: "/((?!_next/static|_next/image|tech/|favicon.ico|icon.svg).*)",
+      source:
+        "/((?!_next/static|_next/image|tech/|characters/|favicon.ico|icon.svg).*)",
       has: [{ type: "cookie", key: "typem_refresh" }],
     },
   ],
