@@ -10,6 +10,11 @@ const CONTENTS = {
     description: "이 탭의 검사는 이어서 풀 수 없어요.",
     button: "새 검사로 이동",
   },
+  gone: {
+    title: "풀던 검사가 없어졌어요",
+    description: "검사 기록이 지워져서 이어서 풀 수 없어요.",
+    button: "새로 시작",
+  },
 };
 
 export type EndReason = keyof typeof CONTENTS;

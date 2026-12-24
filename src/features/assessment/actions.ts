@@ -33,7 +33,10 @@ export async function startTestAction(): Promise<void> {
 /** 이 탭의 검사를 더 진행할 수 없거나 요청이 실패한 이유 */
 export type Refusal =
   /** 다른 탭에서 새 검사를 시작했다. */
-  "replaced" | "failed";
+  | "replaced"
+  /** 서버에서 검사가 지워졌다. */
+  | "gone"
+  | "failed";
 
 export type SaveOutcome =
   { status: "saved"; state: TestState } | { status: Refusal };
@@ -103,6 +106,9 @@ async function isReplaced(testId: string): Promise<boolean> {
 }
 
 function toRefusal(error: unknown): Refusal {
+  if (error instanceof ApiError && error.code === "TEST_NOT_FOUND") {
+    return "gone";
+  }
   console.error("검사를 진행하지 못했습니다.", error);
   return "failed";
 }
