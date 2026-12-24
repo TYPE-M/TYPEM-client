@@ -9,8 +9,14 @@ import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 import { findFit, pickMajorsToCompare } from "./fit";
 import { loadMajors } from "./load-majors";
+import {
+  CHARACTERS,
+  CharacterScene,
+  getSceneBackground,
+} from "./major-character";
 import { getFullName } from "./major-name";
 import { MajorTitle } from "./major-title";
+import { TRACK_NAMES } from "./tracks";
 
 const CARD =
   "flex flex-col gap-5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
@@ -18,47 +24,70 @@ const CARD =
 export function MajorDetailView({ major }: { major: MajorDetail }) {
   const works = major.detail ?? major.description;
   return (
-    <div className="flex flex-col gap-10 xl:flex-row xl:gap-16">
-      <article className="flex min-w-0 flex-1 flex-col gap-6">
-        <MajorTitle>{getFullName(major)}</MajorTitle>
-        {works && (
-          <Section title="하는 일">
-            <p className="whitespace-pre-line">{works}</p>
-          </Section>
-        )}
-        {major.coreSkills.length > 0 && (
-          <Section title="핵심 기술">
-            <ul className="flex flex-wrap gap-2">
-              {major.coreSkills.map((skill) => (
-                <li key={skill} className="flex">
-                  <Tag>{skill}</Tag>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        )}
-        {major.seniorAdvice && (
-          <Section title="선배 조언">
-            <blockquote className="whitespace-pre-line">
-              &ldquo;{major.seniorAdvice}&rdquo;
-            </blockquote>
-          </Section>
-        )}
-        <Link
-          href={ROUTES.roadmap(major.majorId)}
-          className={`self-end ${buttonStyles("primary", "l")}`}
-        >
-          로드맵 보기
-          <Icon name="arrow-right" />
-        </Link>
-      </article>
-      <aside className="flex flex-col gap-6 xl:w-105 xl:shrink-0">
-        <Suspense>
-          <FitCard majorId={major.majorId} />
-          <CompareCard major={major} />
-        </Suspense>
-      </aside>
+    <div className="flex flex-col gap-6">
+      <Header major={major} />
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+        <div className="flex min-w-0 flex-1 flex-col gap-6">
+          {works && (
+            <Section title="하는 일">
+              <p className="whitespace-pre-line">{works}</p>
+            </Section>
+          )}
+          {major.coreSkills.length > 0 && (
+            <Section title="핵심 기술">
+              <ul className="flex flex-wrap gap-2">
+                {major.coreSkills.map((skill) => (
+                  <li key={skill} className="flex">
+                    <Tag>{skill}</Tag>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
+          {major.seniorAdvice && (
+            <Section title="선배 조언">
+              <blockquote className="whitespace-pre-line">
+                &ldquo;{major.seniorAdvice}&rdquo;
+              </blockquote>
+            </Section>
+          )}
+        </div>
+        <aside className="flex flex-col gap-6 xl:w-105 xl:shrink-0">
+          <Suspense>
+            <FitCard majorId={major.majorId} />
+            <CompareCard major={major} />
+          </Suspense>
+        </aside>
+      </div>
     </div>
+  );
+}
+
+function Header({ major }: { major: MajorDetail }) {
+  return (
+    <header
+      style={{ background: getSceneBackground(major.majorId) }}
+      className="@container isolate overflow-hidden rounded-lg border border-default shadow-card"
+    >
+      <div className="flex flex-col items-center justify-between gap-2 p-6 text-center @3xl:flex-row @3xl:px-14 @3xl:py-4 @3xl:text-left">
+        <div className="flex min-w-0 flex-col items-center gap-3 @3xl:items-start">
+          <p className="text-title-m text-body">{TRACK_NAMES[major.track]}</p>
+          <MajorTitle>{getFullName(major)}</MajorTitle>
+          <p className="text-heading-3 text-brand">
+            {CHARACTERS[major.majorId]?.nickname}
+          </p>
+          <p className="text-body-m text-body">{major.description}</p>
+          <Link
+            href={ROUTES.roadmap(major.majorId)}
+            className={`mt-4 ${buttonStyles("primary", "m")}`}
+          >
+            로드맵 보기
+            <Icon name="arrow-right" />
+          </Link>
+        </div>
+        <CharacterScene major={major} />
+      </div>
+    </header>
   );
 }
 
