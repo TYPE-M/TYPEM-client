@@ -89,11 +89,7 @@ async function FitCard({ majorId }: { majorId: string }) {
 }
 
 async function CompareCard({ major }: { major: MajorDetail }) {
-  const [majors, lastResult] = await Promise.all([
-    loadMajors(),
-    getLastResult(),
-  ]);
-  const others = pickMajorsToCompare(major, majors ?? [], lastResult);
+  const others = pickMajorsToCompare(major, (await loadMajors()) ?? []);
   if (others.length === 0) return null;
   return (
     <section aria-labelledby="compare-title" className={CARD}>

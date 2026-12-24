@@ -6,6 +6,7 @@ import {
   pickPair,
   putRecommendedFirst,
 } from "./fit";
+import { SIMILAR_MAJORS } from "./similar-majors";
 
 function major(majorId: string, track: Track = "GENERAL"): MajorSummary {
   return { majorId, name: majorId, track, description: null };
@@ -71,25 +72,31 @@ describe("putRecommendedFirst", () => {
 });
 
 describe("pickMajorsToCompare", () => {
-  it("결과가 있으면 추천받은 다른 전공을 고른다", () => {
-    expect(ids(pickMajorsToCompare(MAJORS[2], MAJORS, RESULT))).toEqual([
-      "ios",
+  it("타입이 달라도 배우는 내용이 비슷한 전공을 먼저 고른다", () => {
+    expect(ids(pickMajorsToCompare(major("devops"), MAJORS))).toEqual([
+      "cloud",
       "backend",
-    ]);
-    expect(ids(pickMajorsToCompare(MAJORS[0], MAJORS, RESULT))).toEqual([
-      "devops",
-      "ios",
     ]);
   });
 
-  it("결과가 없으면 같은 타입의 다른 전공을 고른다", () => {
-    expect(ids(pickMajorsToCompare(MAJORS[4], MAJORS, null))).toEqual([
-      "cloud",
-    ]);
-    expect(ids(pickMajorsToCompare(MAJORS[0], MAJORS, null))).toEqual([
-      "backend",
+  it("비슷한 전공이 모자라면 같은 타입의 다른 전공으로 채운다", () => {
+    expect(ids(pickMajorsToCompare(major("cloud", "SKILL"), MAJORS))).toEqual([
       "devops",
+      "security",
     ]);
+    expect(ids(pickMajorsToCompare(major("new"), MAJORS))).toEqual([
+      "frontend",
+      "backend",
+    ]);
+  });
+
+  it("비슷한 전공은 모두 정해 둔 전공이고 자기 자신이 아니다", () => {
+    for (const [majorId, similar] of Object.entries(SIMILAR_MAJORS)) {
+      expect(similar).not.toContain(majorId);
+      expect(Object.keys(SIMILAR_MAJORS)).toEqual(
+        expect.arrayContaining(similar),
+      );
+    }
   });
 });
 
@@ -101,13 +108,13 @@ describe("pickPair", () => {
     expect(pair(["cloud", "frontend"])).toEqual(["cloud", "frontend"]);
   });
 
-  it("하나가 없거나 잘못됐거나 같으면 어울리는 전공으로 채운다", () => {
+  it("하나가 없거나 잘못됐거나 같으면 비슷한 전공으로 채운다", () => {
     expect(pair(["security", undefined])).toEqual(["security", "cloud"]);
     expect(pair(["nope", "ios"])).toEqual(["ios", "frontend"]);
-    expect(pair(["ios", "ios"], RESULT)).toEqual(["ios", "devops"]);
+    expect(pair(["devops", "devops"], RESULT)).toEqual(["devops", "cloud"]);
   });
 
-  it("받은 전공이 없으면 추천 전공, 결과도 없으면 앞의 두 전공을 고른다", () => {
+  it("받은 전공이 없으면 추천받은 1, 2순위, 결과도 없으면 앞의 두 전공을 고른다", () => {
     expect(pair([], RESULT)).toEqual(["devops", "ios"]);
     expect(pair([])).toEqual(["frontend", "backend"]);
   });
