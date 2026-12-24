@@ -1,4 +1,5 @@
 import type { MajorSummary, TestResult } from "@/lib/api/types";
+import { SIMILAR_MAJORS } from "./similar-majors";
 
 export type Fit = {
   /** 1부터 시작한다. */
@@ -40,33 +41,40 @@ function findRecommended<T extends MajorSummary>(
 
 const COMPARE_COUNT = 2;
 
-/** 추천받은 다른 전공을 먼저 고르고, 검사 결과가 없으면 같은 타입에서 고른다. */
+/** 배우는 내용이 비슷한 전공을 먼저 고르고, 모자라면 같은 타입에서 채운다. */
 export function pickMajorsToCompare(
   major: MajorSummary,
   majors: MajorSummary[],
-  result: TestResult | null,
 ): MajorSummary[] {
-  const recommended = findRecommended(majors, result);
-  const candidates = recommended.length
-    ? recommended
-    : majors.filter(({ track }) => track === major.track);
-  return candidates
-    .filter(({ majorId }) => majorId !== major.majorId)
-    .slice(0, COMPARE_COUNT);
+  const similar = (SIMILAR_MAJORS[major.majorId] ?? []).flatMap(
+    (id) => majors.find(({ majorId }) => majorId === id) ?? [],
+  );
+  const sameTrack = majors.filter(
+    (other) =>
+      other.track === major.track &&
+      other.majorId !== major.majorId &&
+      !similar.includes(other),
+  );
+  return [...similar, ...sameTrack].slice(0, COMPARE_COUNT);
 }
 
-/** 주소로 받은 두 전공. 없거나 잘못됐거나 같은 전공이면 어울리는 전공으로 채운다. */
+/**
+ * 주소로 받은 두 전공. 둘 다 없으면 추천받은 1, 2순위를 고르고,
+ * 하나가 없거나 잘못됐거나 같은 전공이면 비슷한 전공으로 채운다.
+ */
 export function pickPair(
   requestedIds: unknown[],
   majors: MajorSummary[],
   result: TestResult | null,
 ): [MajorSummary, MajorSummary] | null {
-  const find = (id: unknown) => majors.find(({ majorId }) => majorId === id);
-  const requested = requestedIds.flatMap((id) => find(id) ?? []);
-  const first = requested[0] ?? find(result?.top[0].majorId) ?? majors[0];
+  const requested = requestedIds.flatMap(
+    (id) => majors.find(({ majorId }) => majorId === id) ?? [],
+  );
+  const chosen = requested.length ? requested : findRecommended(majors, result);
+  const first = chosen[0] ?? majors[0];
   if (!first) return null;
   const second =
-    requested.find((major) => major !== first) ??
-    pickMajorsToCompare(first, majors, result)[0];
+    chosen.find((major) => major !== first) ??
+    pickMajorsToCompare(first, majors)[0];
   return second ? [first, second] : null;
 }
