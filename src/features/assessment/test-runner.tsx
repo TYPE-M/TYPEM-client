@@ -41,6 +41,12 @@ const SAVE_FAILED: ToastMessage = {
   title: "저장하지 못했어요",
   description: "잠시 후 다시 눌러주세요.",
 };
+const SYNCED: ToastMessage = {
+  tone: "warning",
+  title: "다른 탭에서 진행한 검사를 불러왔어요",
+  description:
+    "방금 누른 답은 저장하지 않았어요. 여기서부터 이어서 답해 주세요.",
+};
 
 export function TestRunner({
   testId,
@@ -128,6 +134,11 @@ export function TestRunner({
             setState(outcome.state);
             onSaved(outcome.state);
             break;
+          case "synced":
+            setState(outcome.state);
+            setRevisited(null);
+            showToast(SYNCED);
+            break;
           case "failed":
             showToast(SAVE_FAILED);
             break;
@@ -153,10 +164,13 @@ export function TestRunner({
     !typeResult?.tie && progress.answered === 0 && !trackResultSeen;
   if (typeResult?.type && justDecided) {
     return (
-      <TrackResult
-        track={typeResult.type}
-        onContinue={() => setTrackResultSeen(true)}
-      />
+      <>
+        <TrackResult
+          track={typeResult.type}
+          onContinue={() => setTrackResultSeen(true)}
+        />
+        <Toast toast={toast} onClose={hideToast} />
+      </>
     );
   }
 

@@ -39,7 +39,12 @@ export type Refusal =
   | "failed";
 
 export type SaveOutcome =
-  { status: "saved"; state: TestState } | { status: Refusal };
+  | {
+      /** synced는 다른 탭에서 먼저 진행해서, 답을 저장하지 않고 지금 상태를 불러왔다는 뜻이다. */
+      status: "saved" | "synced";
+      state: TestState;
+    }
+  | { status: Refusal };
 
 export async function saveAnswerAction(
   testId: string,
@@ -91,9 +96,8 @@ async function updateTest(
       return { status: toRefusal(error) };
     }
   }
-  // 다른 탭에서 먼저 진행한 경우다. 지금 상태를 다시 보여준다.
   try {
-    return { status: "saved", state: await getTest(testId) };
+    return { status: "synced", state: await getTest(testId) };
   } catch (error) {
     return { status: toRefusal(error) };
   }
