@@ -29,12 +29,14 @@ export function MajorDetailView({ major }: { major: MajorDetail }) {
         <div className="flex min-w-0 flex-1 flex-col gap-6">
           {works && (
             <Section title="하는 일">
-              <p className="whitespace-pre-line">{works}</p>
+              <p className="text-body-m whitespace-pre-line text-body">
+                {works}
+              </p>
             </Section>
           )}
           {major.seniorAdvice && (
             <Section title="선배 조언">
-              <blockquote className="whitespace-pre-line">
+              <blockquote className="border-l-4 border-recommended pl-5 text-body-m whitespace-pre-line">
                 &ldquo;{major.seniorAdvice}&rdquo;
               </blockquote>
             </Section>
@@ -81,9 +83,9 @@ function Header({ major }: { major: MajorDetail }) {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-2 border-t-2 border-default py-6">
+    <section className={CARD}>
       <h2 className="text-title-m">{title}</h2>
-      <div className="text-body-m text-body">{children}</div>
+      {children}
     </section>
   );
 }
