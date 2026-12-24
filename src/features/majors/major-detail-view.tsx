@@ -2,7 +2,6 @@ import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Tag } from "@/components/ui/tag";
 import { FitBar } from "@/features/results/fit-list";
 import { getLastResult } from "@/features/results/last-result";
 import type { MajorDetail } from "@/lib/api/types";
@@ -31,17 +30,6 @@ export function MajorDetailView({ major }: { major: MajorDetail }) {
           {works && (
             <Section title="하는 일">
               <p className="whitespace-pre-line">{works}</p>
-            </Section>
-          )}
-          {major.coreSkills.length > 0 && (
-            <Section title="핵심 기술">
-              <ul className="flex flex-wrap gap-2">
-                {major.coreSkills.map((skill) => (
-                  <li key={skill} className="flex">
-                    <Tag>{skill}</Tag>
-                  </li>
-                ))}
-              </ul>
             </Section>
           )}
           {major.seniorAdvice && (
