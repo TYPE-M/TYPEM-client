@@ -1,5 +1,5 @@
 import "server-only";
-import { apiFetch, bearer, post } from "./client";
+import { apiFetch, bearer, post, TIMEOUT_MS } from "./client";
 import type { AnswerValue, TestResult, TestState, Track } from "./types";
 
 export function startTest(): Promise<TestState> {
@@ -10,13 +10,17 @@ export function getTest(testId: string): Promise<TestState> {
   return apiFetch(testPath(testId), { cache: "no-store" });
 }
 
-/** 이미 답한 문항이면 답을 바꾼다. */
+/** 이미 답한 문항이면 답을 바꾼다. AI가 다음 문항을 만들면 오래 걸린다. */
 export function saveAnswer(
   testId: string,
   questionId: number,
   answer: AnswerValue,
 ): Promise<TestState> {
-  return post(`${testPath(testId)}/answers`, { questionId, answer });
+  return post(
+    `${testPath(testId)}/answers`,
+    { questionId, answer },
+    { timeoutMs: TIMEOUT_MS.long },
+  );
 }
 
 /** 성향 검사가 동점일 때만 부를 수 있다. */
@@ -24,7 +28,7 @@ export function chooseTrack(testId: string, track: Track): Promise<TestState> {
   return post(`${testPath(testId)}/answers`, { chosenType: track });
 }
 
-/** 여러 번 불러도 같은 결과를 준다. access 토큰을 보내면 내 결과로 저장된다. */
+/** 여러 번 불러도 같은 결과를 준다. access 토큰을 보내면 내 결과로 저장된다. AI가 이유를 써서 오래 걸린다. */
 export function completeTest(
   testId: string,
   accessToken?: string,
@@ -32,7 +36,10 @@ export function completeTest(
   return post(
     `${testPath(testId)}/complete`,
     {},
-    accessToken ? bearer(accessToken) : undefined,
+    {
+      headers: accessToken ? bearer(accessToken) : undefined,
+      timeoutMs: TIMEOUT_MS.long,
+    },
   );
 }
 
