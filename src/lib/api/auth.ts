@@ -21,5 +21,9 @@ export function refresh(refreshToken: string): Promise<Tokens> {
 }
 
 export function logout(accessToken: string, refreshToken: string) {
-  return post<void>("/auth/logout", { refreshToken }, bearer(accessToken));
+  return post<void>(
+    "/auth/logout",
+    { refreshToken },
+    { headers: bearer(accessToken) },
+  );
 }

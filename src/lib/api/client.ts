@@ -3,6 +3,15 @@ import type { ErrorResponse } from "./types";
 
 const API_PREFIX = "/api/v1";
 
+/** 서버의 응답을 기다리는 시간. 넘으면 다른 오류처럼 실패한다. */
+export const TIMEOUT_MS = {
+  default: 10_000,
+  /** 화면을 그리기 전에 기다리는 요청 */
+  short: 5_000,
+  /** 서버가 AI나 DataGSM의 응답을 기다렸다가 답하는 요청 */
+  long: 25_000,
+};
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -14,15 +23,29 @@ export class ApiError extends Error {
   }
 }
 
-/** TYPEM-server를 호출한다. path는 /api/v1 뒤의 경로다. 실패하면 ApiError를 던진다. */
+type RequestOptions = RequestInit & {
+  /** 없으면 TIMEOUT_MS.default */
+  timeoutMs?: number;
+};
+type SendOptions = Pick<RequestOptions, "timeoutMs"> & {
+  headers?: Record<string, string>;
+};
+
+/**
+ * TYPEM-server를 호출한다. path는 /api/v1 뒤의 경로다. 서버가 오류로 답하면 ApiError를 던진다.
+ * 서버에 연결하지 못하거나 시간이 넘으면 fetch의 에러를 그대로 던진다.
+ */
 export async function apiFetch<T>(
   path: string,
-  init?: RequestInit,
+  { timeoutMs = TIMEOUT_MS.default, ...init }: RequestOptions = {},
 ): Promise<T> {
   const baseUrl = process.env.API_BASE_URL;
   if (!baseUrl) throw new Error("API_BASE_URL 환경 변수가 없습니다.");
 
-  const response = await fetch(`${baseUrl}${API_PREFIX}${path}`, init);
+  const response = await fetch(`${baseUrl}${API_PREFIX}${path}`, {
+    ...init,
+    signal: AbortSignal.timeout(timeoutMs),
+  });
   if (!response.ok) throw await toApiError(response);
   if (response.status === 204) return undefined as T;
   return response.json();
@@ -31,29 +54,30 @@ export async function apiFetch<T>(
 export function post<T>(
   path: string,
   body: object = {},
-  headers?: Record<string, string>,
+  options?: SendOptions,
 ): Promise<T> {
-  return send("POST", path, body, headers);
+  return send("POST", path, body, options);
 }
 
 export function put<T>(
   path: string,
   body: object,
-  headers?: Record<string, string>,
+  options?: SendOptions,
 ): Promise<T> {
-  return send("PUT", path, body, headers);
+  return send("PUT", path, body, options);
 }
 
 function send<T>(
   method: string,
   path: string,
   body: object,
-  headers?: Record<string, string>,
+  { headers, timeoutMs }: SendOptions = {},
 ): Promise<T> {
   return apiFetch<T>(path, {
     method,
     headers: { "Content-Type": "application/json", ...headers },
     body: JSON.stringify(body),
+    timeoutMs,
   });
 }
 
