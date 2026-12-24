@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/ui/icon";
 import { LoadFailed } from "@/components/ui/load-failed";
 import { loadMajor } from "@/features/majors/load-majors";
+import { getFullName } from "@/features/majors/major-name";
 import {
   loadCheckedItemIds,
   loadRoadmap,
@@ -17,7 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { majorId } = await params;
   const major = await loadMajor(majorId);
   return {
-    title: major && major !== "failed" ? `${major.name} 로드맵` : "로드맵",
+    title:
+      major && major !== "failed" ? `${getFullName(major)} 로드맵` : "로드맵",
   };
 }
 
@@ -45,7 +47,7 @@ async function RoadmapContent({ params }: Pick<Props, "params">) {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1.5">
         <h1 className="text-heading-3 sm:text-heading-2">
-          {major.name} 로드맵
+          {getFullName(major)} 로드맵
         </h1>
         <p className="text-body-s text-body sm:text-body-l">
           한 단계씩 따라가며 끝낸 항목을 체크해 보세요.
@@ -59,7 +61,7 @@ async function RoadmapContent({ params }: Pick<Props, "params">) {
       )}
       {roadmap.stages.length > 0 ? (
         <RoadmapChecklist
-          name={major.name}
+          name={getFullName(major)}
           roadmap={roadmap}
           savedIds={savedIds}
         />

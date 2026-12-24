@@ -4,13 +4,14 @@ import { notFound } from "next/navigation";
 import { LoadFailed } from "@/components/ui/load-failed";
 import { MajorDetailView } from "@/features/majors/major-detail-view";
 import { loadMajor } from "@/features/majors/load-majors";
+import { getFullName } from "@/features/majors/major-name";
 
 type Props = PageProps<"/majors/[majorId]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { majorId } = await params;
   const major = await loadMajor(majorId);
-  return { title: major && major !== "failed" ? major.name : "전공" };
+  return { title: major && major !== "failed" ? getFullName(major) : "전공" };
 }
 
 export default function MajorPage({ params }: Props) {

@@ -1,5 +1,5 @@
+import { getFullName } from "@/features/majors/major-name";
 import type { TestResult } from "@/lib/api/types";
-import { getResultName } from "./result-name";
 
 const RANK_COLORS = ["bg-rank-1", "bg-rank-2", "bg-rank-3"];
 
@@ -14,7 +14,7 @@ export function FitList({
         <li key={majorId} className="flex flex-col gap-2.5">
           <p className="flex justify-between gap-4">
             <span>
-              {index + 1}순위 · {getResultName(majorId, name)}
+              {index + 1}순위 · {getFullName({ majorId, name })}
             </span>
             <span className="text-label-m">{fit}%</span>
           </p>
