@@ -7,7 +7,7 @@ import { logoutAction } from "@/features/auth/actions";
 import { MyResults } from "@/features/results/my-results";
 import { loadMyRoadmaps } from "@/features/roadmap/load-roadmap";
 import { MyRoadmaps } from "@/features/roadmap/my-roadmaps";
-import { loadViewer } from "@/lib/auth/viewer";
+import { getViewer } from "@/lib/auth/viewer";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = { title: "마이페이지" };
@@ -34,11 +34,11 @@ export default function MyPage() {
 }
 
 async function Results() {
-  const viewer = await loadViewer();
-  if (viewer === "failed") {
+  const viewer = await getViewer();
+  if (!viewer) redirect(ROUTES.home);
+  if (viewer.results === "failed") {
     return <LoadFailed title="검사 결과를 불러오지 못했어요" />;
   }
-  if (!viewer) redirect(ROUTES.home);
   return <MyResults results={viewer.results} />;
 }
 
