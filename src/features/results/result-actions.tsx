@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Toast, type ToastMessage } from "@/components/ui/toast";
+import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
 import { REPEATED_PARAM, ROUTES } from "@/lib/routes";
 
 const REPEATED: ToastMessage = {
@@ -38,9 +38,8 @@ export function ResultActions({
 }) {
   const pathname = usePathname();
   const repeated = useSearchParams().has(REPEATED_PARAM);
-  const [toast, setToast] = useState(repeated ? REPEATED : null);
+  const { toast, showToast, hideToast } = useToast(repeated ? REPEATED : null);
   const [saving, setSaving] = useState(false);
-  const closeToast = useCallback(() => setToast(null), []);
 
   useEffect(() => {
     // 주소를 그대로 복사해 공유해도 받은 사람에게는 경고가 뜨지 않게 한다.
@@ -52,9 +51,9 @@ export function ResultActions({
       await navigator.clipboard.writeText(
         window.location.origin + ROUTES.share(resultId),
       );
-      setToast(COPIED);
+      showToast(COPIED);
     } catch {
-      setToast(COPY_FAILED);
+      showToast(COPY_FAILED);
     }
   }
 
@@ -67,7 +66,7 @@ export function ResultActions({
       );
     } catch (error) {
       console.error("결과 이미지를 받지 못했습니다.", error);
-      setToast(SAVE_FAILED);
+      showToast(SAVE_FAILED);
     }
     setSaving(false);
   }
@@ -91,7 +90,7 @@ export function ResultActions({
         결과 공유
         <Icon name="link" />
       </button>
-      <Toast message={toast} onClose={closeToast} />
+      <Toast toast={toast} onClose={hideToast} />
     </div>
   );
 }

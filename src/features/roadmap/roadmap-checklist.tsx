@@ -1,14 +1,8 @@
 "use client";
 
-import {
-  startTransition,
-  useCallback,
-  useOptimistic,
-  useRef,
-  useState,
-} from "react";
+import { startTransition, useOptimistic, useRef } from "react";
 import { Icon } from "@/components/ui/icon";
-import { Toast, type ToastMessage } from "@/components/ui/toast";
+import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
 import type { Roadmap, RoadmapItem } from "@/lib/api/types";
 import { checkItemAction } from "./actions";
 import { LoginDialog } from "./login-dialog";
@@ -32,8 +26,7 @@ export function RoadmapChecklist({
   savedIds: string[] | null;
 }) {
   const loginRef = useRef<HTMLDialogElement>(null);
-  const [toast, setToast] = useState<ToastMessage | null>(null);
-  const closeToast = useCallback(() => setToast(null), []);
+  const { toast, showToast, hideToast } = useToast();
   // 저장을 기다리는 동안 먼저 보여준다. 저장하지 못하면 서버에 있는 상태로 돌아간다.
   const [checkedIds, setChecked] = useOptimistic(
     savedIds ?? [],
@@ -55,7 +48,7 @@ export function RoadmapChecklist({
         () => "failed" as const,
       );
       if (outcome === "login") loginRef.current?.showModal();
-      if (outcome === "failed") setToast(CHECK_FAILED);
+      if (outcome === "failed") showToast(CHECK_FAILED);
     });
   }
 
@@ -104,7 +97,7 @@ export function RoadmapChecklist({
         ))}
       </ol>
       <LoginDialog ref={loginRef} majorId={majorId} />
-      <Toast message={toast} onClose={closeToast} />
+      <Toast toast={toast} onClose={hideToast} />
     </>
   );
 }

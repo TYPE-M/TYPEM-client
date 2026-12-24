@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
 const TONES = {
@@ -15,6 +15,26 @@ export type ToastMessage = {
   description: string;
 };
 
+type ToastState = {
+  /** 띄울 때마다 1씩 늘어난다. */
+  id: number;
+  message: ToastMessage | null;
+};
+
+/** 같은 알림을 다시 띄워도 처음부터 움직이도록 띄울 때마다 새 id를 준다. */
+export function useToast(initial: ToastMessage | null = null) {
+  const [toast, setToast] = useState<ToastState>({ id: 0, message: initial });
+  const showToast = useCallback(
+    (message: ToastMessage) => setToast(({ id }) => ({ id: id + 1, message })),
+    [],
+  );
+  const hideToast = useCallback(
+    () => setToast(({ id }) => ({ id, message: null })),
+    [],
+  );
+  return { toast, showToast, hideToast };
+}
+
 const subscribe = () => () => {};
 
 /**
@@ -23,10 +43,11 @@ const subscribe = () => () => {};
  * 카드 안에서 써도 다른 카드에 가려지지 않게 body에 바로 그린다.
  */
 export function Toast({
-  message,
+  toast: { id, message },
   onClose,
 }: {
-  message: ToastMessage | null;
+  /** useToast가 준 값 */
+  toast: ToastState;
   onClose: () => void;
 }) {
   // 서버에는 body가 없어서 브라우저에서만 그린다.
@@ -43,8 +64,7 @@ export function Toast({
     >
       {message && (
         <div
-          // 다른 알림으로 바뀌면 처음부터 다시 움직인다.
-          key={message.title}
+          key={id}
           onAnimationEnd={onClose}
           className={`flex animate-toast flex-col gap-1 rounded-md border px-6 py-5 shadow-raised motion-reduce:animate-toast-fade ${TONES[message.tone]}`}
         >
