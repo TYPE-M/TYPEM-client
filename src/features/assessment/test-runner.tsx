@@ -6,7 +6,7 @@ import {
   useSyncExternalStore,
   useTransition,
 } from "react";
-import { Toast, type ToastMessage } from "@/components/ui/toast";
+import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
 import type { AnswerValue, TestState, Track } from "@/lib/api/types";
 import {
   chooseTrackAction,
@@ -57,8 +57,7 @@ export function TestRunner({
   const [revisited, setRevisited] = useState<AnsweredQuestion | null>(null);
   const [sentAnswer, setSentAnswer] = useState<AnswerValue | null>(null);
   const [trackResultSeen, setTrackResultSeen] = useState(false);
-  const [toast, setToast] = useState<ToastMessage | null>(null);
-  const closeToast = useCallback(() => setToast(null), []);
+  const { toast, showToast, hideToast } = useToast();
   const [pending, startTransition] = useTransition();
 
   const finish = useCallback(
@@ -108,14 +107,14 @@ export function TestRunner({
     action: () => Promise<TestState | null>,
     onSaved: (next: TestState) => void,
   ) {
-    setToast(null);
+    hideToast();
     startTransition(async () => {
       const next = await action().catch(() => null);
       // await 뒤의 상태 변경은 다시 transition으로 감싸야 한 번에 반영된다.
       startTransition(() => {
         setSentAnswer(null);
         if (!next) {
-          setToast(SAVE_FAILED);
+          showToast(SAVE_FAILED);
           return;
         }
         setState(next);
@@ -162,7 +161,7 @@ export function TestRunner({
       ) : (
         <TrackChoice disabled={pending} onChoose={choose} />
       )}
-      <Toast message={toast} onClose={closeToast} />
+      <Toast toast={toast} onClose={hideToast} />
     </>
   );
 }

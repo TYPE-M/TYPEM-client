@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useRef, useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Toast, type ToastMessage } from "@/components/ui/toast";
+import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
 import { TrashIcon } from "@/components/ui/trash-icon";
 import { getFullName } from "@/features/majors/major-name";
 import type { MyResult } from "@/lib/api/types";
@@ -24,8 +24,7 @@ export function MyResults({ results }: { results: MyResult[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [deleting, startTransition] = useTransition();
-  const [toast, setToast] = useState<ToastMessage | null>(null);
-  const closeToast = useCallback(() => setToast(null), []);
+  const { toast, showToast, hideToast } = useToast();
 
   function confirmDelete(resultId: string) {
     setSelectedId(resultId);
@@ -34,13 +33,13 @@ export function MyResults({ results }: { results: MyResult[] }) {
 
   function deleteSelected() {
     if (!selectedId) return;
-    setToast(null);
+    hideToast();
     startTransition(async () => {
       const deleted = await deleteResultAction(selectedId).catch(() => false);
       dialogRef.current?.close();
       // 누른 버튼이 목록에서 사라지므로 제목으로 초점을 옮긴다.
       if (deleted) titleRef.current?.focus();
-      else setToast(DELETE_FAILED);
+      else showToast(DELETE_FAILED);
     });
   }
 
@@ -75,7 +74,7 @@ export function MyResults({ results }: { results: MyResult[] }) {
         deleting={deleting}
         onConfirm={deleteSelected}
       />
-      <Toast message={toast} onClose={closeToast} />
+      <Toast toast={toast} onClose={hideToast} />
     </section>
   );
 }
