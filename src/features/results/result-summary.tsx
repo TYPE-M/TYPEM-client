@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Tag } from "@/components/ui/tag";
 import { loadMajors } from "@/features/majors/load-majors";
 import type { MajorDetail } from "@/lib/api/types";
@@ -27,11 +27,12 @@ function MajorCard({ major }: { major: MajorDetail }) {
   return (
     <section
       aria-label="추천 전공"
-      className={`${CARD} justify-between gap-4.5`}
+      className={`${CARD} divide-y divide-default py-0 sm:py-0`}
     >
-      <p className="text-title-m">{major.description}</p>
-      <div className="flex flex-col gap-2.5">
-        <h2 className="text-body-s text-body">핵심 기술</h2>
+      <MajorFact title="한 줄 소개">
+        <p className="text-title-m">{major.description}</p>
+      </MajorFact>
+      <MajorFact title="핵심 기술">
         <ul className="flex flex-wrap gap-2">
           {major.coreSkills.map((skill) => (
             <li key={skill} className="flex">
@@ -39,13 +40,31 @@ function MajorCard({ major }: { major: MajorDetail }) {
             </li>
           ))}
         </ul>
-      </div>
+      </MajorFact>
       {major.seniorAdvice && (
-        <blockquote className="text-body-m whitespace-pre-line text-body">
-          &ldquo;{major.seniorAdvice}&rdquo;
-        </blockquote>
+        <MajorFact title="선배 조언">
+          <blockquote className="text-body-m whitespace-pre-line">
+            &ldquo;{major.seniorAdvice}&rdquo;
+          </blockquote>
+        </MajorFact>
       )}
     </section>
+  );
+}
+
+/** 옆 카드가 더 높으면 남는 높이를 나눠 갖는다. */
+function MajorFact({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex grow flex-col justify-center gap-3 py-6">
+      <h2 className="text-label-m text-body">{title}</h2>
+      {children}
+    </div>
   );
 }
 
