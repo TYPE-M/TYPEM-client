@@ -3,9 +3,12 @@ import type { CSSProperties } from "react";
 import { ImageResponse } from "next/og";
 import { getFullName } from "@/features/majors/major-name";
 import { readPretendard } from "@/lib/pretendard";
+import { fitLines } from "./fit-lines";
 import type { ResultWithMajor } from "./load-result";
 
 const SIZE = { width: 1484, height: 640 };
+/** 선배 조언이 카드 밖으로 나가지 않는 크기 */
+const ADVICE = { fontSize: 18, lineHeight: 26, width: 624, maxLines: 8 };
 const RANK_COLORS = ["#003b7a", "#7fa5d0", "#b5cce6"];
 
 // ImageResponse는 Tailwind 토큰을 읽지 못해서 globals.css의 값을 옮겨 적는다.
@@ -108,18 +111,29 @@ export async function createResultImage({
             </div>
           </div>
           {major.seniorAdvice && (
-            // ImageResponse는 keep-all과 함께 쓰면 줄바꿈 문자를 무시해서 줄마다 나눈다.
+            // ImageResponse는 keep-all과 함께 쓰면 줄바꿈 문자를 무시해서 문단마다 나눈다.
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
-                fontSize: 18,
+                fontSize: ADVICE.fontSize,
+                lineHeight: `${ADVICE.lineHeight}px`,
                 color: "#4a566b",
               }}
             >
-              {`“${major.seniorAdvice}”`.split(/\r?\n/).map((line, index) => (
-                <div key={index} style={{ minHeight: 26 }}>
-                  {line}
+              {fitLines(`“${major.seniorAdvice}”`, {
+                width: ADVICE.width / ADVICE.fontSize,
+                maxLines: ADVICE.maxLines,
+              }).map(({ text, lines }, index) => (
+                <div
+                  key={index}
+                  style={{
+                    display: "block",
+                    lineClamp: lines,
+                    minHeight: ADVICE.lineHeight,
+                  }}
+                >
+                  {text}
                 </div>
               ))}
             </div>
