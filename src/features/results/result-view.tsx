@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { StepBadge } from "@/components/ui/badge";
 import { buttonStyles } from "@/components/ui/button";
 import { Faq } from "@/components/ui/faq";
 import { Icon } from "@/components/ui/icon";
@@ -8,26 +7,24 @@ import { Panel } from "@/components/ui/panel";
 import { Tabs } from "@/components/ui/tabs";
 import { AboutMajor } from "@/features/majors/about-major";
 import { getFullName } from "@/features/majors/major-name";
-import { MajorTitle } from "@/features/majors/major-title";
 import { TRACK_TAGLINES } from "@/features/majors/tracks";
 import { ResourceLink } from "@/features/roadmap/resource-link";
 import { getRoadmap } from "@/lib/api/majors";
 import { ROUTES } from "@/lib/routes";
 import type { ResultWithMajor } from "./load-result";
 import { ResultActions } from "./result-actions";
+import { ResultHero } from "./result-hero";
 import { ResultSummary } from "./result-summary";
 
 export function ResultView({ result, major }: ResultWithMajor) {
-  const majorName = getFullName(major);
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-6 xl:flex-row xl:items-end xl:gap-3">
-        <div className="flex flex-1 flex-col items-start gap-3.5">
-          <StepBadge>최종 추천 결과</StepBadge>
-          <MajorTitle>{majorName}</MajorTitle>
-        </div>
-        <ResultActions resultId={result.resultId} majorName={majorName} />
-      </header>
+      <ResultHero result={result} major={major} owner="당신">
+        <ResultActions
+          resultId={result.resultId}
+          majorName={getFullName(major)}
+        />
+      </ResultHero>
       <ResultSummary result={result} major={major} />
       <Tabs
         label="추천 결과 자세히 보기"
