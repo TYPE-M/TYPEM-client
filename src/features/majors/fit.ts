@@ -17,6 +17,27 @@ export function findFit(
   return { rank: index + 1, percent: result.scores[index].fit };
 }
 
+/** 추천받은 전공을 순위대로 앞에 놓고, 나머지는 원래 순서를 지킨다. */
+export function putRecommendedFirst<T extends MajorSummary>(
+  majors: T[],
+  result: TestResult | null,
+): T[] {
+  const recommended = findRecommended(majors, result);
+  return [
+    ...recommended,
+    ...majors.filter((major) => !recommended.includes(major)),
+  ];
+}
+
+function findRecommended<T extends MajorSummary>(
+  majors: T[],
+  result: TestResult | null,
+): T[] {
+  return (result?.top ?? []).flatMap(
+    ({ majorId }) => majors.find((major) => major.majorId === majorId) ?? [],
+  );
+}
+
 const COMPARE_COUNT = 2;
 
 /** 추천받은 다른 전공을 먼저 고르고, 검사 결과가 없으면 같은 타입에서 고른다. */
@@ -25,9 +46,7 @@ export function pickMajorsToCompare(
   majors: MajorSummary[],
   result: TestResult | null,
 ): MajorSummary[] {
-  const recommended = (result?.top ?? []).flatMap(
-    ({ majorId }) => majors.find((other) => other.majorId === majorId) ?? [],
-  );
+  const recommended = findRecommended(majors, result);
   const candidates = recommended.length
     ? recommended
     : majors.filter(({ track }) => track === major.track);

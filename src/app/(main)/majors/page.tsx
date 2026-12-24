@@ -4,7 +4,7 @@ import Link from "next/link";
 import { StepBadge } from "@/components/ui/badge";
 import { LoadFailed } from "@/components/ui/load-failed";
 import { TAB_LIST, tabStyles } from "@/components/ui/tab-styles";
-import { findFit } from "@/features/majors/fit";
+import { findFit, putRecommendedFirst } from "@/features/majors/fit";
 import { loadMajorDetails } from "@/features/majors/load-majors";
 import { MajorCard } from "@/features/majors/major-card";
 import { TRACK_NAMES, TRACKS } from "@/features/majors/tracks";
@@ -71,7 +71,7 @@ async function MajorCards({ searchParams }: SearchParams) {
   if (!majors) return <LoadFailed title="전공 목록을 불러오지 못했어요" />;
   return (
     <div className="grid gap-6 lg:grid-cols-2 2xl:grid-cols-6">
-      {majors.map((major, index) => (
+      {putRecommendedFirst(majors, lastResult).map((major, index) => (
         <MajorCard
           key={major.majorId}
           major={major}
