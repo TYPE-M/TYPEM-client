@@ -75,7 +75,7 @@ export async function finishTestAction(
     return toRefusal(error);
   }
   await forgetTest();
-  await rememberResult(resultId);
+  await rememberResult(resultId, testId);
   // 쿠키만 지우고 돌아가면 검사 화면이 다시 그려지면서 새 검사가 시작된다.
   const query = repeatedAnswers ? `?${REPEATED_PARAM}=1` : "";
   redirect(ROUTES.result(resultId) + query, RedirectType.replace);
