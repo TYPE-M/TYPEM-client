@@ -1,17 +1,18 @@
 "use client";
 
-import { useCallback, useRef, useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Toast, type ToastMessage } from "@/components/ui/toast";
+import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
 import { TrashIcon } from "@/components/ui/trash-icon";
+import { LoginDialog } from "@/features/auth/login-dialog";
+import { getFullName } from "@/features/majors/major-name";
 import type { MyResult } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 import { deleteResultAction } from "./actions";
 import { DeleteDialog } from "./delete-dialog";
 import { formatDate } from "./format-date";
-import { getResultName } from "./result-name";
 
 const DELETE_FAILED: ToastMessage = {
   tone: "danger",
@@ -22,10 +23,10 @@ const DELETE_FAILED: ToastMessage = {
 export function MyResults({ results }: { results: MyResult[] }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const loginRef = useRef<HTMLDialogElement>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [deleting, startTransition] = useTransition();
-  const [toast, setToast] = useState<ToastMessage | null>(null);
-  const closeToast = useCallback(() => setToast(null), []);
+  const { toast, showToast, hideToast } = useToast();
 
   function confirmDelete(resultId: string) {
     setSelectedId(resultId);
@@ -34,13 +35,17 @@ export function MyResults({ results }: { results: MyResult[] }) {
 
   function deleteSelected() {
     if (!selectedId) return;
-    setToast(null);
+    hideToast();
     startTransition(async () => {
-      const deleted = await deleteResultAction(selectedId).catch(() => false);
+      // 네트워크가 끊기면 액션이 값을 주지 못하고 던진다.
+      const outcome = await deleteResultAction(selectedId).catch(
+        () => "failed" as const,
+      );
       dialogRef.current?.close();
       // 누른 버튼이 목록에서 사라지므로 제목으로 초점을 옮긴다.
-      if (deleted) titleRef.current?.focus();
-      else setToast(DELETE_FAILED);
+      if (outcome === "deleted") titleRef.current?.focus();
+      if (outcome === "login") loginRef.current?.showModal();
+      if (outcome === "failed") showToast(DELETE_FAILED);
     });
   }
 
@@ -75,7 +80,13 @@ export function MyResults({ results }: { results: MyResult[] }) {
         deleting={deleting}
         onConfirm={deleteSelected}
       />
-      <Toast message={toast} onClose={closeToast} />
+      <LoginDialog
+        ref={loginRef}
+        title="다시 로그인해 주세요"
+        description="로그인이 끝나서 삭제하지 못했어요. 로그인하면 마이페이지로 돌아와요."
+        href={ROUTES.loginToResults}
+      />
+      <Toast toast={toast} onClose={hideToast} />
     </section>
   );
 }
@@ -88,7 +99,7 @@ function ResultItem({
   onDelete: () => void;
 }) {
   const date = formatDate(createdAt);
-  const majorName = getResultName(top[0].majorId, top[0].name);
+  const majorName = getFullName(top[0]);
   return (
     <li className="relative flex items-center gap-6 border-b border-default py-5">
       {/* 링크의 after가 줄 전체를 덮어서, 휴지통 말고는 어디를 눌러도 결과로 간다. */}

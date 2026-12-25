@@ -1,5 +1,5 @@
 import "server-only";
-import { apiFetch, bearer, post } from "./client";
+import { apiFetch, bearer, post, TIMEOUT_MS } from "./client";
 import type { Tokens } from "./types";
 
 /** state는 DataGSM에서 돌아왔을 때 받은 값과 비교한다. */
@@ -12,14 +12,29 @@ export function login(
   code: string,
   anonymousTestIds: string[],
 ): Promise<Tokens> {
-  return post("/auth/datagsm/callback", { code, anonymousTestIds });
+  return post(
+    "/auth/datagsm/callback",
+    { code, anonymousTestIds },
+    { timeoutMs: TIMEOUT_MS.long },
+  );
 }
 
-/** 보낸 refresh 토큰은 더 쓸 수 없다. */
+/**
+ * 보낸 refresh 토큰은 더 쓸 수 없다.
+ * 서버가 처리한 뒤 응답을 받지 못하면 로그인이 풀리므로 넉넉하게 기다린다.
+ */
 export function refresh(refreshToken: string): Promise<Tokens> {
-  return post("/auth/refresh", { refreshToken });
+  return post(
+    "/auth/refresh",
+    { refreshToken },
+    { timeoutMs: TIMEOUT_MS.long },
+  );
 }
 
 export function logout(accessToken: string, refreshToken: string) {
-  return post<void>("/auth/logout", { refreshToken }, bearer(accessToken));
+  return post<void>(
+    "/auth/logout",
+    { refreshToken },
+    { headers: bearer(accessToken) },
+  );
 }

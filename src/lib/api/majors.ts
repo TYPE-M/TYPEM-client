@@ -1,11 +1,20 @@
 import "server-only";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { ApiError, apiFetch } from "./client";
 import type { MajorDetail, MajorSummary, Roadmap, Track } from "./types";
 
+/**
+ * 관리자가 고친 내용을 서버는 최대 5분, 브라우저는 1분 더 늦게 보여준다.
+ * expire가 5분보다 짧으면 Next.js가 미리 렌더링하지 않는다.
+ */
+const MAJOR_CACHE = { stale: 60, revalidate: 60, expire: 300 };
+
+/** 로드맵 캐시를 비울 때 쓰는 태그 */
+export const ROADMAP_TAG = "roadmap";
+
 export async function getMajors(track?: Track): Promise<MajorSummary[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife(MAJOR_CACHE);
   const query = track ? `?track=${track}` : "";
   const { majors } = await apiFetch<{ majors: MajorSummary[] }>(
     `/majors${query}`,
@@ -16,7 +25,7 @@ export async function getMajors(track?: Track): Promise<MajorSummary[]> {
 /** 없는 전공이면 null을 준다. */
 export async function getMajor(majorId: string): Promise<MajorDetail | null> {
   "use cache";
-  cacheLife("hours");
+  cacheLife(MAJOR_CACHE);
   return nullIfNotFound(
     apiFetch<MajorDetail>(`/majors/${encodeURIComponent(majorId)}`),
   );
@@ -25,7 +34,8 @@ export async function getMajor(majorId: string): Promise<MajorDetail | null> {
 /** 없는 전공이면 null을 준다. */
 export async function getRoadmap(majorId: string): Promise<Roadmap | null> {
   "use cache";
-  cacheLife("hours");
+  cacheLife(MAJOR_CACHE);
+  cacheTag(ROADMAP_TAG);
   return nullIfNotFound(
     apiFetch<Roadmap>(`/majors/${encodeURIComponent(majorId)}/roadmap`),
   );

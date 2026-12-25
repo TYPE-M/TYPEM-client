@@ -1,5 +1,5 @@
 import OpenGraphImage from "@/app/opengraph-image";
-import { getResultName } from "@/features/results/result-name";
+import { getFullName } from "@/features/majors/major-name";
 import { getResult } from "@/lib/api/results";
 import { createPreviewImage } from "@/lib/preview-image";
 
@@ -28,7 +28,7 @@ export default async function ShareImage({
         textAlign: "center",
       }}
     >
-      {getResultName(majorId, name)}
+      {getFullName({ majorId, name })}
     </div>,
     <div style={{ marginTop: 44, fontSize: 32, color: "#111827" }}>
       TYPE:M에서 나에게 맞는 전공도 찾아보세요

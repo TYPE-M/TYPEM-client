@@ -12,7 +12,7 @@ export function WaitingView({
 }: {
   message: string;
   failedMessage: string;
-  action: () => Promise<void>;
+  action: () => Promise<unknown>;
 }) {
   const [failed, setFailed] = useState(false);
 

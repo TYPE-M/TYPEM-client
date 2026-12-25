@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { forgetFinishedTests } from "@/features/assessment/finished-tests";
-import { forgetLastResult } from "@/features/results/last-result";
+import { forgetFinishedResults } from "@/features/results/finished-results";
 import { logout } from "@/lib/api/auth";
 import {
   clearSession,
@@ -22,7 +22,7 @@ export async function logoutAction(): Promise<void> {
   }
   await clearSession();
   // 학교 컴퓨터처럼 같이 쓰는 기기에서 다음 사람에게 내 결과가 보이거나 넘어가지 않게 한다.
-  await forgetLastResult();
+  await forgetFinishedResults();
   await forgetFinishedTests();
   redirect(ROUTES.home);
 }

@@ -56,6 +56,6 @@ export function checkRoadmapItem(
   return put(
     `/users/me/roadmaps/${encodeURIComponent(majorId)}/items/${encodeURIComponent(itemId)}`,
     { done },
-    bearer(accessToken),
+    { headers: bearer(accessToken) },
   );
 }

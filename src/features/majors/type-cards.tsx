@@ -6,19 +6,8 @@ import { ROUTES } from "@/lib/routes";
 import { loadMajors } from "./load-majors";
 import { TRACK_DESCRIPTIONS, TRACK_NAMES } from "./tracks";
 
-// 태그는 영어 이름을 쓴다. 여기에 없는 전공은 서버가 준 이름이 나온다.
-const TAG_NAMES: Record<string, string> = {
-  frontend: "Frontend",
-  backend: "Backend",
-  uiux: "UI/UX",
-  flutter: "Flutter",
-  game: "Game Dev",
-  security: "Cyber Security",
-  network: "IT Network",
-  robotics: "Mobile Robotics",
-  cloud: "Cloud Computing",
-  "mobile-app": "Mobile App Dev",
-};
+/** 태그에서만 다른 이름을 쓰는 전공 */
+const TAG_NAMES: Record<string, string> = { game: "Game Dev" };
 
 export function TypeCards() {
   return (

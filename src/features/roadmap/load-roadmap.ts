@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
+import { withShortName } from "@/features/majors/major-name";
 import { ApiError } from "@/lib/api/client";
 import { getRoadmap } from "@/lib/api/majors";
 import { getCheckedItemIds, getMyRoadmaps } from "@/lib/api/me";
@@ -29,7 +30,10 @@ export function loadCheckedItemIds(
 
 /** 체크한 전공을 최근 순서로 준다. 로그인하지 않았으면 null, 서버 오류면 "failed" */
 export const loadMyRoadmaps = cache(
-  (): Promise<MyRoadmap[] | null | "failed"> => loadMine(getMyRoadmaps),
+  (): Promise<MyRoadmap[] | null | "failed"> =>
+    loadMine(async (accessToken) =>
+      (await getMyRoadmaps(accessToken)).map(withShortName),
+    ),
 );
 
 async function loadMine<T>(

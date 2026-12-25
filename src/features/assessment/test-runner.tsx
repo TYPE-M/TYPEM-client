@@ -6,13 +6,15 @@ import {
   useSyncExternalStore,
   useTransition,
 } from "react";
-import { Toast, type ToastMessage } from "@/components/ui/toast";
+import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
 import type { AnswerValue, TestState, Track } from "@/lib/api/types";
 import {
   chooseTrackAction,
   finishTestAction,
   saveAnswerAction,
+  type SaveOutcome,
 } from "./actions";
+import { EndedView, type EndReason } from "./ended-view";
 import {
   findNext,
   findPrevious,
@@ -39,6 +41,12 @@ const SAVE_FAILED: ToastMessage = {
   title: "저장하지 못했어요",
   description: "잠시 후 다시 눌러주세요.",
 };
+const SYNCED: ToastMessage = {
+  tone: "warning",
+  title: "다른 탭에서 진행한 검사를 불러왔어요",
+  description:
+    "방금 누른 답은 저장하지 않았어요. 여기서부터 이어서 답해 주세요.",
+};
 
 export function TestRunner({
   testId,
@@ -57,14 +65,18 @@ export function TestRunner({
   const [revisited, setRevisited] = useState<AnsweredQuestion | null>(null);
   const [sentAnswer, setSentAnswer] = useState<AnswerValue | null>(null);
   const [trackResultSeen, setTrackResultSeen] = useState(false);
-  const [toast, setToast] = useState<ToastMessage | null>(null);
-  const closeToast = useCallback(() => setToast(null), []);
+  const { toast, showToast, hideToast } = useToast();
+  /** 이 탭에서 검사를 더 진행할 수 없는 이유 */
+  const [ended, setEnded] = useState<EndReason | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const finish = useCallback(
-    () => finishTestAction(hasRepeatedAnswers(getHistory(testId))),
-    [testId],
-  );
+  const finish = useCallback(async () => {
+    const refusal = await finishTestAction(
+      testId,
+      hasRepeatedAnswers(getHistory(testId)),
+    );
+    if (refusal !== "failed") setEnded(refusal);
+  }, [testId]);
 
   const { phase, progress, question, typeResult } = state;
   const number = revisited?.number ?? progress.answered + 1;
@@ -83,11 +95,11 @@ export function TestRunner({
     setSentAnswer(value);
     send(
       async () => {
-        const [next] = await Promise.all([
-          saveAnswerAction(current.id, value),
+        const [outcome] = await Promise.all([
+          saveAnswerAction(testId, current.id, value),
           new Promise((resolve) => setTimeout(resolve, SELECTED_MS)),
         ]);
-        return next;
+        return outcome;
       },
       (next) => {
         setHistory(testId, recordAnswer(history, answered));
@@ -99,31 +111,45 @@ export function TestRunner({
   function choose(track: Track) {
     // 직접 고른 타입이라 결과 화면을 따로 보여주지 않는다.
     send(
-      () => chooseTrackAction(track),
+      () => chooseTrackAction(testId, track),
       () => setTrackResultSeen(true),
     );
   }
 
   function send(
-    action: () => Promise<TestState | null>,
+    action: () => Promise<SaveOutcome>,
     onSaved: (next: TestState) => void,
   ) {
-    setToast(null);
+    hideToast();
     startTransition(async () => {
-      const next = await action().catch(() => null);
+      // 네트워크가 끊기면 액션이 값을 주지 못하고 던진다.
+      const outcome = await action().catch(
+        () => ({ status: "failed" }) as const,
+      );
       // await 뒤의 상태 변경은 다시 transition으로 감싸야 한 번에 반영된다.
       startTransition(() => {
         setSentAnswer(null);
-        if (!next) {
-          setToast(SAVE_FAILED);
-          return;
+        switch (outcome.status) {
+          case "saved":
+            setState(outcome.state);
+            onSaved(outcome.state);
+            break;
+          case "synced":
+            setState(outcome.state);
+            setRevisited(null);
+            showToast(SYNCED);
+            break;
+          case "failed":
+            showToast(SAVE_FAILED);
+            break;
+          default:
+            setEnded(outcome.status);
         }
-        setState(next);
-        onSaved(next);
       });
     });
   }
 
+  if (ended) return <EndedView reason={ended} />;
   if (state.finished) {
     return (
       <WaitingView
@@ -138,10 +164,13 @@ export function TestRunner({
     !typeResult?.tie && progress.answered === 0 && !trackResultSeen;
   if (typeResult?.type && justDecided) {
     return (
-      <TrackResult
-        track={typeResult.type}
-        onContinue={() => setTrackResultSeen(true)}
-      />
+      <>
+        <TrackResult
+          track={typeResult.type}
+          onContinue={() => setTrackResultSeen(true)}
+        />
+        <Toast toast={toast} onClose={hideToast} />
+      </>
     );
   }
 
@@ -162,7 +191,7 @@ export function TestRunner({
       ) : (
         <TrackChoice disabled={pending} onChoose={choose} />
       )}
-      <Toast message={toast} onClose={closeToast} />
+      <Toast toast={toast} onClose={hideToast} />
     </>
   );
 }

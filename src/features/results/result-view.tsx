@@ -1,33 +1,35 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { StepBadge } from "@/components/ui/badge";
 import { buttonStyles } from "@/components/ui/button";
 import { Faq } from "@/components/ui/faq";
 import { Icon } from "@/components/ui/icon";
 import { Panel } from "@/components/ui/panel";
 import { Tabs } from "@/components/ui/tabs";
 import { AboutMajor } from "@/features/majors/about-major";
+import { getFullName } from "@/features/majors/major-name";
 import { TRACK_TAGLINES } from "@/features/majors/tracks";
 import { ResourceLink } from "@/features/roadmap/resource-link";
 import { getRoadmap } from "@/lib/api/majors";
 import { ROUTES } from "@/lib/routes";
+import type { Reason } from "./load-reason";
 import type { ResultWithMajor } from "./load-result";
 import { ResultActions } from "./result-actions";
-import { getResultName } from "./result-name";
+import { ResultHero } from "./result-hero";
 import { ResultSummary } from "./result-summary";
-import { ResultTitle } from "./result-title";
 
-export function ResultView({ result, major }: ResultWithMajor) {
-  const majorName = getResultName(major.majorId, major.name);
+export function ResultView({
+  result,
+  major,
+  reason,
+}: ResultWithMajor & { reason: Reason }) {
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-6 xl:flex-row xl:items-end xl:gap-3">
-        <div className="flex flex-1 flex-col items-start gap-3.5">
-          <StepBadge>최종 추천 결과</StepBadge>
-          <ResultTitle>{majorName}</ResultTitle>
-        </div>
-        <ResultActions resultId={result.resultId} majorName={majorName} />
-      </header>
+      <ResultHero result={result} major={major} owner="당신">
+        <ResultActions
+          resultId={result.resultId}
+          majorName={getFullName(major)}
+        />
+      </ResultHero>
       <ResultSummary result={result} major={major} />
       <Tabs
         label="추천 결과 자세히 보기"
@@ -37,7 +39,15 @@ export function ResultView({ result, major }: ResultWithMajor) {
             content: (
               <Panel>
                 <p>{TRACK_TAGLINES[result.type]}</p>
-                <p>{result.reason}</p>
+                {typeof reason === "object" ? (
+                  <p>{reason.text}</p>
+                ) : (
+                  <p className="text-body">
+                    {reason === "failed"
+                      ? "추천 이유를 불러오지 못했어요. 잠시 후 다시 열어 주세요."
+                      : "자세한 이유는 검사한 사람만 볼 수 있어요. 내 결과라면 로그인해 주세요."}
+                  </p>
+                )}
               </Panel>
             ),
           },
@@ -59,14 +69,7 @@ export function ResultView({ result, major }: ResultWithMajor) {
           },
           {
             title: "자주 묻는 질문",
-            content: (
-              <Faq
-                question="1순위와 2순위 점수가 비슷하면 어떻게 하나요?"
-                defaultOpen
-              >
-                점수 차이가 크지 않다면, 해당 전공들도 함께 고려해보세요.
-              </Faq>
-            ),
+            content: <ResultFaq />,
           },
         ]}
       />
@@ -84,6 +87,27 @@ export function ResultView({ result, major }: ResultWithMajor) {
         </Link>
       </div>
     </div>
+  );
+}
+
+function ResultFaq() {
+  return (
+    <>
+      <Faq question="1순위와 2순위 점수가 비슷하면 어떻게 하나요?" defaultOpen>
+        점수 차이가 크지 않다면, 해당 전공들도 함께 고려해보세요.
+      </Faq>
+      <Faq question="TYPE:M은 어떤 서비스인가요?">
+        성향 검사와 전공 탐색을 통해 자신에게 맞는 전공을 알아보고 학습 로드맵을
+        살펴볼 수 있는 서비스예요.
+      </Faq>
+      <Faq question="로그인 없이 검사를 시작할 수 있나요?">
+        네, 로그인하지 않아도 검사할 수 있어요. 학교 계정으로 로그인하면 검사
+        결과와 로드맵 기록이 저장돼요.
+      </Faq>
+      <Faq question="검사 뒤에는 무엇을 볼 수 있나요?">
+        성향과 전공 추천 결과, 전공 정보와 학습 로드맵을 확인할 수 있어요.
+      </Faq>
+    </>
   );
 }
 

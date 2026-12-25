@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Toast, type ToastMessage } from "@/components/ui/toast";
+import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
 import { LOGIN_PARAM, type LoginFailure } from "@/lib/routes";
 
 const MESSAGES: Record<LoginFailure, ToastMessage> = {
@@ -22,15 +22,14 @@ const MESSAGES: Record<LoginFailure, ToastMessage> = {
 export function LoginToast() {
   const pathname = usePathname();
   const failure = useSearchParams().get(LOGIN_PARAM);
-  const [message, setMessage] = useState(() =>
+  const { toast, hideToast } = useToast(
     failure === "cancelled" || failure === "error" ? MESSAGES[failure] : null,
   );
-  const close = useCallback(() => setMessage(null), []);
 
   useEffect(() => {
     // 새로고침해도 다시 뜨지 않게 한다.
     if (failure) window.history.replaceState(null, "", pathname);
   }, [failure, pathname]);
 
-  return <Toast message={message} onClose={close} />;
+  return <Toast toast={toast} onClose={hideToast} />;
 }

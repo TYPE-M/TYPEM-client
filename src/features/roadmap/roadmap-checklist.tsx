@@ -1,17 +1,12 @@
 "use client";
 
-import {
-  startTransition,
-  useCallback,
-  useOptimistic,
-  useRef,
-  useState,
-} from "react";
+import { startTransition, useOptimistic, useRef } from "react";
 import { Icon } from "@/components/ui/icon";
-import { Toast, type ToastMessage } from "@/components/ui/toast";
+import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
+import { LoginDialog } from "@/features/auth/login-dialog";
 import type { Roadmap, RoadmapItem } from "@/lib/api/types";
+import { ROUTES } from "@/lib/routes";
 import { checkItemAction } from "./actions";
-import { LoginDialog } from "./login-dialog";
 import { ResourceLink } from "./resource-link";
 import { RoadmapProgress } from "./roadmap-progress";
 
@@ -19,6 +14,11 @@ const CHECK_FAILED: ToastMessage = {
   tone: "danger",
   title: "저장하지 못했어요",
   description: "잠시 후 다시 시도해 주세요.",
+};
+const ROADMAP_CHANGED: ToastMessage = {
+  tone: "warning",
+  title: "로드맵이 바뀌었어요",
+  description: "방금 누른 항목이 없어져서 새 로드맵을 불러왔어요.",
 };
 
 export function RoadmapChecklist({
@@ -32,8 +32,7 @@ export function RoadmapChecklist({
   savedIds: string[] | null;
 }) {
   const loginRef = useRef<HTMLDialogElement>(null);
-  const [toast, setToast] = useState<ToastMessage | null>(null);
-  const closeToast = useCallback(() => setToast(null), []);
+  const { toast, showToast, hideToast } = useToast();
   // 저장을 기다리는 동안 먼저 보여준다. 저장하지 못하면 서버에 있는 상태로 돌아간다.
   const [checkedIds, setChecked] = useOptimistic(
     savedIds ?? [],
@@ -55,7 +54,8 @@ export function RoadmapChecklist({
         () => "failed" as const,
       );
       if (outcome === "login") loginRef.current?.showModal();
-      if (outcome === "failed") setToast(CHECK_FAILED);
+      if (outcome === "changed") showToast(ROADMAP_CHANGED);
+      if (outcome === "failed") showToast(CHECK_FAILED);
     });
   }
 
@@ -103,8 +103,13 @@ export function RoadmapChecklist({
           </li>
         ))}
       </ol>
-      <LoginDialog ref={loginRef} majorId={majorId} />
-      <Toast message={toast} onClose={closeToast} />
+      <LoginDialog
+        ref={loginRef}
+        title="로그인하고 체크해 보세요"
+        description="학교 계정으로 로그인하면 체크한 항목이 저장돼요."
+        href={ROUTES.loginToRoadmap(majorId)}
+      />
+      <Toast toast={toast} onClose={hideToast} />
     </>
   );
 }

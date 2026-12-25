@@ -77,7 +77,9 @@ async function ResultsMenu() {
       href={ROUTES.results}
       icon="chart"
       label="내 검사 결과"
-      count={String(viewer.results.length)}
+      count={
+        viewer.results === "failed" ? undefined : String(viewer.results.length)
+      }
     />
   );
 }
@@ -114,7 +116,17 @@ async function Profile() {
       </LoginLink>
     );
   }
-  const { name, grade } = viewer;
+  if (viewer.info === "failed") {
+    return (
+      <div className={PROFILE}>
+        <ProfileContent
+          title="불러오지 못했어요"
+          description="잠시 후 다시 열어 주세요"
+        />
+      </div>
+    );
+  }
+  const { name, grade } = viewer.info;
   return (
     <div className={PROFILE}>
       <ProfileContent
