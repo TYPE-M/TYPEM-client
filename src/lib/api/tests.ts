@@ -43,6 +43,11 @@ export function completeTest(
   );
 }
 
+/** 이미 끝난 검사의 추천 이유를 준다. testId는 검사한 사람만 알아서 로그인하지 않아도 준다. */
+export async function getTestReason(testId: string): Promise<string | null> {
+  return (await post<TestResult>(`${testPath(testId)}/complete`)).reason;
+}
+
 function testPath(testId: string) {
   return `/tests/${encodeURIComponent(testId)}`;
 }

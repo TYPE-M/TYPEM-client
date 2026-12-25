@@ -54,7 +54,8 @@ export type TestResult = {
   type: Track;
   top: { majorId: string; name: string; fit: number }[];
   scores: { majorId: string; fit: number }[];
-  reason: string;
+  /** 추천 이유. 검사한 사람인지 서버가 알 수 없으면 null이다. */
+  reason: string | null;
   createdAt: string;
 };
 

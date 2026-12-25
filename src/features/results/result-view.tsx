@@ -11,6 +11,7 @@ import { TRACK_TAGLINES } from "@/features/majors/tracks";
 import { ResourceLink } from "@/features/roadmap/resource-link";
 import { getRoadmap } from "@/lib/api/majors";
 import { ROUTES } from "@/lib/routes";
+import type { Reason } from "./load-reason";
 import type { ResultWithMajor } from "./load-result";
 import { ResultActions } from "./result-actions";
 import { ResultHero } from "./result-hero";
@@ -19,11 +20,8 @@ import { ResultSummary } from "./result-summary";
 export function ResultView({
   result,
   major,
-  mine,
-}: ResultWithMajor & {
-  /** true가 아니면 검사에서 고른 답이 드러나는 추천 이유를 가린다. */
-  mine: boolean | "failed";
-}) {
+  reason,
+}: ResultWithMajor & { reason: Reason }) {
   return (
     <div className="flex flex-col gap-8">
       <ResultHero result={result} major={major} owner="당신">
@@ -41,12 +39,12 @@ export function ResultView({
             content: (
               <Panel>
                 <p>{TRACK_TAGLINES[result.type]}</p>
-                {mine === true ? (
-                  <p>{result.reason}</p>
+                {typeof reason === "object" ? (
+                  <p>{reason.text}</p>
                 ) : (
                   <p className="text-body">
-                    {mine === "failed"
-                      ? "내 결과인지 확인하지 못했어요. 잠시 후 다시 열어 주세요."
+                    {reason === "failed"
+                      ? "추천 이유를 불러오지 못했어요. 잠시 후 다시 열어 주세요."
                       : "자세한 이유는 검사한 사람만 볼 수 있어요. 내 결과라면 로그인해 주세요."}
                   </p>
                 )}

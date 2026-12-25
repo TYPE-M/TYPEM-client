@@ -6,7 +6,7 @@ import { LoadFailed } from "@/components/ui/load-failed";
 import { loadResult } from "@/features/results/load-result";
 import { getFullName } from "@/features/majors/major-name";
 import { ResultSkeleton } from "@/features/results/result-skeleton";
-import { isMyResult } from "@/features/results/result-owner";
+import { loadReason } from "@/features/results/load-reason";
 import { ResultView } from "@/features/results/result-view";
 import { getResult } from "@/lib/api/results";
 
@@ -35,13 +35,13 @@ async function Result({ params }: Pick<Props, "params">) {
   const { resultId } = await params;
   // 지운 결과가 남지 않도록 미리 렌더링하지 않고 요청이 올 때 읽는다.
   await connection();
-  const [data, mine] = await Promise.all([
+  const [data, reason] = await Promise.all([
     loadResult(resultId),
-    isMyResult(resultId),
+    loadReason(resultId),
   ]);
   if (data === "failed") {
     return <LoadFailed title="검사 결과를 불러오지 못했어요" />;
   }
   if (!data) notFound();
-  return <ResultView {...data} mine={mine} />;
+  return <ResultView {...data} reason={reason} />;
 }

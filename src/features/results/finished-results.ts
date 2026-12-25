@@ -5,20 +5,31 @@ import { cookieOptions, DAY } from "@/lib/cookies";
 const RESULTS_COOKIE = "typem_result";
 const MAX_RESULTS = 20;
 
-/** 이 브라우저에서 끝낸 검사 결과를 기억한다. 로그인하지 않아도 내 결과인지 알 수 있다. */
-export async function rememberResult(resultId: string) {
-  const others = (await readFinishedResults()).filter((id) => id !== resultId);
+type FinishedResult = { resultId: string; testId: string };
+
+/** 이 브라우저에서 끝낸 검사 결과를 기억한다. 로그인하지 않아도 testId로 추천 이유를 받을 수 있다. */
+export async function rememberResult(resultId: string, testId: string) {
+  const others = (await readFinishedResults()).filter(
+    (result) => result.resultId !== resultId,
+  );
   (await cookies()).set(
     RESULTS_COOKIE,
-    [...others, resultId].slice(-MAX_RESULTS).join(","),
+    [...others, { resultId, testId }]
+      .slice(-MAX_RESULTS)
+      .map((result) => `${result.resultId}:${result.testId}`)
+      .join(","),
     cookieOptions(365 * DAY),
   );
 }
 
 /** 오래된 순서로 준다. */
-export async function readFinishedResults(): Promise<string[]> {
+export async function readFinishedResults(): Promise<FinishedResult[]> {
   const value = (await cookies()).get(RESULTS_COOKIE)?.value;
-  return value ? value.split(",") : [];
+  if (!value) return [];
+  return value.split(",").map((pair) => {
+    const [resultId, testId = ""] = pair.split(":");
+    return { resultId, testId };
+  });
 }
 
 export async function forgetFinishedResults() {
