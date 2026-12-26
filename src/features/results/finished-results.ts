@@ -9,17 +9,8 @@ type FinishedResult = { resultId: string; testId: string };
 
 /** 이 브라우저에서 끝낸 검사 결과를 기억한다. 로그인하지 않아도 testId로 추천 이유를 받을 수 있다. */
 export async function rememberResult(resultId: string, testId: string) {
-  const others = (await readFinishedResults()).filter(
-    (result) => result.resultId !== resultId,
-  );
-  (await cookies()).set(
-    RESULTS_COOKIE,
-    [...others, { resultId, testId }]
-      .slice(-MAX_RESULTS)
-      .map((result) => `${result.resultId}:${result.testId}`)
-      .join(","),
-    cookieOptions(365 * DAY),
-  );
+  const others = await readOthers(resultId);
+  await save([...others, { resultId, testId }].slice(-MAX_RESULTS));
 }
 
 /** 오래된 순서로 준다. */
@@ -30,6 +21,20 @@ export async function readFinishedResults(): Promise<FinishedResult[]> {
     const [resultId, testId = ""] = pair.split(":");
     return { resultId, testId };
   });
+}
+
+async function readOthers(resultId: string) {
+  return (await readFinishedResults()).filter(
+    (result) => result.resultId !== resultId,
+  );
+}
+
+async function save(results: FinishedResult[]) {
+  (await cookies()).set(
+    RESULTS_COOKIE,
+    results.map(({ resultId, testId }) => `${resultId}:${testId}`).join(","),
+    cookieOptions(365 * DAY),
+  );
 }
 
 export async function forgetFinishedResults() {
