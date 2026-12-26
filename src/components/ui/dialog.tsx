@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode, RefObject } from "react";
+import { useHistoryMove } from "@/lib/use-history-move";
 
 /** 화면 가운데에 뜨는 창. ref의 showModal()과 close()로 열고 닫는다. 바깥을 누르거나 Esc를 눌러도 닫힌다. */
 export function Dialog({
@@ -13,6 +16,9 @@ export function Dialog({
   className: string;
   children: ReactNode;
 }) {
+  // 화면을 옮겨도 창은 남아서, 새 화면을 덮거나 돌아왔을 때 다시 떠 있지 않게 닫는다.
+  useHistoryMove(() => ref.current?.close());
+
   return (
     <dialog
       ref={ref}
