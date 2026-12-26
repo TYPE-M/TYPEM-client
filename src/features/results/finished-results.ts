@@ -23,6 +23,11 @@ export async function readFinishedResults(): Promise<FinishedResult[]> {
   });
 }
 
+/** 삭제한 결과를 마지막 결과로 찾지 않게 한다. */
+export async function forgetResult(resultId: string) {
+  await save(await readOthers(resultId));
+}
+
 async function readOthers(resultId: string) {
   return (await readFinishedResults()).filter(
     (result) => result.resultId !== resultId,
