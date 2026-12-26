@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode, type RefObject } from "react";
+import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { useHistoryMove } from "@/lib/use-history-move";
 
 /** 화면 가운데에 뜨는 창. ref의 showModal()과 close()로 열고 닫는다. 바깥을 누르거나 Esc를 눌러도 닫힌다. */
@@ -18,8 +18,14 @@ export function Dialog({
 }) {
   /** 바깥에서 누르기 시작했는지 */
   const pressedOutside = useRef(false);
-  // 화면을 옮겨도 창은 남아서, 새 화면을 덮거나 돌아왔을 때 다시 떠 있지 않게 닫는다.
+  // 사이드바처럼 화면을 옮겨도 그대로 있는 곳에서 연 창이 새 화면을 덮지 않게 한다.
   useHistoryMove(() => ref.current?.close());
+
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    // 떠난 화면은 숨겨진 채 남아서, 돌아왔을 때 창이 다시 떠 있지 않게 닫는다.
+    return () => dialog?.close();
+  }, [ref]);
 
   return (
     <dialog
