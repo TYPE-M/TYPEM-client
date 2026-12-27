@@ -66,14 +66,17 @@ export function ResumeCard({ state }: { state: TestState }) {
           </p>
         </div>
       </div>
-      <div className="flex gap-3">
+      <div className="flex gap-2 sm:gap-3">
         <Link
           href={ROUTES.restartTest}
-          className={buttonStyles("secondary", "m")}
+          className={`${buttonStyles("secondary", "m")} max-sm:px-4`}
         >
           새로 시작
         </Link>
-        <Link href={ROUTES.test} className={buttonStyles("primary", "m")}>
+        <Link
+          href={ROUTES.test}
+          className={`${buttonStyles("primary", "m")} max-sm:gap-2 max-sm:px-4`}
+        >
           이어하기
           <Icon name="arrow-right" />
         </Link>
