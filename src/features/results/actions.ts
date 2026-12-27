@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { ApiError } from "@/lib/api/client";
 import { deleteMyResult } from "@/lib/api/me";
 import { readAccessToken } from "@/lib/auth/session";
+import { forgetResult } from "./finished-results";
 
 /** login은 로그인이 끝나서 다시 로그인해야 한다는 뜻이다. */
 export async function deleteResultAction(
@@ -21,6 +22,7 @@ export async function deleteResultAction(
       return "failed";
     }
   }
+  await forgetResult(resultId);
   refresh();
   return "deleted";
 }
