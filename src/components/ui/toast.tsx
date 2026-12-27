@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { createPortal } from "react-dom";
 
 const TONES = {
@@ -56,6 +62,17 @@ export function Toast({
     () => true,
     () => false,
   );
+
+  const leaving = useRef<number>(undefined);
+  useEffect(() => {
+    // 개발 모드에서는 effect가 두 번 실행된다. 바로 다시 실행되면 떠난 것이 아니다.
+    window.clearTimeout(leaving.current);
+    // 화면을 옮겨도 상태가 남아서, 돌아왔을 때 지난 알림이 다시 보이지 않게 한다.
+    return () => {
+      leaving.current = window.setTimeout(onClose);
+    };
+  }, [onClose]);
+
   if (!inBrowser) return null;
   return createPortal(
     <div
