@@ -47,9 +47,11 @@ export function Sidebar() {
   );
 }
 
-/** 로그인하면 시작 카드가 있는 메인 화면으로, 아니면 바로 검사로 간다. */
+/** 메인 화면에 시작하거나 이어 풀 카드가 있으면 메인 화면으로, 아니면 바로 검사로 간다. */
 async function CurrentStartMenu() {
-  return <StartMenu href={(await getViewer()) ? ROUTES.home : ROUTES.test} />;
+  const [viewer, active] = await Promise.all([getViewer(), getActiveTest()]);
+  const hasCard = viewer || (active && active !== "failed");
+  return <StartMenu href={hasCard ? ROUTES.home : ROUTES.test} />;
 }
 
 function StartMenu({ href }: { href: string }) {
