@@ -41,7 +41,7 @@ export function CompareTable({ majors }: { majors: Majors }) {
           render={(major) => major.coreSkills.join(", ")}
         />
         <CompareRow
-          title="이런걸 만들어요"
+          title="이런 걸 만들어요"
           majors={majors}
           render={(major) => MAJOR_MAKES[major.majorId]}
         />
