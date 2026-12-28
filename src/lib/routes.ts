@@ -24,7 +24,6 @@ export const ROUTES = {
   loginFailed: (failure: LoginFailure) => `/?${LOGIN_PARAM}=${failure}`,
   test: "/test",
   restartTest: "/test?restart=1",
-  resume: "/resume",
   results: "/results",
   result: (resultId: string) => `/results/${resultId}`,
   /** 결과를 공유받은 사람이 보는 화면 */
