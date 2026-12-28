@@ -88,9 +88,9 @@ async function updateTest(
   if (await isReplaced(testId)) return { status: "replaced" };
   try {
     const state = await update();
-    // 뒤로 가도 이어하기 화면에 새 진행 상황이 보이게 한다.
+    // 뒤로 가도 메인 화면에 새 진행 상황이 보이게 한다.
     // 지금 화면도 다시 그려져서, 다른 탭에서 끝내 쿠키가 없을 때 부르면 새 검사가 시작된다.
-    if (await readTestId()) revalidatePath(ROUTES.resume);
+    if (await readTestId()) revalidatePath(ROUTES.home);
     return { status: "saved", state };
   } catch (error) {
     if (!(error instanceof ApiError && error.status === 409)) {

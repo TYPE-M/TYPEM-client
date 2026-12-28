@@ -1,24 +1,31 @@
 import { Suspense } from "react";
+import { getActiveTest } from "@/features/assessment/active-test";
 import { LoginToast } from "@/features/auth/login-toast";
-import { LoginCard, StartCard } from "@/features/home/home-cards";
-import { HomeFaq, HomeView } from "@/features/home/home-view";
+import { LoginCard, ResumeCard, StartCard } from "@/features/home/home-cards";
+import { HomeFaq } from "@/features/home/home-faq";
+import { TypeCards } from "@/features/majors/type-cards";
 import { getViewer } from "@/lib/auth/viewer";
 
 export default function HomePage() {
   return (
     <>
-      <HomeView
-        card={
-          <Suspense fallback={<div className="h-45" />}>
-            <MainCard />
-          </Suspense>
-        }
-        faq={
-          <Suspense>
-            <StudentFaq />
-          </Suspense>
-        }
-      />
+      <div className="flex flex-col gap-8">
+        <header className="flex flex-col gap-1.5">
+          <h1 className="text-heading-3 sm:text-heading-2">
+            나에게 잘 맞는 전공을 찾아보세요
+          </h1>
+          <p className="text-body-s text-body sm:text-body-l">
+            간단한 질문으로 당신에게 딱 맞는 전공을 추천해드립니다.
+          </p>
+        </header>
+        <Suspense fallback={<div className="h-45" />}>
+          <MainCards />
+        </Suspense>
+        <TypeCards />
+        <Suspense>
+          <StudentFaq />
+        </Suspense>
+      </div>
       <Suspense>
         <LoginToast />
       </Suspense>
@@ -26,8 +33,16 @@ export default function HomePage() {
   );
 }
 
-async function MainCard() {
-  return (await getViewer()) ? <StartCard /> : <LoginCard />;
+async function MainCards() {
+  const [viewer, active] = await Promise.all([getViewer(), getActiveTest()]);
+  const resumable = active !== null && active !== "failed";
+  return (
+    <>
+      {!viewer && <LoginCard />}
+      {resumable && <ResumeCard state={active.state} />}
+      {viewer && !resumable && <StartCard />}
+    </>
+  );
 }
 
 async function StudentFaq() {
