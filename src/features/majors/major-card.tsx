@@ -62,7 +62,7 @@ export function MajorCard({
         <div
           className={`flex flex-col gap-1 rounded-md px-4 py-3 shadow-inset ${rankBackground ? "bg-surface" : "bg-subtle"}`}
         >
-          <h3 className="text-label-s text-brand">이런걸 만들어요</h3>
+          <h3 className="text-label-s text-brand">이런 걸 만들어요</h3>
           <p className="text-caption-m">{makes}</p>
         </div>
       )}

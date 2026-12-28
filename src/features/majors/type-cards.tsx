@@ -6,9 +6,6 @@ import { ROUTES } from "@/lib/routes";
 import { loadMajors } from "./load-majors";
 import { TRACK_DESCRIPTIONS, TRACK_NAMES } from "./tracks";
 
-/** 태그에서만 다른 이름을 쓰는 전공 */
-const TAG_NAMES: Record<string, string> = { game: "Game Dev" };
-
 export function TypeCards() {
   return (
     <section>
@@ -70,7 +67,7 @@ async function MajorTags({ track }: { track: Track }) {
         .filter((major) => major.track === track)
         .map((major) => (
           <li key={major.majorId} className="flex">
-            <Tag>{TAG_NAMES[major.majorId] ?? major.name}</Tag>
+            <Tag>{major.name}</Tag>
           </li>
         ))}
     </ul>
