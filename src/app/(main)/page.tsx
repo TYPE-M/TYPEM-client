@@ -1,6 +1,7 @@
 import { Suspense } from "react";
+import { getActiveTest } from "@/features/assessment/active-test";
 import { LoginToast } from "@/features/auth/login-toast";
-import { LoginCard, StartCard } from "@/features/home/home-cards";
+import { LoginCard, ResumeCard, StartCard } from "@/features/home/home-cards";
 import { HomeFaq, HomeView } from "@/features/home/home-view";
 import { getViewer } from "@/lib/auth/viewer";
 
@@ -27,7 +28,10 @@ export default function HomePage() {
 }
 
 async function MainCard() {
-  return (await getViewer()) ? <StartCard /> : <LoginCard />;
+  const [viewer, active] = await Promise.all([getViewer(), getActiveTest()]);
+  if (!viewer) return <LoginCard />;
+  if (!active || active === "failed") return <StartCard />;
+  return <ResumeCard state={active.state} />;
 }
 
 async function StudentFaq() {
