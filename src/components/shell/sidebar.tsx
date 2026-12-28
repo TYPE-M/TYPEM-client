@@ -61,7 +61,7 @@ async function ResumeMenu() {
   if (!active || active === "failed") return null;
   return (
     <MenuLink
-      href={ROUTES.resume}
+      href={ROUTES.test}
       icon="test"
       label="검사 이어하기"
       count={formatProgress(getProgress(active.state))}
