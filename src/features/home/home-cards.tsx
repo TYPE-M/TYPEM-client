@@ -5,6 +5,7 @@ import { LoginLink } from "@/features/auth/login-link";
 import { getProgress } from "@/features/assessment/progress";
 import type { TestState } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
+import { RestartButton } from "./restart-button";
 
 // 서버의 성향 문항 수와 같다. 검사를 시작하기 전에는 서버가 알려주지 않는다.
 const TRACK_QUESTION_COUNT = 12;
@@ -67,12 +68,7 @@ export function ResumeCard({ state }: { state: TestState }) {
         </div>
       </div>
       <div className="flex gap-2 sm:gap-3">
-        <Link
-          href={ROUTES.restartTest}
-          className={`${buttonStyles("secondary", "m")} max-sm:px-4`}
-        >
-          새로 시작
-        </Link>
+        <RestartButton />
         <Link
           href={ROUTES.test}
           className={`${buttonStyles("primary", "m")} max-sm:gap-2 max-sm:px-4`}
