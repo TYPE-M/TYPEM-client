@@ -11,7 +11,7 @@ export default function HomePage() {
       <HomeView
         card={
           <Suspense fallback={<div className="h-45" />}>
-            <MainCard />
+            <MainCards />
           </Suspense>
         }
         faq={
@@ -27,11 +27,16 @@ export default function HomePage() {
   );
 }
 
-async function MainCard() {
+async function MainCards() {
   const [viewer, active] = await Promise.all([getViewer(), getActiveTest()]);
-  if (!viewer) return <LoginCard />;
-  if (!active || active === "failed") return <StartCard />;
-  return <ResumeCard state={active.state} />;
+  const resumable = active !== null && active !== "failed";
+  return (
+    <>
+      {!viewer && <LoginCard />}
+      {resumable && <ResumeCard state={active.state} />}
+      {viewer && !resumable && <StartCard />}
+    </>
+  );
 }
 
 async function StudentFaq() {
