@@ -8,7 +8,7 @@ export const contentType = "image/png";
 
 /** 링크를 보냈을 때 나오는 미리보기 이미지 */
 export default async function OpenGraphImage() {
-  const face = await readSvgDataUrl(join(process.cwd(), "src/app/icon.svg"));
+  const logo = await readSvgDataUrl(join(process.cwd(), "src/app/logo.svg"));
   return createPreviewImage(
     <div
       style={{
@@ -25,7 +25,7 @@ export default async function OpenGraphImage() {
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse는 img만 그린다. */}
-      <img src={face} alt="" width={176} height={176} />
+      <img src={logo} alt="" width={176} height={176} />
       <div
         style={{
           marginTop: -4,
