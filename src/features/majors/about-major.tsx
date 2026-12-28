@@ -11,7 +11,7 @@ export function AboutMajor({ major }: { major: MajorDetail }) {
       <p className="whitespace-pre-line">{major.detail ?? major.description}</p>
       {makes && (
         <div className="flex flex-col gap-1.5 rounded-md bg-subtle px-5 py-4 text-body-s shadow-inset">
-          <h3 className="text-label-m text-brand">이런걸 만들어요</h3>
+          <h3 className="text-label-m text-brand">이런 걸 만들어요</h3>
           <p>{makes}</p>
         </div>
       )}
