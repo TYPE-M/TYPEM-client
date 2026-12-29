@@ -8,12 +8,15 @@ export function Dialog({
   ref,
   titleId,
   className,
+  onClose,
   children,
 }: {
   ref: RefObject<HTMLDialogElement | null>;
   titleId: string;
   /** 너비 */
   className: string;
+  /** 어떤 방법으로든 닫히면 부른다. */
+  onClose?: () => void;
   children: ReactNode;
 }) {
   /** 바깥에서 누르기 시작했는지 */
@@ -31,6 +34,7 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
+      onClose={onClose}
       onPointerDown={(event) => {
         // 안쪽 여백은 children이 채우므로, dialog가 직접 눌리면 바깥을 누른 것이다.
         pressedOutside.current = event.target === event.currentTarget;
