@@ -42,7 +42,7 @@ async function MainCards() {
     <>
       {!viewer && <LoginCard />}
       {resumable && <ResumeCard state={active.state} />}
-      {viewer && !resumable && <StartCard />}
+      {!resumable && <StartCard />}
     </>
   );
 }
