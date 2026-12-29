@@ -63,7 +63,7 @@ export function QuestionView({
             onClick={() => onAnswer(value)}
             className={`h-14 rounded-md text-title-m disabled:cursor-default sm:h-18 ${
               selected === value
-                ? "bg-action-default bg-gloss text-on-brand shadow-accent"
+                ? "bg-brand bg-gloss text-on-brand shadow-accent"
                 : "border border-default bg-surface shadow-raised enabled:hover:bg-subtle"
             }`}
           >
