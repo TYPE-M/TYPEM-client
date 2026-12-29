@@ -47,7 +47,7 @@ export function Sidebar() {
   );
 }
 
-/** 메인 화면에 시작하거나 이어 풀 카드가 있으면 메인 화면으로, 아니면 바로 검사로 간다. */
+/** 로그인했거나 풀던 검사가 있으면 메인 화면으로, 아니면 바로 검사로 간다. */
 async function CurrentStartMenu() {
   const [viewer, active] = await Promise.all([getViewer(), getActiveTest()]);
   const hasCard = viewer || (active && active !== "failed");
