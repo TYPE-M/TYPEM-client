@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import { alt, size } from "@/app/opengraph-image";
 import { getActiveTest } from "@/features/assessment/active-test";
 import { LoginToast } from "@/features/auth/login-toast";
 import { LoginCard, ResumeCard, StartCard } from "@/features/home/home-cards";
@@ -6,6 +8,23 @@ import { HomeFaq } from "@/features/home/home-faq";
 import { IntroVideo } from "@/features/home/intro-video";
 import { TypeCards } from "@/features/majors/type-cards";
 import { getViewer } from "@/lib/auth/viewer";
+
+const { SITE_URL } = process.env;
+
+export const metadata: Metadata = {
+  openGraph: {
+    type: "video.other",
+    siteName: "TYPE:M",
+    images: { url: "/opengraph-image", ...size, alt },
+    // 디스코드는 링크 미리보기에서 이 영상을 재생한다. Next.js가 영상 주소는 완성해 주지 않는다.
+    videos: SITE_URL && {
+      url: new URL("/intro/typem.mp4", SITE_URL),
+      type: "video/mp4",
+      width: 1280,
+      height: 720,
+    },
+  },
+};
 
 export default function HomePage() {
   return (
