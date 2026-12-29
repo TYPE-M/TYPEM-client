@@ -40,9 +40,8 @@ async function MainCards() {
   const resumable = active !== null && active !== "failed";
   return (
     <>
+      {resumable ? <ResumeCard state={active.state} /> : <StartCard />}
       {!viewer && <LoginCard />}
-      {resumable && <ResumeCard state={active.state} />}
-      {!resumable && <StartCard />}
     </>
   );
 }
