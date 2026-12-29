@@ -3,6 +3,7 @@ import { getActiveTest } from "@/features/assessment/active-test";
 import { LoginToast } from "@/features/auth/login-toast";
 import { LoginCard, ResumeCard, StartCard } from "@/features/home/home-cards";
 import { HomeFaq } from "@/features/home/home-faq";
+import { IntroVideo } from "@/features/home/intro-video";
 import { TypeCards } from "@/features/majors/type-cards";
 import { getViewer } from "@/lib/auth/viewer";
 
@@ -21,6 +22,7 @@ export default function HomePage() {
         <Suspense fallback={<div className="h-45" />}>
           <MainCards />
         </Suspense>
+        <IntroVideo />
         <TypeCards />
         <Suspense>
           <StudentFaq />
