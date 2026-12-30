@@ -34,7 +34,7 @@ export type AnswerValue = 1 | 2 | 3 | 4 | 5;
 /** TYPE: 성향 분석, MAJOR: 세부 분석 */
 export type TestPhase = "TYPE" | "MAJOR";
 
-export type TestQuestion = { id: number; text: string; source: "BANK" | "AI" };
+type TestQuestion = { id: number; text: string; source: "BANK" | "AI" };
 
 /** 시작과 답 저장 응답에는 testId, typeResult, finished 중 일부가 없다. */
 export type TestState = {
