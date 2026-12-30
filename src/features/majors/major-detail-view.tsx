@@ -2,18 +2,16 @@ import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { FitBar } from "@/features/results/fit-list";
-import { getLastResult } from "@/features/results/last-result";
 import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 import { AboutMajor } from "./about-major";
-import { findFit } from "./fit";
 import {
   CHARACTERS,
   CharacterScene,
   getSceneBackground,
 } from "./major-character";
 import { CompareCard } from "./compare-card";
+import { MajorFitCard } from "./major-fit-card";
 import { getFullName } from "./major-name";
 import { MajorTitle } from "./major-title";
 import { TRACK_NAMES } from "./tracks";
@@ -40,7 +38,7 @@ export function MajorDetailView({ major }: { major: MajorDetail }) {
         </div>
         <aside className="flex flex-col gap-6 xl:w-105 xl:shrink-0">
           <Suspense>
-            <FitCard majorId={major.majorId} />
+            <MajorFitCard majorId={major.majorId} />
             <CompareCard major={major} />
           </Suspense>
         </aside>
@@ -82,23 +80,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     <section className={CARD}>
       <h2 className="text-title-m">{title}</h2>
       {children}
-    </section>
-  );
-}
-
-async function FitCard({ majorId }: { majorId: string }) {
-  const fit = findFit(await getLastResult(), majorId);
-  if (!fit) return null;
-  return (
-    <section aria-labelledby="fit-title" className={CARD}>
-      <h2 id="fit-title" className="text-title-m">
-        내 적합도
-      </h2>
-      <p className="flex items-center justify-between">
-        <span className="text-body">{fit.rank}순위</span>
-        <span className="text-heading-2 text-brand">{fit.percent}%</span>
-      </p>
-      <FitBar rank={fit.rank} percent={fit.percent} />
     </section>
   );
 }
