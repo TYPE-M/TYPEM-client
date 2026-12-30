@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CARD } from "@/components/ui/card";
 import { Tag } from "@/components/ui/tag";
 import type { MajorDetail } from "@/lib/api/types";
 
@@ -7,7 +8,7 @@ export function MajorIntroCard({ major }: { major: MajorDetail }) {
   return (
     <section
       aria-label="추천 전공"
-      className="flex flex-col divide-y divide-default rounded-lg border border-default bg-surface px-6 shadow-card sm:px-8"
+      className={`${CARD} flex flex-col divide-y divide-default px-6 sm:px-8`}
     >
       <MajorFact title="한 줄 소개">
         <p className="text-title-m">{major.description}</p>
