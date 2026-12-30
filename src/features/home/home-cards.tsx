@@ -7,17 +7,15 @@ import { getFullName } from "@/features/majors/major-name";
 import { formatDate } from "@/features/results/format-date";
 import type { TestResult, TestState } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
+import { HOME_CARD } from "./home-card-styles";
 import { RestartButton } from "./restart-button";
 
 // 서버의 성향 문항 수와 같다. 검사를 시작하기 전에는 서버가 알려주지 않는다.
 const TRACK_QUESTION_COUNT = 12;
 
-const CARD =
-  "flex flex-col gap-6 rounded-lg border border-default bg-surface shadow-card sm:flex-row sm:items-center sm:justify-between";
-
 export function StartCard() {
   return (
-    <section className={`${CARD} px-6 py-7 sm:px-8`}>
+    <section className={`${HOME_CARD} px-6 py-7 sm:px-8`}>
       <div>
         <h2 className="text-body-m text-body">성향 분석</h2>
         <p className="flex items-center gap-3">
@@ -37,7 +35,7 @@ export function StartCard() {
 
 export function LoginCard() {
   return (
-    <section className={`${CARD} p-6 sm:p-10`}>
+    <section className={`${HOME_CARD} p-6 sm:p-10`}>
       <div className="flex flex-col gap-2">
         <h2 className="text-heading-2">로그인</h2>
         <p className="text-body-m text-body">
@@ -56,7 +54,7 @@ export function LoginCard() {
 /** 로그인하지 않은 학생은 내 검사 결과 메뉴가 없어서 메인에서 마지막 결과로 돌아간다. */
 export function LastResultCard({ result }: { result: TestResult }) {
   return (
-    <section className={`${CARD} px-6 py-6 sm:px-8`}>
+    <section className={`${HOME_CARD} px-6 py-6 sm:px-8`}>
       <div className="flex flex-col gap-1">
         <h2 className="text-body-s text-body">
           최근 검사 결과 · {formatDate(result.createdAt)}
@@ -77,7 +75,7 @@ export function LastResultCard({ result }: { result: TestResult }) {
 export function ResumeCard({ state }: { state: TestState }) {
   const progress = getProgress(state);
   return (
-    <section className={`${CARD} px-6 py-6 sm:px-8`}>
+    <section className={`${HOME_CARD} px-6 py-6 sm:px-8`}>
       <div className="flex items-center gap-8">
         <p className="text-heading-2 whitespace-nowrap text-brand">
           {progress.current} / {progress.total}
