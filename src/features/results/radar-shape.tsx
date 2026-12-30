@@ -1,5 +1,4 @@
-import { point, RADIUS, toPoints } from "./radar-points";
-import type { RadarScore } from "./score-radar";
+import { point, RADIUS, toPoints, type RadarScore } from "./radar-points";
 
 const GRID = [25, 50, 75, 100];
 

@@ -1,5 +1,4 @@
-import { point, RADIUS } from "./radar-points";
-import type { RadarScore } from "./score-radar";
+import { point, RADIUS, type RadarScore } from "./radar-points";
 
 /** 축 끝에 놓는 전공 이름과 점수 */
 export function RadarLabels({

@@ -1,3 +1,5 @@
+export type RadarScore = { majorId: string; name: string; fit: number };
+
 /** 100점이 놓이는 바깥 테두리까지의 거리 */
 export const RADIUS = 100;
 

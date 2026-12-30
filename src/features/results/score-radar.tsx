@@ -1,10 +1,9 @@
 import { RadarLabels } from "./radar-labels";
+import type { RadarScore } from "./radar-points";
 import { RadarShape } from "./radar-shape";
 
 /** 이름표가 들어갈 자리를 남기려고 차트보다 넓게 잡는다. */
 const VIEW = 155;
-
-export type RadarScore = { majorId: string; name: string; fit: number };
 
 /** 전공마다 축을 하나씩 두는 스파이더웹 차트. 점수는 이름 아래에 글자로도 나온다. */
 export function ScoreRadar({
