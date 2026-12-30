@@ -1,3 +1,4 @@
+import { CARD } from "@/components/ui/card";
 import { loadMajors } from "@/features/majors/load-majors";
 import type { ResultWithMajor } from "./load-result";
 import { ScoreRadar } from "./score-radar";
@@ -16,7 +17,7 @@ export async function ScoresCard({ result }: Pick<ResultWithMajor, "result">) {
   return (
     <section
       aria-labelledby="scores-title"
-      className="flex flex-col justify-between gap-4 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8"
+      className={`${CARD} flex flex-col justify-between gap-4 p-6 sm:p-8`}
     >
       <h2 id="scores-title" className="text-title-m">
         전공별 점수
