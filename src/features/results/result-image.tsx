@@ -3,6 +3,7 @@ import { ImageResponse } from "next/og";
 import { getFullName } from "@/features/majors/major-name";
 import { readPretendard } from "@/lib/pretendard";
 import { fitLines } from "./fit-lines";
+import { ImageHeader } from "./image-header";
 import { IMAGE_CARD, IMAGE_COLORS, IMAGE_PILL } from "./image-styles";
 import type { ResultWithMajor } from "./load-result";
 
@@ -37,43 +38,7 @@ export async function createResultImage({
         wordBreak: "keep-all",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-end",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            gap: 14,
-          }}
-        >
-          <div
-            style={{
-              ...IMAGE_PILL,
-              padding: "4px 14px",
-              border: `1px solid ${IMAGE_COLORS.border}`,
-              background: IMAGE_COLORS.surface,
-              color: IMAGE_COLORS.brand,
-              fontWeight: 500,
-            }}
-          >
-            최종 추천 결과
-          </div>
-          <div style={{ fontSize: 55, fontWeight: 500, lineHeight: 1.2 }}>
-            {getFullName(major)}
-          </div>
-        </div>
-        <div
-          style={{ fontSize: 22, fontWeight: 500, color: IMAGE_COLORS.brand }}
-        >
-          TYPE:M
-        </div>
-      </div>
+      <ImageHeader major={major} />
       <div style={{ flex: 1, display: "flex", gap: 24 }}>
         <div style={{ ...IMAGE_CARD, justifyContent: "space-between" }}>
           <div style={{ fontSize: 20, fontWeight: 500 }}>
