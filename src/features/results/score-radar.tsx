@@ -1,6 +1,6 @@
-import { point, RADIUS, toPoints } from "./radar-points";
+import { point, RADIUS } from "./radar-points";
+import { RadarShape } from "./radar-shape";
 
-const GRID = [25, 50, 75, 100];
 /** 이름표가 들어갈 자리를 남기려고 차트보다 넓게 잡는다. */
 const VIEW = 155;
 
@@ -18,46 +18,7 @@ export function ScoreRadar({
   return (
     <div className="px-9 py-4 sm:p-0">
       <div className="relative mx-auto aspect-square w-full max-w-108">
-        <svg
-          aria-hidden
-          viewBox={`${-VIEW} ${-VIEW} ${VIEW * 2} ${VIEW * 2}`}
-          className="size-full"
-        >
-          <g fill="none" stroke="var(--border-color-default)">
-            {GRID.map((level) => (
-              <polygon
-                key={level}
-                points={toPoints(scores.map(() => (level / 100) * RADIUS))}
-              />
-            ))}
-            {scores.map(({ majorId }, index) => {
-              const { x, y } = point(index, scores.length, RADIUS);
-              return <line key={majorId} x2={x} y2={y} />;
-            })}
-          </g>
-          <polygon
-            points={toPoints(scores.map(({ fit }) => (fit / 100) * RADIUS))}
-            fill="var(--background-color-brand)"
-            fillOpacity={0.3}
-            stroke="var(--background-color-rank-1)"
-            strokeWidth={2}
-            strokeLinejoin="round"
-          />
-          {scores.map(({ majorId, fit }, index) => {
-            const { x, y } = point(index, scores.length, (fit / 100) * RADIUS);
-            return (
-              <circle
-                key={majorId}
-                cx={x}
-                cy={y}
-                r={majorId === topId ? 6 : 4}
-                fill="var(--background-color-rank-1)"
-                stroke="var(--background-color-surface)"
-                strokeWidth={2}
-              />
-            );
-          })}
-        </svg>
+        <RadarShape scores={scores} topId={topId} view={VIEW} />
         <ul>
           {scores.map(({ majorId, name, fit }, index) => {
             const { x, y } = point(index, scores.length, 1);
