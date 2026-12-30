@@ -2,7 +2,6 @@
 
 import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
 import { TrashIcon } from "@/components/ui/trash-icon";
@@ -13,6 +12,7 @@ import { ROUTES } from "@/lib/routes";
 import { deleteResultAction } from "./actions";
 import { DeleteDialog } from "./delete-dialog";
 import { formatDate } from "./format-date";
+import { NoResults } from "./no-results";
 
 const DELETE_FAILED: ToastMessage = {
   tone: "danger",
@@ -120,17 +120,5 @@ function ResultItem({
       </button>
       <Icon name="chevron-right" />
     </li>
-  );
-}
-
-function NoResults() {
-  return (
-    <div className="flex flex-col items-start gap-5">
-      <p className="text-body-m text-body">검사 결과가 없어요.</p>
-      <Link href={ROUTES.test} className={buttonStyles("primary", "m")}>
-        검사 시작하기
-        <Icon name="arrow-right" />
-      </Link>
-    </div>
   );
 }
