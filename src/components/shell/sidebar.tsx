@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { getActiveTest } from "@/features/assessment/active-test";
-import { formatProgress, getProgress } from "@/features/assessment/progress";
 import { MajorTree, MajorTreeSkeleton } from "@/features/majors/major-tree";
 import { getViewer } from "@/lib/auth/viewer";
 import { ROUTES } from "@/lib/routes";
@@ -8,6 +7,7 @@ import { GuideDialog } from "./guide-dialog";
 import { MenuLink } from "./menu-link";
 import { Divider, SectionTitle } from "./menu-section";
 import { ResultsMenu } from "./results-menu";
+import { ResumeMenu } from "./resume-menu";
 import { RoadmapMenus } from "./roadmap-menus";
 import { SidebarFrame } from "./sidebar-frame";
 import { SidebarProfile } from "./sidebar-profile";
@@ -55,17 +55,4 @@ async function CurrentStartMenu() {
 
 function StartMenu({ href }: { href: string }) {
   return <MenuLink href={href} icon="play" label="검사 시작하기" />;
-}
-
-async function ResumeMenu() {
-  const active = await getActiveTest();
-  if (!active || active === "failed") return null;
-  return (
-    <MenuLink
-      href={ROUTES.test}
-      icon="test"
-      label="검사 이어하기"
-      count={formatProgress(getProgress(active.state))}
-    />
-  );
 }
