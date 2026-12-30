@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
+import { CARD } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 
@@ -29,7 +30,7 @@ export function IntroVideo() {
       <button
         type="button"
         onClick={open}
-        className="flex w-full flex-col gap-5 rounded-lg border border-default bg-surface p-4 text-left shadow-card transition-[translate] hover:-translate-y-1 motion-reduce:transition-none sm:flex-row sm:items-center sm:gap-7"
+        className={`${CARD} flex w-full flex-col gap-5 p-4 text-left transition-[translate] hover:-translate-y-1 motion-reduce:transition-none sm:flex-row sm:items-center sm:gap-7`}
       >
         <span className="relative aspect-video w-full shrink-0 overflow-hidden rounded-md sm:w-60">
           <Image

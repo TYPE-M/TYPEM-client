@@ -3,18 +3,16 @@ import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
+import { DETAIL_CARD } from "./detail-card-styles";
 import { pickMajorsToCompare } from "./fit";
 import { loadMajors } from "./load-majors";
-
-const CARD =
-  "flex flex-col gap-5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
 
 /** 배우는 내용이 비슷한 전공으로 이어 준다. */
 export async function CompareCard({ major }: { major: MajorDetail }) {
   const others = pickMajorsToCompare(major, (await loadMajors()) ?? []);
   if (others.length === 0) return null;
   return (
-    <section aria-labelledby="compare-title" className={CARD}>
+    <section aria-labelledby="compare-title" className={DETAIL_CARD}>
       <h2 id="compare-title" className="text-title-m">
         비교해 볼 전공
       </h2>

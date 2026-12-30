@@ -1,7 +1,5 @@
 import { type ReactNode } from "react";
-
-const CARD =
-  "flex flex-col gap-5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
+import { DETAIL_CARD } from "./detail-card-styles";
 
 export function DetailSection({
   title,
@@ -11,7 +9,7 @@ export function DetailSection({
   children: ReactNode;
 }) {
   return (
-    <section className={CARD}>
+    <section className={DETAIL_CARD}>
       <h2 className="text-title-m">{title}</h2>
       {children}
     </section>

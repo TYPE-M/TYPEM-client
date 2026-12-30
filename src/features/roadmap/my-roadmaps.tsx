@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button";
+import { CARD } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import type { MyRoadmap } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
@@ -9,7 +10,7 @@ export function MyRoadmaps({ roadmaps }: { roadmaps: MyRoadmap[] | "failed" }) {
   return (
     <section
       aria-labelledby="roadmaps-title"
-      className="flex flex-col gap-5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8"
+      className={`${CARD} flex flex-col gap-5 p-6 sm:p-8`}
     >
       <h2 id="roadmaps-title" className="text-heading-3">
         내 로드맵

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CARD } from "@/components/ui/card";
 import {
   CHARACTERS,
   CharacterScene,
@@ -41,7 +42,7 @@ export function ResultHero({
         </div>
         <section
           aria-labelledby="fit-title"
-          className="flex flex-col gap-5.5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-7"
+          className={`${CARD} flex flex-col gap-5.5 p-6 sm:p-7`}
         >
           <h2 id="fit-title" className="text-title-m">
             전공 적합도 TOP 3

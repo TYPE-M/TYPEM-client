@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
+import { CARD } from "@/components/ui/card";
 import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
 import { LoginDialog } from "@/features/auth/login-dialog";
 import type { MyResult } from "@/lib/api/types";
@@ -48,7 +49,7 @@ export function MyResults({ results }: { results: MyResult[] }) {
   return (
     <section
       aria-labelledby="results-title"
-      className="flex flex-col gap-5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8"
+      className={`${CARD} flex flex-col gap-5 p-6 sm:p-8`}
     >
       <h2
         ref={titleRef}
