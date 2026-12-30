@@ -1,8 +1,6 @@
 import { Suspense } from "react";
-import { Icon } from "@/components/ui/icon";
 import { getActiveTest } from "@/features/assessment/active-test";
 import { formatProgress, getProgress } from "@/features/assessment/progress";
-import { LoginLink } from "@/features/auth/login-link";
 import { MajorTree, MajorTreeSkeleton } from "@/features/majors/major-tree";
 import { loadMyRoadmaps } from "@/features/roadmap/load-roadmap";
 import { getViewer } from "@/lib/auth/viewer";
@@ -11,6 +9,7 @@ import { GuideDialog } from "./guide-dialog";
 import { MenuLink } from "./menu-link";
 import { Divider, SectionTitle } from "./menu-section";
 import { SidebarFrame } from "./sidebar-frame";
+import { SidebarProfile } from "./sidebar-profile";
 
 const VISIBLE_ROADMAPS = 3;
 
@@ -40,7 +39,7 @@ export function Sidebar() {
       {/* 메뉴가 길어서 스크롤해도 아래에 그대로 보인다. 화면 배율에 따라 생기는 틈으로 메뉴가 비치지 않게 1px 내린다. */}
       <div className="sticky -bottom-px mt-auto flex items-center justify-between bg-surface pt-6 pb-4 lg:pb-7">
         <Suspense fallback={<div className="h-13" />}>
-          <Profile />
+          <SidebarProfile />
         </Suspense>
         <GuideDialog />
       </div>
@@ -106,58 +105,6 @@ async function RoadmapMenus() {
             count={formatProgress({ current: doneCount, total: totalCount })}
           />
         ))}
-    </>
-  );
-}
-
-async function Profile() {
-  const viewer = await getViewer();
-  if (!viewer) {
-    return (
-      <LoginLink className={PROFILE}>
-        <ProfileContent title="로그인하세요" description="학교 계정으로 시작" />
-      </LoginLink>
-    );
-  }
-  if (viewer.info === "failed") {
-    return (
-      <div className={PROFILE}>
-        <ProfileContent
-          title="불러오지 못했어요"
-          description="잠시 후 다시 열어 주세요"
-        />
-      </div>
-    );
-  }
-  const { name, grade } = viewer.info;
-  return (
-    <div className={PROFILE}>
-      <ProfileContent
-        title={name ?? "이름 없음"}
-        description={grade ? `${grade}학년` : "학교 계정"}
-      />
-    </div>
-  );
-}
-
-const PROFILE = "flex items-center gap-3.5 rounded-full px-0.5";
-
-function ProfileContent({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <>
-      <span className="flex size-13 items-center justify-center rounded-full border border-default bg-surface text-brand shadow-raised">
-        <Icon name="user" />
-      </span>
-      <span>
-        <span className="block text-label-l">{title}</span>
-        <span className="block text-caption-m text-body">{description}</span>
-      </span>
     </>
   );
 }
