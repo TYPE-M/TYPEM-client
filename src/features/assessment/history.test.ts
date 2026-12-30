@@ -56,14 +56,11 @@ describe("hasRepeatedAnswers", () => {
   });
 
   it("성향 분석에서 세부 분석으로 이어진 답도 센다", () => {
-    const [first, ...rest] = same(12);
-    const history = [
-      ...same(3, "MAJOR"),
-      { ...first, answer: 1 as const },
-      ...rest.map((answered, i) =>
-        i < 4 ? { ...answered, answer: 2 as const } : answered,
-      ),
-    ];
+    const typeAnswers = same(12).map((answered, i): AnsweredQuestion => {
+      if (i === 0) return { ...answered, answer: 1 };
+      return i <= 4 ? { ...answered, answer: 2 } : answered;
+    });
+    const history = [...same(3, "MAJOR"), ...typeAnswers];
     expect(hasRepeatedAnswers(history)).toBe(true);
   });
 });
@@ -81,18 +78,19 @@ describe("findPrevious", () => {
 });
 
 describe("findNext", () => {
-  const history = [item(1, 1), item(2, 2), item(3, 3)];
+  const first = item(1, 1);
+  const last = item(3, 3);
+  const history = [first, item(2, 2), last];
 
   it("답을 바꾸면 다음에 답했던 문항으로 간다", () => {
-    expect(findNext(history, history[0], state())?.id).toBe(2);
+    expect(findNext(history, first, state())?.id).toBe(2);
   });
 
   it("마지막으로 답한 문항이면 서버가 준 문항으로 돌아간다", () => {
-    expect(findNext(history, history[2], state())).toBeUndefined();
+    expect(findNext(history, last, state())).toBeUndefined();
   });
 
   it("답을 바꿔서 단계가 넘어가거나 검사가 끝나면 지난 문항을 더 보여주지 않는다", () => {
-    const [first] = history;
     expect(findNext(history, first, state({ phase: "MAJOR" }))).toBeUndefined();
     expect(findNext(history, first, state({ finished: true }))).toBeUndefined();
   });
