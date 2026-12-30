@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { StepBadge } from "@/components/ui/badge";
+import { CARD } from "@/components/ui/card";
 import { LoadFailed } from "@/components/ui/load-failed";
 import { findFit } from "@/features/majors/fit";
 import { loadMajorsByIds } from "@/features/majors/load-majors";
@@ -48,7 +49,7 @@ async function ResultMajors({ params }: Pick<Props, "params">) {
       </header>
       <section
         aria-label="전공 적합도 TOP 3"
-        className="rounded-lg border border-default bg-surface px-6 py-7 shadow-card sm:px-8"
+        className={`${CARD} px-6 py-7 sm:px-8`}
       >
         <FitList
           top={result.top}
