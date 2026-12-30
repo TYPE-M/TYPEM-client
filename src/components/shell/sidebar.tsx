@@ -7,6 +7,7 @@ import { ROUTES } from "@/lib/routes";
 import { GuideDialog } from "./guide-dialog";
 import { MenuLink } from "./menu-link";
 import { Divider, SectionTitle } from "./menu-section";
+import { ResultsMenu } from "./results-menu";
 import { RoadmapMenus } from "./roadmap-menus";
 import { SidebarFrame } from "./sidebar-frame";
 import { SidebarProfile } from "./sidebar-profile";
@@ -65,21 +66,6 @@ async function ResumeMenu() {
       icon="test"
       label="검사 이어하기"
       count={formatProgress(getProgress(active.state))}
-    />
-  );
-}
-
-async function ResultsMenu() {
-  const viewer = await getViewer();
-  if (!viewer) return null;
-  return (
-    <MenuLink
-      href={ROUTES.results}
-      icon="chart"
-      label="내 검사 결과"
-      count={
-        viewer.results === "failed" ? undefined : String(viewer.results.length)
-      }
     />
   );
 }
