@@ -7,7 +7,7 @@ import type { MyInfo, MyResult } from "@/lib/api/types";
 import { readAccessToken } from "./session";
 
 /** 둘 중 하나만 불러오지 못해도 나머지는 보여주도록 따로 담는다. */
-export type Viewer = {
+type Viewer = {
   info: MyInfo | "failed";
   /** 최신순 */
   results: MyResult[] | "failed";
