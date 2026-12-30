@@ -13,9 +13,9 @@ export function findFit(
   majorId: string,
 ): Fit | null {
   // 서버가 적합도가 높은 순서로 준다.
-  const index = result?.scores.findIndex((score) => score.majorId === majorId);
-  if (!result || index === undefined || index < 0) return null;
-  return { rank: index + 1, percent: result.scores[index].fit };
+  const scores = result?.scores ?? [];
+  const score = scores.find((score) => score.majorId === majorId);
+  return score ? { rank: scores.indexOf(score) + 1, percent: score.fit } : null;
 }
 
 /** 추천받은 전공을 순위대로 앞에 놓고, 나머지는 원래 순서를 지킨다. */
