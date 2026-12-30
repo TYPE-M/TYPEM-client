@@ -1,8 +1,8 @@
 import "server-only";
 import { ImageResponse } from "next/og";
-import { getFullName } from "@/features/majors/major-name";
 import { readPretendard } from "@/lib/pretendard";
 import { fitLines } from "./fit-lines";
+import { ImageFitCard } from "./image-fit-card";
 import { ImageHeader } from "./image-header";
 import { IMAGE_CARD, IMAGE_COLORS, IMAGE_PILL } from "./image-styles";
 import type { ResultWithMajor } from "./load-result";
@@ -10,7 +10,6 @@ import type { ResultWithMajor } from "./load-result";
 const SIZE = { width: 1484, height: 640 };
 /** 선배 조언이 카드 밖으로 나가지 않는 크기 */
 const ADVICE = { fontSize: 18, lineHeight: 26, width: 624, maxLines: 8 };
-const RANK_COLORS = ["#003b7a", "#7fa5d0", "#b5cce6"];
 
 /** 결과 화면의 제목과 카드 두 장을 담은 PNG */
 export async function createResultImage({
@@ -93,39 +92,7 @@ export async function createResultImage({
             </div>
           )}
         </div>
-        <div style={{ ...IMAGE_CARD, justifyContent: "space-between" }}>
-          <div style={{ fontSize: 20, fontWeight: 500 }}>전공 적합도 TOP 3</div>
-          {result.top.map(({ majorId, name, fit }, index) => (
-            <div
-              key={majorId}
-              style={{ display: "flex", flexDirection: "column", gap: 10 }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <div>{`${index + 1}순위 · ${getFullName({ majorId, name })}`}</div>
-                <div style={{ fontWeight: 500 }}>{`${fit}%`}</div>
-              </div>
-              <div
-                style={{
-                  ...IMAGE_PILL,
-                  height: 12,
-                  background: IMAGE_COLORS.track,
-                }}
-              >
-                <div
-                  style={{
-                    ...IMAGE_PILL,
-                    width: `${fit}%`,
-                    background: RANK_COLORS[index],
-                  }}
-                />
-              </div>
-            </div>
-          ))}
-          <div style={{ fontSize: 14, color: IMAGE_COLORS.body }}>
-            ※ 1순위와 2, 3순위의 점수 차이가 크지 않다면, 해당 전공들도 함께
-            고려해보세요.
-          </div>
-        </div>
+        <ImageFitCard top={result.top} />
       </div>
     </div>,
     {
