@@ -6,6 +6,8 @@ const SECURITY_HEADERS = [
   { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
   // 위 설정을 모르는 오래된 브라우저에서 쓴다.
   { key: "X-Frame-Options", value: "DENY" },
+  // 브라우저가 파일 형식을 짐작해서 글이나 이미지를 코드로 실행하지 않게 한다.
+  { key: "X-Content-Type-Options", value: "nosniff" },
 ];
 
 const nextConfig: NextConfig = {
