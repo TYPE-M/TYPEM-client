@@ -28,7 +28,7 @@ describe("전공 API", () => {
     fetchMock.mockResolvedValue(Response.json({ majors: [major] }));
 
     await expect(getMajors("SKILL")).resolves.toEqual([major]);
-    expect(fetchMock.mock.calls[0][0]).toBe(
+    expect(fetchMock.mock.lastCall?.[0]).toBe(
       "http://api.test/api/v1/majors?track=SKILL",
     );
   });
@@ -39,7 +39,7 @@ describe("전공 API", () => {
     );
 
     await getRoadmap("a/b");
-    expect(fetchMock.mock.calls[0][0]).toBe(
+    expect(fetchMock.mock.lastCall?.[0]).toBe(
       "http://api.test/api/v1/majors/a%2Fb/roadmap",
     );
   });
