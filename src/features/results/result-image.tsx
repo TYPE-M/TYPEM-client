@@ -1,10 +1,10 @@
 import "server-only";
 import { ImageResponse } from "next/og";
 import { readPretendard } from "@/lib/pretendard";
-import { ImageAdvice } from "./image-advice";
 import { ImageFitCard } from "./image-fit-card";
 import { ImageHeader } from "./image-header";
-import { IMAGE_CARD, IMAGE_COLORS, IMAGE_PILL } from "./image-styles";
+import { ImageIntroCard } from "./image-intro-card";
+import { IMAGE_COLORS } from "./image-styles";
 import type { ResultWithMajor } from "./load-result";
 
 const SIZE = { width: 1484, height: 640 };
@@ -37,32 +37,7 @@ export async function createResultImage({
     >
       <ImageHeader major={major} />
       <div style={{ flex: 1, display: "flex", gap: 24 }}>
-        <div style={{ ...IMAGE_CARD, justifyContent: "space-between" }}>
-          <div style={{ fontSize: 20, fontWeight: 500 }}>
-            {major.description}
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <div style={{ color: IMAGE_COLORS.body }}>핵심 기술</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {major.coreSkills.map((skill) => (
-                <div
-                  key={skill}
-                  style={{
-                    ...IMAGE_PILL,
-                    padding: "4px 14px",
-                    background: IMAGE_COLORS.track,
-                    color: IMAGE_COLORS.body,
-                    fontSize: 14,
-                    fontWeight: 500,
-                  }}
-                >
-                  {skill}
-                </div>
-              ))}
-            </div>
-          </div>
-          {major.seniorAdvice && <ImageAdvice advice={major.seniorAdvice} />}
-        </div>
+        <ImageIntroCard major={major} />
         <ImageFitCard top={result.top} />
       </div>
     </div>,
