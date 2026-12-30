@@ -1,4 +1,4 @@
-import { Suspense, type ReactNode } from "react";
+import { Suspense } from "react";
 import { Icon } from "@/components/ui/icon";
 import { getActiveTest } from "@/features/assessment/active-test";
 import { getProgress, type Progress } from "@/features/assessment/progress";
@@ -9,6 +9,7 @@ import { getViewer } from "@/lib/auth/viewer";
 import { ROUTES } from "@/lib/routes";
 import { GuideDialog } from "./guide-dialog";
 import { MenuLink } from "./menu-link";
+import { Divider, SectionTitle } from "./menu-section";
 import { SidebarFrame } from "./sidebar-frame";
 
 const VISIBLE_ROADMAPS = 3;
@@ -159,14 +160,6 @@ function ProfileContent({
       </span>
     </>
   );
-}
-
-function SectionTitle({ children }: { children: ReactNode }) {
-  return <h2 className="p-1 text-caption-m text-body">{children}</h2>;
-}
-
-function Divider() {
-  return <hr className="my-3.5 border-default" />;
 }
 
 function formatProgress({ current, total }: Progress) {
