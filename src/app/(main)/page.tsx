@@ -1,14 +1,12 @@
 import { Suspense } from "react";
 import { getActiveTest } from "@/features/assessment/active-test";
 import { LoginToast } from "@/features/auth/login-toast";
-import {
-  LastResultCard,
-  LoginCard,
-  ResumeCard,
-  StartCard,
-} from "@/features/home/home-cards";
 import { HomeFaq } from "@/features/home/home-faq";
 import { IntroVideo } from "@/features/home/intro-video";
+import { LastResultCard } from "@/features/home/last-result-card";
+import { LoginCard } from "@/features/home/login-card";
+import { ResumeCard } from "@/features/home/resume-card";
+import { StartCard } from "@/features/home/start-card";
 import { TypeCards } from "@/features/majors/type-cards";
 import { getLastResult } from "@/features/results/last-result";
 import { getViewer } from "@/lib/auth/viewer";
