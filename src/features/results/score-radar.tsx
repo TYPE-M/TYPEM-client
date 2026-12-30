@@ -1,23 +1,10 @@
-const RADIUS = 100;
+import { point, RADIUS, toPoints } from "./radar-points";
+
 const GRID = [25, 50, 75, 100];
 /** 이름표가 들어갈 자리를 남기려고 차트보다 넓게 잡는다. */
 const VIEW = 155;
 
 export type RadarScore = { majorId: string; name: string; fit: number };
-
-function point(index: number, count: number, distance: number) {
-  const angle = (index / count) * 2 * Math.PI - Math.PI / 2;
-  return { x: Math.cos(angle) * distance, y: Math.sin(angle) * distance };
-}
-
-function toPoints(distances: number[]) {
-  return distances
-    .map((distance, index) => {
-      const { x, y } = point(index, distances.length, distance);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
-}
 
 /** 전공마다 축을 하나씩 두는 스파이더웹 차트. 점수는 이름 아래에 글자로도 나온다. */
 export function ScoreRadar({
