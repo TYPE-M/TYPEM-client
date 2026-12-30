@@ -4,15 +4,7 @@ import { CHARACTERS } from "@/features/majors/major-character";
 import { getFullName } from "@/features/majors/major-name";
 import { createPreviewImage } from "@/lib/preview-image";
 import { readSvgDataUrl } from "@/lib/svg-data-url";
-
-/** ImageResponse는 color-mix를 모르므로 캐릭터의 배경색을 흰색에 직접 섞는다. */
-function tint(hex: string, percent: number) {
-  const channels = [1, 3, 5].map((start) => {
-    const value = parseInt(hex.slice(start, start + 2), 16);
-    return Math.round(255 - ((255 - value) * percent) / 100);
-  });
-  return `rgb(${channels.join(", ")})`;
-}
+import { tint } from "@/lib/tint";
 
 /** 공유 화면의 첫 카드처럼 왼쪽에 전공 이름, 오른쪽에 언덕 위의 캐릭터를 둔 미리보기 이미지 */
 export async function createCharacterPreview(major: {

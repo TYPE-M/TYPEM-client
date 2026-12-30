@@ -28,7 +28,8 @@ it("뒤의 문단을 뺐으면 마지막에 말줄임표를 붙인다", () => {
 });
 
 it("띄어쓰기가 없는 글도 줄을 바꿀 수 있게 나눈다", () => {
-  const [{ text, lines }] = fitLines("가".repeat(21845), BOX);
-  expect(lines).toBe(8);
-  expect(Math.max(...text.split(" ").map((word) => word.length))).toBe(30);
+  const fitted = fitLines("가".repeat(21845), BOX);
+  expect(total(fitted)).toBe(8);
+  const words = fitted.flatMap(({ text }) => text.split(" "));
+  expect(Math.max(...words.map((word) => word.length))).toBe(30);
 });

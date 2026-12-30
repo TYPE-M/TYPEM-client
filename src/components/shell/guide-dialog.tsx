@@ -34,7 +34,7 @@ export function GuideDialog() {
             분석을 통해 본인에게 가장 잘 맞는 전공을 찾아보세요!
           </GuideRow>
           <GuideRow title="크레딧">
-            기획 및 제작: 선가영, 양지우{" "}
+            기획 및 제작: 선가영, 양지우, 김민준{" "}
             <button
               type="button"
               aria-expanded={showCredits}

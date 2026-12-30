@@ -9,7 +9,7 @@ import { cookieOptions, DAY } from "@/lib/cookies";
 
 const TEST_COOKIE = "typem_test";
 
-export type ActiveTest = { testId: string; state: TestState };
+type ActiveTest = { testId: string; state: TestState };
 
 /** 이 브라우저에서 풀고 있는 검사. 없으면 null, 서버 오류로 알 수 없으면 "failed" */
 export const getActiveTest = cache(

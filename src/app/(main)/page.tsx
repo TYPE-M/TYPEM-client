@@ -1,9 +1,14 @@
 import { Suspense } from "react";
 import { getActiveTest } from "@/features/assessment/active-test";
 import { LoginToast } from "@/features/auth/login-toast";
-import { LoginCard, ResumeCard, StartCard } from "@/features/home/home-cards";
 import { HomeFaq } from "@/features/home/home-faq";
+import { IntroVideo } from "@/features/home/intro-video";
+import { LastResultCard } from "@/features/home/last-result-card";
+import { LoginCard } from "@/features/home/login-card";
+import { ResumeCard } from "@/features/home/resume-card";
+import { StartCard } from "@/features/home/start-card";
 import { TypeCards } from "@/features/majors/type-cards";
+import { getLastResult } from "@/features/results/last-result";
 import { getViewer } from "@/lib/auth/viewer";
 
 export default function HomePage() {
@@ -21,6 +26,7 @@ export default function HomePage() {
         <Suspense fallback={<div className="h-45" />}>
           <MainCards />
         </Suspense>
+        <IntroVideo />
         <TypeCards />
         <Suspense>
           <StudentFaq />
@@ -36,11 +42,13 @@ export default function HomePage() {
 async function MainCards() {
   const [viewer, active] = await Promise.all([getViewer(), getActiveTest()]);
   const resumable = active !== null && active !== "failed";
+  // 로그인했으면 사이드바의 내 검사 결과에서 볼 수 있다.
+  const lastResult = viewer ? null : await getLastResult();
   return (
     <>
+      {resumable ? <ResumeCard state={active.state} /> : <StartCard />}
+      {lastResult && <LastResultCard result={lastResult} />}
       {!viewer && <LoginCard />}
-      {resumable && <ResumeCard state={active.state} />}
-      {viewer && !resumable && <StartCard />}
     </>
   );
 }

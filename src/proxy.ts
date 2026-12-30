@@ -92,7 +92,7 @@ export const config = {
   matcher: [
     {
       source:
-        "/((?!auth/callback|_next/static|_next/image|tech/|characters/|favicon.ico|icon.svg).*)",
+        "/((?!auth/callback|_next/static|_next/image|tech/|characters/|intro/|favicon.ico|icon.svg).*)",
       has: [{ type: "cookie", key: "typem_refresh" }],
     },
   ],

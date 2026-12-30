@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import logo from "@/app/logo.svg";
 import { buttonStyles } from "@/components/ui/button";
 import { ROUTES } from "@/lib/routes";
 import { useHistoryMove } from "@/lib/use-history-move";
@@ -37,8 +39,15 @@ export function SidebarFrame({ children }: { children: ReactNode }) {
         onClick={(event) => {
           if ((event.target as Element).closest("a")) setOpen(false);
         }}
-        className={`${open ? "flex" : "hidden"} isolate min-h-0 flex-1 scroll-area flex-col gap-1.5 px-3 pt-4 lg:-mr-5 lg:flex lg:[scrollbar-width:none] lg:pt-13 lg:pr-10.5 lg:pl-5.5`}
+        className={`${open ? "flex" : "hidden"} isolate min-h-0 flex-1 scroll-area flex-col gap-1.5 px-3 pt-4 lg:-mr-5 lg:flex lg:[scrollbar-width:none] lg:pt-7 lg:pr-10.5 lg:pl-5.5`}
       >
+        <Link
+          href={ROUTES.home}
+          className="mb-6 hidden items-center gap-2.5 self-start rounded-md pr-2 text-heading-3 text-brand lg:flex"
+        >
+          <Image src={logo} alt="" className="size-10" />
+          TYPE:M
+        </Link>
         {children}
       </div>
     </aside>

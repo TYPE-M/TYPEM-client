@@ -19,7 +19,7 @@ it("로드맵 항목의 체크 상태를 PUT으로 보낸다", async () => {
   fetchMock.mockResolvedValue(Response.json({}));
 
   await checkRoadmapItem("token", "a/b", "fe-1-1", false);
-  const [url, init] = fetchMock.mock.calls[0];
+  const [url, init] = fetchMock.mock.lastCall ?? [];
   expect(url).toBe(
     "http://api.test/api/v1/users/me/roadmaps/a%2Fb/items/fe-1-1",
   );

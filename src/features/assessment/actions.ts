@@ -31,7 +31,7 @@ export async function startTestAction(): Promise<void> {
 }
 
 /** 이 탭의 검사를 더 진행할 수 없거나 요청이 실패한 이유 */
-export type Refusal =
+type Refusal =
   /** 다른 탭에서 새 검사를 시작했다. */
   | "replaced"
   /** 서버에서 검사가 지워졌다. */

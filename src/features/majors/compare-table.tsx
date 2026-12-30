@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { CARD } from "@/components/ui/card";
 import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 import { MAJOR_MAKES } from "./major-makes";
@@ -8,10 +9,7 @@ type Majors = [MajorDetail, MajorDetail];
 
 export function CompareTable({ majors }: { majors: Majors }) {
   return (
-    <section
-      aria-label="비교 결과"
-      className="rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8"
-    >
+    <section aria-label="비교 결과" className={`${CARD} p-6 sm:p-8`}>
       {/* 좁은 화면에서 제목 칸을 윗줄로 올리려고 grid를 쓴다. grid는 표의 의미를 없애서 role을 직접 적는다. */}
       <div role="table" aria-label="전공 비교표">
         <div role="row" className={ROW}>
