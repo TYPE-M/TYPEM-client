@@ -1,4 +1,4 @@
-import { Suspense, type ReactNode } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -12,12 +12,10 @@ import {
 } from "./major-character";
 import { CompareCard } from "./compare-card";
 import { MajorFitCard } from "./major-fit-card";
+import { DetailSection } from "./detail-section";
 import { getFullName } from "./major-name";
 import { MajorTitle } from "./major-title";
 import { TRACK_NAMES } from "./tracks";
-
-const CARD =
-  "flex flex-col gap-5 rounded-lg border border-default bg-surface p-6 shadow-card sm:p-8";
 
 export function MajorDetailView({ major }: { major: MajorDetail }) {
   return (
@@ -25,15 +23,15 @@ export function MajorDetailView({ major }: { major: MajorDetail }) {
       <Header major={major} />
       <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
         <div className="flex min-w-0 flex-1 flex-col gap-6">
-          <Section title="하는 일">
+          <DetailSection title="하는 일">
             <AboutMajor major={major} />
-          </Section>
+          </DetailSection>
           {major.seniorAdvice && (
-            <Section title="선배 조언">
+            <DetailSection title="선배 조언">
               <blockquote className="border-l-4 border-recommended pl-5 text-body-m whitespace-pre-line">
                 &ldquo;{major.seniorAdvice}&rdquo;
               </blockquote>
-            </Section>
+            </DetailSection>
           )}
         </div>
         <aside className="flex flex-col gap-6 xl:w-105 xl:shrink-0">
@@ -72,14 +70,5 @@ function Header({ major }: { major: MajorDetail }) {
         <CharacterScene major={major} />
       </div>
     </header>
-  );
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className={CARD}>
-      <h2 className="text-title-m">{title}</h2>
-      {children}
-    </section>
   );
 }
