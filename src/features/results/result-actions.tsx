@@ -4,31 +4,10 @@ import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
+import { Toast, useToast } from "@/components/ui/toast";
 import { REPEATED_PARAM, ROUTES } from "@/lib/routes";
+import { RESULT_TOASTS } from "./result-toasts";
 import { saveImage } from "./save-image";
-
-const REPEATED: ToastMessage = {
-  tone: "warning",
-  title: "같은 답을 연속으로 너무 많이 선택하셨습니다.",
-  description:
-    "실제 성향과 다른 결과가 나왔을 수 있으니, 다시 검사해보시는 걸 추천드려요!",
-};
-const COPIED: ToastMessage = {
-  tone: "success",
-  title: "링크를 복사했어요",
-  description: "이름 같은 개인정보는 공유되지 않아요.",
-};
-const COPY_FAILED: ToastMessage = {
-  tone: "danger",
-  title: "링크를 복사하지 못했어요",
-  description: "브라우저에서 복사를 허용한 뒤 다시 눌러 주세요.",
-};
-const SAVE_FAILED: ToastMessage = {
-  tone: "danger",
-  title: "저장하지 못했어요",
-  description: "잠시 후 다시 시도해 주세요.",
-};
 
 export function ResultActions({
   resultId,
@@ -39,7 +18,9 @@ export function ResultActions({
 }) {
   const pathname = usePathname();
   const repeated = useSearchParams().has(REPEATED_PARAM);
-  const { toast, showToast, hideToast } = useToast(repeated ? REPEATED : null);
+  const { toast, showToast, hideToast } = useToast(
+    repeated ? RESULT_TOASTS.repeated : null,
+  );
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -52,9 +33,9 @@ export function ResultActions({
       await navigator.clipboard.writeText(
         window.location.origin + ROUTES.share(resultId),
       );
-      showToast(COPIED);
+      showToast(RESULT_TOASTS.copied);
     } catch {
-      showToast(COPY_FAILED);
+      showToast(RESULT_TOASTS.copyFailed);
     }
   }
 
@@ -67,7 +48,7 @@ export function ResultActions({
       );
     } catch (error) {
       console.error("결과 이미지를 받지 못했습니다.", error);
-      showToast(SAVE_FAILED);
+      showToast(RESULT_TOASTS.saveFailed);
     }
     setSaving(false);
   }
