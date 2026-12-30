@@ -49,10 +49,13 @@ export type TestState = {
   finished?: boolean;
 };
 
+export type TopMajor = { majorId: string; name: string; fit: number };
+
 export type TestResult = {
   resultId: string;
   type: Track;
-  top: { majorId: string; name: string; fit: number }[];
+  /** 적합도가 높은 순서의 추천 전공. 결과가 있으면 1순위는 꼭 있다. */
+  top: [TopMajor, ...TopMajor[]];
   scores: { majorId: string; fit: number }[];
   /** 추천 이유. 검사한 사람인지 서버가 알 수 없으면 null이다. */
   reason: string | null;
