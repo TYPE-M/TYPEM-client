@@ -5,7 +5,7 @@ const SPACE = 0.25;
 /** 띄어쓰기가 없는 긴 글은 줄이 바뀌지 않아서 이만큼마다 나눈다. */
 const MAX_WORD = 30;
 
-export type Paragraph = { text: string; lines: number };
+type Paragraph = { text: string; lines: number };
 
 /**
  * 글을 문단으로 나누고, 모두 합쳐 maxLines줄을 넘지 않도록 문단마다 쓸 줄 수를 정한다.

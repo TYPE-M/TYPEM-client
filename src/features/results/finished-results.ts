@@ -18,7 +18,7 @@ export async function readFinishedResults(): Promise<FinishedResult[]> {
   const value = (await cookies()).get(RESULTS_COOKIE)?.value;
   if (!value) return [];
   return value.split(",").map((pair) => {
-    const [resultId, testId = ""] = pair.split(":");
+    const [resultId = "", testId = ""] = pair.split(":");
     return { resultId, testId };
   });
 }
