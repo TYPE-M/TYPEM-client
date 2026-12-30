@@ -7,3 +7,8 @@ export function getProgress({ progress }: TestState): Progress {
   const { answered, total, max } = progress;
   return { current: answered, total: total ?? max ?? answered };
 }
+
+/** 메뉴처럼 좁은 곳에 넣는 진행도 */
+export function formatProgress({ current, total }: Progress) {
+  return `${current} / ${total}`;
+}
