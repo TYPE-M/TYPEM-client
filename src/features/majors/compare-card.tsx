@@ -10,7 +10,8 @@ import { loadMajors } from "./load-majors";
 /** 배우는 내용이 비슷한 전공으로 이어 준다. */
 export async function CompareCard({ major }: { major: MajorDetail }) {
   const others = pickMajorsToCompare(major, (await loadMajors()) ?? []);
-  if (others.length === 0) return null;
+  const [first] = others;
+  if (!first) return null;
   return (
     <section aria-labelledby="compare-title" className={DETAIL_CARD}>
       <h2 id="compare-title" className="text-title-m">
@@ -35,7 +36,7 @@ export async function CompareCard({ major }: { major: MajorDetail }) {
         ))}
       </ul>
       <Link
-        href={ROUTES.compareMajors(major.majorId, others[0].majorId)}
+        href={ROUTES.compareMajors(major.majorId, first.majorId)}
         className={buttonStyles("secondary", "m")}
       >
         전공 비교하기
