@@ -1,6 +1,6 @@
 # TYPE:M client
 
-질문에 답하면 맞는 전공을 추천하고, 그 전공의 학습 로드맵까지 보여주는 서비스의 웹 프론트엔드입니다.
+질문에 답하면 맞는 전공을 추천하고, 그 전공의 학습 로드맵까지 보여주는 서비스의 웹 프론트엔드입니다. <https://typem.https.gsmsv.site>에서 쓸 수 있습니다.
 
 ## 기술 스택
 
@@ -31,9 +31,28 @@ npm run dev
 | `npm test`          | 테스트         |
 | `npm run format`    | 코드 포맷 정리 |
 
+### 환경 변수
+
+| 이름           | 하는 일                                                                                            |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| `API_BASE_URL` | TYPEM-server 주소. 끝에 `/`를 붙이지 않습니다.                                                     |
+| `SITE_URL`     | 배포한 주소. 링크 미리보기 이미지의 주소를 만들 때 쓰며, 없으면 미리보기 이미지가 나오지 않습니다. |
+
 ### DataGSM 로그인
 
 로그인하려면 돌아올 주소 `http://localhost:3000/auth/callback`을 DataGSM에 등록하고, TYPEM-server의 `DATAGSM_REDIRECT_URI`에도 같은 주소를 넣어야 합니다. 배포한 주소는 `https://배포한-주소/auth/callback`입니다.
+
+## 배포
+
+`develop`에 머지하면 GitHub Actions(`.github/workflows/deploy.yml`)가 학교 서버에 자동으로 배포합니다.
+
+1. PR과 같은 검사를 다시 돌립니다.
+2. Docker 이미지를 만들어 GHCR에 올립니다.
+3. 학교 서버에서 새 이미지를 켭니다. 정상으로 켜지지 않으면 직전 이미지로 되돌립니다.
+
+- `.md` 파일만 바뀌면 배포하지 않습니다.
+- 다시 배포하려면 Actions 탭의 Deploy에서 Run workflow를 누르고 `develop`을 고릅니다.
+- 학교 서버의 설정은 `docker-compose.prod.yml`에 있습니다.
 
 ## 폴더 구조
 
