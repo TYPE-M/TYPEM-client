@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Icon } from "@/components/ui/icon";
 import { getActiveTest } from "@/features/assessment/active-test";
-import { getProgress, type Progress } from "@/features/assessment/progress";
+import { formatProgress, getProgress } from "@/features/assessment/progress";
 import { LoginLink } from "@/features/auth/login-link";
 import { MajorTree, MajorTreeSkeleton } from "@/features/majors/major-tree";
 import { loadMyRoadmaps } from "@/features/roadmap/load-roadmap";
@@ -160,8 +160,4 @@ function ProfileContent({
       </span>
     </>
   );
-}
-
-function formatProgress({ current, total }: Progress) {
-  return `${current} / ${total}`;
 }
