@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import { getFullName } from "@/features/majors/major-name";
 import { readPretendard } from "@/lib/pretendard";
 import { fitLines } from "./fit-lines";
-import { IMAGE_CARD, IMAGE_PILL } from "./image-styles";
+import { IMAGE_CARD, IMAGE_COLORS, IMAGE_PILL } from "./image-styles";
 import type { ResultWithMajor } from "./load-result";
 
 const SIZE = { width: 1484, height: 640 };
@@ -29,8 +29,8 @@ export async function createResultImage({
         flexDirection: "column",
         gap: 32,
         padding: 40,
-        background: "#fcfdff",
-        color: "#111827",
+        background: IMAGE_COLORS.page,
+        color: IMAGE_COLORS.title,
         fontFamily: "Pretendard",
         fontSize: 16,
         lineHeight: 1.45,
@@ -56,9 +56,9 @@ export async function createResultImage({
             style={{
               ...IMAGE_PILL,
               padding: "4px 14px",
-              border: "1px solid #d7e1ec",
-              background: "#ffffff",
-              color: "#003b7a",
+              border: `1px solid ${IMAGE_COLORS.border}`,
+              background: IMAGE_COLORS.surface,
+              color: IMAGE_COLORS.brand,
               fontWeight: 500,
             }}
           >
@@ -68,7 +68,9 @@ export async function createResultImage({
             {getFullName(major)}
           </div>
         </div>
-        <div style={{ fontSize: 22, fontWeight: 500, color: "#003b7a" }}>
+        <div
+          style={{ fontSize: 22, fontWeight: 500, color: IMAGE_COLORS.brand }}
+        >
           TYPE:M
         </div>
       </div>
@@ -78,7 +80,7 @@ export async function createResultImage({
             {major.description}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <div style={{ color: "#4a566b" }}>핵심 기술</div>
+            <div style={{ color: IMAGE_COLORS.body }}>핵심 기술</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {major.coreSkills.map((skill) => (
                 <div
@@ -86,8 +88,8 @@ export async function createResultImage({
                   style={{
                     ...IMAGE_PILL,
                     padding: "4px 14px",
-                    background: "#f3f7fb",
-                    color: "#4a566b",
+                    background: IMAGE_COLORS.track,
+                    color: IMAGE_COLORS.body,
                     fontSize: 14,
                     fontWeight: 500,
                   }}
@@ -105,7 +107,7 @@ export async function createResultImage({
                 flexDirection: "column",
                 fontSize: ADVICE.fontSize,
                 lineHeight: `${ADVICE.lineHeight}px`,
-                color: "#4a566b",
+                color: IMAGE_COLORS.body,
               }}
             >
               {fitLines(`“${major.seniorAdvice}”`, {
@@ -137,7 +139,13 @@ export async function createResultImage({
                 <div>{`${index + 1}순위 · ${getFullName({ majorId, name })}`}</div>
                 <div style={{ fontWeight: 500 }}>{`${fit}%`}</div>
               </div>
-              <div style={{ ...IMAGE_PILL, height: 12, background: "#f3f7fb" }}>
+              <div
+                style={{
+                  ...IMAGE_PILL,
+                  height: 12,
+                  background: IMAGE_COLORS.track,
+                }}
+              >
                 <div
                   style={{
                     ...IMAGE_PILL,
@@ -148,7 +156,7 @@ export async function createResultImage({
               </div>
             </div>
           ))}
-          <div style={{ fontSize: 14, color: "#4a566b" }}>
+          <div style={{ fontSize: 14, color: IMAGE_COLORS.body }}>
             ※ 1순위와 2, 3순위의 점수 차이가 크지 않다면, 해당 전공들도 함께
             고려해보세요.
           </div>
