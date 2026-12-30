@@ -41,10 +41,10 @@ async function Compare({ searchParams }: Pick<Props, "searchParams">) {
   const pair = majors && pickPair([a, b], majors, lastResult);
   const details =
     pair && (await loadMajorsByIds(pair.map(({ majorId }) => majorId)));
-  if (!pair || details?.length !== 2) {
+  const [first, second] = details ?? [];
+  if (!pair || !first || !second) {
     return <LoadFailed title="전공 정보를 불러오지 못했어요" />;
   }
-  const [first, second] = details;
   return (
     <>
       <CompareSelects
