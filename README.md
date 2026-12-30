@@ -42,6 +42,14 @@ npm run dev
 
 로그인하려면 돌아올 주소 `http://localhost:3000/auth/callback`을 DataGSM에 등록하고, TYPEM-server의 `DATAGSM_REDIRECT_URI`에도 같은 주소를 넣어야 합니다. 배포한 주소는 `https://배포한-주소/auth/callback`입니다.
 
+## 배포
+
+`develop`에 머지하면 GitHub Actions(`.github/workflows/deploy.yml`)가 학교 서버에 자동으로 배포합니다.
+
+1. PR과 같은 검사를 다시 돌립니다.
+2. Docker 이미지를 만들어 GHCR에 올립니다.
+3. 학교 서버에서 새 이미지를 켭니다. 정상으로 켜지지 않으면 직전 이미지로 되돌립니다.
+
 ## 폴더 구조
 
 ```
