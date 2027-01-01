@@ -1,3 +1,4 @@
+import { buttonStyles } from "@/components/ui/button";
 import { MAJOR_MAKES } from "@/features/majors/major-makes";
 import { getFullName } from "@/features/majors/major-name";
 import type { MajorChoice } from "@/lib/api/types";
@@ -8,10 +9,13 @@ export function MajorChoiceView({
   candidates,
   disabled,
   onChoose,
+  onSkip,
 }: {
   candidates: MajorChoice["candidates"];
   disabled: boolean;
   onChoose: (majorId: string) => void;
+  /** 고르지 않고 점수 순서대로 결과를 볼 때 */
+  onSkip: () => void;
 }) {
   return (
     <ChoiceView
@@ -37,6 +41,14 @@ export function MajorChoiceView({
           </ChoiceCard>
         ))}
       </div>
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={onSkip}
+        className={buttonStyles("secondary", "m")}
+      >
+        고르지 않고 결과 보기
+      </button>
     </ChoiceView>
   );
 }

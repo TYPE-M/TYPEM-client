@@ -67,6 +67,8 @@ export function TestRunner({
   const [revisited, setRevisited] = useState<AnsweredQuestion | null>(null);
   const [sentAnswer, setSentAnswer] = useState<AnswerValue | null>(null);
   const [trackResultSeen, setTrackResultSeen] = useState(false);
+  /** 비슷한 전공이 있어도 고르지 않고 점수 순서대로 결과를 보기로 했는지 */
+  const [majorChoiceSkipped, setMajorChoiceSkipped] = useState(false);
   const { toast, showToast, hideToast } = useToast();
   /** 이 탭에서 검사를 더 진행할 수 없는 이유 */
   const [ended, setEnded] = useState<EndReason | null>(null);
@@ -160,13 +162,15 @@ export function TestRunner({
   }
 
   if (ended) return <EndedView reason={ended} />;
-  if (state.finished && majorChoice && !majorChoice.chosen) {
+  const canChooseMajor = majorChoice && !majorChoice.chosen;
+  if (state.finished && canChooseMajor && !majorChoiceSkipped) {
     return (
       <>
         <MajorChoiceView
           candidates={majorChoice.candidates}
           disabled={pending}
           onChoose={chooseMajor}
+          onSkip={() => setMajorChoiceSkipped(true)}
         />
         <Toast toast={toast} onClose={hideToast} />
       </>
