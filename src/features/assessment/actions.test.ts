@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  chooseMajorAction,
   chooseTrackAction,
   finishTestAction,
   saveAnswerAction,
@@ -61,6 +62,9 @@ describe("다른 탭에서 새 검사를 시작했을 때", () => {
     await expect(chooseTrackAction("mine", "SKILL")).resolves.toEqual({
       status: "replaced",
     });
+    await expect(chooseMajorAction("mine", "ai")).resolves.toEqual({
+      status: "replaced",
+    });
     await expect(finishTestAction("mine", false)).resolves.toBe("replaced");
     expect(fetchMock).not.toHaveBeenCalled();
     expect(cookieStore.get("typem_test")).toBe("other");
@@ -102,6 +106,42 @@ describe("같은 검사를 두 탭에서 풀 때", () => {
       "이동: /results/result",
     );
   });
+});
+
+describe("점수가 비슷한 전공 중에서 고를 때", () => {
+  const candidates = [
+    { majorId: "ai", name: "AI" },
+    { majorId: "iot", name: "IoT" },
+  ];
+  const finished = { ...STATE, finished: true };
+
+  it("고른 전공의 id만 보낸다", async () => {
+    const state = { ...finished, majorChoice: { candidates, chosen: "iot" } };
+    fetchMock.mockResolvedValue(Response.json(state));
+
+    await expect(chooseMajorAction("mine", "iot")).resolves.toEqual({
+      status: "saved",
+      state,
+    });
+    const [url, init] = fetchMock.mock.calls[0] ?? [];
+    expect(url).toBe("http://api.test/api/v1/tests/mine/answers");
+    expect(init?.body).toBe(JSON.stringify({ chosenMajor: "iot" }));
+  });
+
+  it.each(["MAJOR_CHOICE_NOT_ALLOWED", "TEST_ALREADY_COMPLETED"])(
+    "다른 탭이 먼저 진행해서 %s이면 지금 상태를 준다",
+    async (code) => {
+      const state = { ...finished, majorChoice: null };
+      fetchMock
+        .mockResolvedValueOnce(fail(409, code))
+        .mockResolvedValueOnce(Response.json(state));
+
+      await expect(chooseMajorAction("mine", "ai")).resolves.toEqual({
+        status: "synced",
+        state,
+      });
+    },
+  );
 });
 
 describe("답을 저장하지 못했을 때", () => {
