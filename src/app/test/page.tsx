@@ -8,7 +8,11 @@ import { LoadFailed } from "@/components/ui/load-failed";
 import { TestRunner } from "@/features/assessment/test-runner";
 import { TestSkeleton, WaitingView } from "@/features/assessment/waiting-view";
 
-export const metadata: Metadata = { title: "검사" };
+export const metadata: Metadata = {
+  title: "검사",
+  // 열면 바로 새 검사가 시작되므로 검색에서는 메인으로 들어오게 한다.
+  robots: { index: false },
+};
 
 export default function TestPage({ searchParams }: PageProps<"/test">) {
   return (

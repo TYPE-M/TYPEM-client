@@ -12,7 +12,11 @@ type Props = PageProps<"/majors/[majorId]">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { majorId } = await params;
   const major = await loadMajor(majorId);
-  return { title: major && major !== "failed" ? getFullName(major) : "전공" };
+  if (!major || major === "failed") return { title: "전공" };
+  return {
+    title: getFullName(major),
+    description: major.description ?? undefined,
+  };
 }
 
 export default function MajorPage({ params }: Props) {

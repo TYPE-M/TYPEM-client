@@ -11,7 +11,11 @@ import { MyRoadmaps } from "@/features/roadmap/my-roadmaps";
 import { getViewer } from "@/lib/auth/viewer";
 import { ROUTES } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "마이페이지" };
+export const metadata: Metadata = {
+  title: "마이페이지",
+  // 로그인한 사람마다 내용이 다르다.
+  robots: { index: false },
+};
 
 export default function MyPage() {
   return (

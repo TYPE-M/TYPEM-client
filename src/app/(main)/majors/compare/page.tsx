@@ -13,7 +13,11 @@ import { getLastResult } from "@/features/results/last-result";
 import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "전공 비교" };
+export const metadata: Metadata = {
+  title: "전공 비교",
+  description:
+    "두 전공이 하는 일, 핵심 기술, 만드는 것을 나란히 비교해 보세요.",
+};
 
 type Props = PageProps<"/majors/compare">;
 

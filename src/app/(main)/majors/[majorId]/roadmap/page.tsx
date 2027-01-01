@@ -21,9 +21,11 @@ type Props = PageProps<"/majors/[majorId]/roadmap">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { majorId } = await params;
   const major = await loadMajor(majorId);
+  if (!major || major === "failed") return { title: "로드맵" };
+  const name = getFullName(major);
   return {
-    title:
-      major && major !== "failed" ? `${getFullName(major)} 로드맵` : "로드맵",
+    title: `${name} 로드맵`,
+    description: `${name} 전공을 단계별로 공부하는 순서와 추천 자료를 볼 수 있어요.`,
   };
 }
 
