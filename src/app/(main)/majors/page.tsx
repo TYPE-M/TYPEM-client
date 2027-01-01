@@ -7,6 +7,7 @@ import { TAB_LIST, tabStyles } from "@/components/ui/tab-styles";
 import { findFit, putRecommendedFirst } from "@/features/majors/fit";
 import { loadMajorDetails } from "@/features/majors/load-majors";
 import { MajorCard } from "@/features/majors/major-card";
+import { MajorCardsSkeleton } from "@/features/majors/major-skeletons";
 import { TRACK_NAMES, TRACKS } from "@/features/majors/tracks";
 import { getLastResult } from "@/features/results/last-result";
 import type { Track } from "@/lib/api/types";
@@ -20,7 +21,7 @@ export default function MajorsPage({ searchParams }: PageProps<"/majors">) {
       <Suspense fallback={<MajorsHeader track="GENERAL" />}>
         <CurrentHeader searchParams={searchParams} />
       </Suspense>
-      <Suspense fallback={<div className="min-h-dvh" />}>
+      <Suspense fallback={<MajorCardsSkeleton count={6} />}>
         <MajorCards searchParams={searchParams} />
       </Suspense>
     </div>
