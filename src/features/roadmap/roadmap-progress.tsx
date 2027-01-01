@@ -1,3 +1,5 @@
+import { Bar } from "@/components/ui/bar";
+
 export function RoadmapProgress({
   name,
   doneCount,
@@ -15,16 +17,7 @@ export function RoadmapProgress({
           {doneCount} / {totalCount}
         </span>
       </p>
-      {/* 숫자는 위에 글자로도 나오므로 막대는 꾸밈으로만 쓴다. */}
-      <div
-        aria-hidden
-        className="h-3 overflow-hidden rounded-full bg-track shadow-inset"
-      >
-        <div
-          className="h-full rounded-full bg-brand transition-[width] duration-300 motion-reduce:transition-none"
-          style={{ width: `${(doneCount / totalCount) * 100}%` }}
-        />
-      </div>
+      <Bar percent={(doneCount / totalCount) * 100} />
     </div>
   );
 }

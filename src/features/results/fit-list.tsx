@@ -1,3 +1,4 @@
+import { Bar } from "@/components/ui/bar";
 import { getFullName } from "@/features/majors/major-name";
 import { UnbrokenName } from "@/features/majors/major-title";
 import type { TestResult } from "@/lib/api/types";
@@ -27,17 +28,7 @@ export function FitList({
   );
 }
 
-/** 숫자는 옆에 글자로도 나오므로 막대는 꾸밈으로만 쓴다. */
+/** 순위마다 색이 다른 적합도 막대 */
 export function FitBar({ rank, percent }: { rank: number; percent: number }) {
-  return (
-    <div
-      aria-hidden
-      className="h-3 overflow-hidden rounded-full bg-track shadow-inset"
-    >
-      <div
-        className={`h-full rounded-full ${RANK_COLORS[rank - 1] ?? "bg-rank-3"}`}
-        style={{ width: `${percent}%` }}
-      />
-    </div>
-  );
+  return <Bar percent={percent} color={RANK_COLORS[rank - 1] ?? "bg-rank-3"} />;
 }

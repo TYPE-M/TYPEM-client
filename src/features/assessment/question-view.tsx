@@ -1,4 +1,5 @@
 import { StepBadge } from "@/components/ui/badge";
+import { Bar } from "@/components/ui/bar";
 import { Icon } from "@/components/ui/icon";
 import type { AnswerValue, TestPhase } from "@/lib/api/types";
 
@@ -97,12 +98,9 @@ function Progress({ answered, total }: { answered: number; total: number }) {
         aria-valuenow={answered}
         aria-valuemin={0}
         aria-valuemax={total}
-        className="h-3 w-full rounded-full bg-track shadow-inset"
+        className="w-full"
       >
-        <div
-          className="h-full rounded-full bg-brand transition-[width] duration-300 motion-reduce:transition-none"
-          style={{ width: `${(answered / total) * 100}%` }}
-        />
+        <Bar percent={(answered / total) * 100} />
       </div>
     </div>
   );
