@@ -28,3 +28,16 @@ export function MajorCardsSkeleton({ count }: { count: number }) {
     </Skeleton>
   );
 }
+
+/** 전공 선택 칸 두 개와 비교표 자리 */
+export function CompareSkeleton() {
+  return (
+    <Skeleton label={LABEL} className="flex flex-col gap-8">
+      <div className="grid gap-6 sm:grid-cols-2">
+        <SkeletonBox className="h-21" />
+        <SkeletonBox className="h-21" />
+      </div>
+      <SkeletonBox className="h-120" />
+    </Skeleton>
+  );
+}
