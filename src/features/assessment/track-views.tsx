@@ -9,6 +9,7 @@ import {
   TRACKS,
 } from "@/features/majors/tracks";
 import type { Track } from "@/lib/api/types";
+import { ChoiceView } from "./choice-view";
 
 /** 성향 분석이 끝나고 세부 분석으로 넘어가기 전 화면 */
 export function TrackResult({
@@ -57,16 +58,11 @@ export function TrackChoice({
   onChoose: (track: Track) => void;
 }) {
   return (
-    <div className="flex w-full flex-col items-center gap-9">
-      <StepBadge>성향 분석 완료</StepBadge>
-      <div className="flex flex-col items-center gap-3 text-center">
-        <h1 className="text-heading-2 text-balance sm:text-heading-1">
-          두 타입의 점수가 같아요
-        </h1>
-        <p className="text-body-s text-body sm:text-body-l">
-          더 끌리는 타입을 직접 골라주세요.
-        </p>
-      </div>
+    <ChoiceView
+      step="성향 분석 완료"
+      title="두 타입의 점수가 같아요"
+      description="더 끌리는 타입을 직접 골라주세요."
+    >
       <div className="grid w-full max-w-225 gap-4 md:grid-cols-2">
         {TRACKS.map((track) => (
           <button
@@ -87,6 +83,6 @@ export function TrackChoice({
           </button>
         ))}
       </div>
-    </div>
+    </ChoiceView>
   );
 }
