@@ -28,6 +28,14 @@ export function chooseTrack(testId: string, track: Track): Promise<TestState> {
   return post(`${testPath(testId)}/answers`, { chosenType: track });
 }
 
+/** 점수가 비슷한 전공 중에서 고른다. 결과가 나오기 전에는 다시 고를 수 있다. */
+export function chooseMajor(
+  testId: string,
+  majorId: string,
+): Promise<TestState> {
+  return post(`${testPath(testId)}/answers`, { chosenMajor: majorId });
+}
+
 /** 여러 번 불러도 같은 결과를 준다. access 토큰을 보내면 내 결과로 저장된다. AI가 이유를 써서 오래 걸린다. */
 export function completeTest(
   testId: string,
