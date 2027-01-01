@@ -51,7 +51,7 @@ async function Compare({ searchParams }: Pick<Props, "searchParams">) {
         majors={majors}
         selected={[first.majorId, second.majorId]}
       />
-      <CompareTable majors={[first, second]} />
+      <CompareTable majors={[first, second]} lastResult={lastResult} />
       <div className="flex flex-wrap justify-end gap-3">
         <RoadmapLink major={second} variant="secondary" />
         <RoadmapLink major={first} variant="primary" />

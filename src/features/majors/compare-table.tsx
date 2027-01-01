@@ -1,14 +1,23 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { CARD } from "@/components/ui/card";
-import type { MajorDetail } from "@/lib/api/types";
+import type { MajorDetail, TestResult } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
+import { findFit } from "./fit";
 import { MAJOR_CONCEPTS } from "./major-concepts";
 import { MAJOR_MAKES } from "./major-makes";
 
 type Majors = [MajorDetail, MajorDetail];
 
-export function CompareTable({ majors }: { majors: Majors }) {
+export function CompareTable({
+  majors,
+  lastResult,
+}: {
+  majors: Majors;
+  /** 마지막 검사 결과. 없으면 적합도를 보여주지 않는다. */
+  lastResult: TestResult | null;
+}) {
+  const fits = majors.map(({ majorId }) => findFit(lastResult, majorId));
   return (
     <section aria-label="비교 결과" className={`${CARD} p-6 sm:p-8`}>
       {/* 좁은 화면에서 제목 칸을 윗줄로 올리려고 grid를 쓴다. grid는 표의 의미를 없애서 role을 직접 적는다. */}
@@ -29,6 +38,17 @@ export function CompareTable({ majors }: { majors: Majors }) {
             </span>
           ))}
         </div>
+        {/* 둘 다 점수가 없으면 빈 줄이 되어서 넣지 않는다. */}
+        {fits.some((fit) => fit) && (
+          <CompareRow
+            title="내 적합도"
+            majors={majors}
+            render={(major) => {
+              const fit = fits[majors.indexOf(major)];
+              return fit && `${fit.percent}% (${fit.rank}순위)`;
+            }}
+          />
+        )}
         <CompareRow
           title="하는 일"
           majors={majors}
