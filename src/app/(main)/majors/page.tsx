@@ -13,7 +13,11 @@ import { getLastResult } from "@/features/results/last-result";
 import type { Track } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "전체 전공" };
+export const metadata: Metadata = {
+  title: "전체 전공",
+  description:
+    "광주소프트웨어마이스터고의 일반 전공과 기능반을 한눈에 살펴보세요.",
+};
 
 export default function MajorsPage({ searchParams }: PageProps<"/majors">) {
   return (
