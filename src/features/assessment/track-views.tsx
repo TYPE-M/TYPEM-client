@@ -9,7 +9,7 @@ import {
   TRACKS,
 } from "@/features/majors/tracks";
 import type { Track } from "@/lib/api/types";
-import { ChoiceView } from "./choice-view";
+import { ChoiceCard, ChoiceView } from "./choice-view";
 
 /** 성향 분석이 끝나고 세부 분석으로 넘어가기 전 화면 */
 export function TrackResult({
@@ -65,22 +65,18 @@ export function TrackChoice({
     >
       <div className="grid w-full max-w-225 gap-4 md:grid-cols-2">
         {TRACKS.map((track) => (
-          <button
+          <ChoiceCard
             key={track}
-            type="button"
+            title={TRACK_NAMES[track]}
             disabled={disabled}
-            onClick={() => onChoose(track)}
-            className={`${CARD} flex flex-col gap-4 p-6 text-left transition-colors enabled:hover:border-brand sm:p-8`}
+            onChoose={() => onChoose(track)}
           >
-            <span className="text-heading-3">{TRACK_NAMES[track]}</span>
-            <span className="text-body-s text-body">
-              {TRACK_DESCRIPTIONS[track].map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </span>
-          </button>
+            {TRACK_DESCRIPTIONS[track].map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </ChoiceCard>
         ))}
       </div>
     </ChoiceView>

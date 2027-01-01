@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { StepBadge } from "@/components/ui/badge";
+import { CARD } from "@/components/ui/card";
 
 /** 점수만으로 정하지 못했을 때 카드에서 직접 고르는 화면 */
 export function ChoiceView({
@@ -25,5 +26,30 @@ export function ChoiceView({
       </div>
       {children}
     </div>
+  );
+}
+
+/** 누르면 바로 고르는 카드 */
+export function ChoiceCard({
+  title,
+  disabled,
+  onChoose,
+  children,
+}: {
+  title: string;
+  disabled: boolean;
+  onChoose: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onChoose}
+      className={`${CARD} flex flex-col gap-4 p-6 text-left transition-colors enabled:hover:border-brand sm:p-8`}
+    >
+      <span className="text-heading-3">{title}</span>
+      <span className="text-body-s text-body">{children}</span>
+    </button>
   );
 }
