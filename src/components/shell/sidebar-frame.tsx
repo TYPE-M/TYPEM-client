@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/app/logo.svg";
@@ -11,11 +11,21 @@ import { useHistoryMove } from "@/lib/use-history-move";
 /** 넓은 화면에서는 항상 보이고, 좁은 화면에서는 메뉴 버튼으로 창 전체에 펼친다. */
 export function SidebarFrame({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   // 메뉴의 링크를 누르지 않고 뒤로 가도 이동한 화면이 보이게 한다.
   useHistoryMove(() => setOpen(false));
 
+  function closeOnEscape(event: KeyboardEvent) {
+    // 메뉴에서 연 창이 있으면 Esc는 그 창만 닫는다.
+    const inDialog = (event.target as Element).closest("dialog");
+    if (!open || event.key !== "Escape" || inDialog) return;
+    setOpen(false);
+    buttonRef.current?.focus();
+  }
+
   return (
     <aside
+      onKeyDown={closeOnEscape}
       className={`${open ? "max-lg:absolute max-lg:inset-3 max-lg:-m-px max-lg:p-px" : ""} relative z-10 flex min-h-0 flex-col bg-surface lg:w-80 lg:shrink-0`}
     >
       <div className="flex items-center justify-between px-3 py-2 lg:hidden">
@@ -23,6 +33,7 @@ export function SidebarFrame({ children }: { children: ReactNode }) {
           TYPE:M
         </Link>
         <button
+          ref={buttonRef}
           type="button"
           aria-expanded={open}
           aria-controls="sidebar"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
+import { findNextTab } from "./tab-keys";
 import { TAB_LIST, tabStyles } from "./tab-styles";
 
 export function Tabs({
@@ -14,10 +15,9 @@ export function Tabs({
   const [selected, setSelected] = useState(0);
 
   function moveFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
+    const next = findNextTab(event.key, index, tabs.length);
+    if (next === null) return;
     event.preventDefault();
-    const next = (index + step + tabs.length) % tabs.length;
     setSelected(next);
     document.getElementById(`${id}-tab-${next}`)?.focus();
   }
