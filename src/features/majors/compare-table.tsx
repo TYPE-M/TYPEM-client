@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CARD } from "@/components/ui/card";
 import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
+import { MAJOR_CONCEPTS } from "./major-concepts";
 import { MAJOR_MAKES } from "./major-makes";
 
 type Majors = [MajorDetail, MajorDetail];
@@ -42,6 +43,13 @@ export function CompareTable({ majors }: { majors: Majors }) {
           title="이런 걸 만들어요"
           majors={majors}
           render={(major) => MAJOR_MAKES[major.majorId]}
+        />
+        <CompareRow
+          title="핵심 개념"
+          majors={majors}
+          render={(major) =>
+            MAJOR_CONCEPTS[major.majorId]?.map(({ name }) => name).join(", ")
+          }
         />
       </div>
     </section>
