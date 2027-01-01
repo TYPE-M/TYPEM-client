@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect, RedirectType } from "next/navigation";
 import { ApiError } from "@/lib/api/client";
 import {
+  chooseMajor,
   chooseTrack,
   completeTest,
   getTest,
@@ -59,6 +60,13 @@ export async function chooseTrackAction(
   track: Track,
 ): Promise<SaveOutcome> {
   return updateTest(testId, () => chooseTrack(testId, track));
+}
+
+export async function chooseMajorAction(
+  testId: string,
+  majorId: string,
+): Promise<SaveOutcome> {
+  return updateTest(testId, () => chooseMajor(testId, majorId));
 }
 
 /** 성공하면 결과 화면으로 이동하고, 실패했을 때만 이유를 준다. */
