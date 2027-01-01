@@ -47,6 +47,16 @@ export type TestState = {
   /** 동점이고 아직 고르지 않았으면 type이 null이다. */
   typeResult?: { type: Track | null; tie: boolean } | null;
   finished?: boolean;
+  /** 세부 분석이 끝났는데 점수가 비슷한 전공이 있을 때만 준다. */
+  majorChoice?: MajorChoice | null;
+};
+
+/** 점수가 비슷해서 직접 고를 수 있는 전공 */
+export type MajorChoice = {
+  /** 점수가 높은 순서 */
+  candidates: { majorId: string; name: string }[];
+  /** 고른 전공의 id. 아직 고르지 않았으면 null이다. */
+  chosen: string | null;
 };
 
 export type TopMajor = { majorId: string; name: string; fit: number };

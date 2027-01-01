@@ -17,10 +17,7 @@ export function ResumeCard({ state }: { state: TestState }) {
         </p>
         <div className="flex flex-col gap-1">
           <h2 className="text-title-m">진행하던 검사가 있어요</h2>
-          <p className="text-body-s text-body">
-            {state.question && `${progress.current + 1}번 문항부터 `}이어서 풀
-            수 있어요.
-          </p>
+          <p className="text-body-s text-body">{getNextStep(state)}</p>
         </div>
       </div>
       <div className="flex gap-2 sm:gap-3">
@@ -35,4 +32,14 @@ export function ResumeCard({ state }: { state: TestState }) {
       </div>
     </section>
   );
+}
+
+function getNextStep({ question, progress, majorChoice }: TestState): string {
+  if (question) {
+    return `${progress.answered + 1}번 문항부터 이어서 풀 수 있어요.`;
+  }
+  if (majorChoice && !majorChoice.chosen) {
+    return "점수가 비슷한 전공 중에서 고르면 결과가 나와요.";
+  }
+  return "이어서 풀 수 있어요.";
 }

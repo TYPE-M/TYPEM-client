@@ -9,6 +9,7 @@ import {
 import { Toast, useToast, type ToastMessage } from "@/components/ui/toast";
 import type { AnswerValue, TestState, Track } from "@/lib/api/types";
 import {
+  chooseMajorAction,
   chooseTrackAction,
   finishTestAction,
   saveAnswerAction,
@@ -28,6 +29,7 @@ import {
   setHistory,
   subscribeHistory,
 } from "./history-store";
+import { MajorChoiceView } from "./major-choice";
 import { getProgress } from "./progress";
 import { QuestionView } from "./question-view";
 import { TrackChoice, TrackResult } from "./track-views";
@@ -65,6 +67,8 @@ export function TestRunner({
   const [revisited, setRevisited] = useState<AnsweredQuestion | null>(null);
   const [sentAnswer, setSentAnswer] = useState<AnswerValue | null>(null);
   const [trackResultSeen, setTrackResultSeen] = useState(false);
+  /** 비슷한 전공이 있어도 고르지 않고 점수 순서대로 결과를 보기로 했는지 */
+  const [majorChoiceSkipped, setMajorChoiceSkipped] = useState(false);
   const { toast, showToast, hideToast } = useToast();
   /** 이 탭에서 검사를 더 진행할 수 없는 이유 */
   const [ended, setEnded] = useState<EndReason | null>(null);
@@ -78,7 +82,7 @@ export function TestRunner({
     if (refusal !== "failed") setEnded(refusal);
   }, [testId]);
 
-  const { phase, progress, question, typeResult } = state;
+  const { phase, progress, question, typeResult, majorChoice } = state;
   const number = revisited?.number ?? progress.answered + 1;
   const previous = findPrevious(history, phase, number);
 
@@ -116,6 +120,14 @@ export function TestRunner({
     );
   }
 
+  function chooseMajor(majorId: string) {
+    send(
+      () => chooseMajorAction(testId, majorId),
+      // 고른 전공이 상태에 담겨 와서 바로 결과를 만든다.
+      () => {},
+    );
+  }
+
   function send(
     action: () => Promise<SaveOutcome>,
     onSaved: (next: TestState) => void,
@@ -150,6 +162,20 @@ export function TestRunner({
   }
 
   if (ended) return <EndedView reason={ended} />;
+  const canChooseMajor = majorChoice && !majorChoice.chosen;
+  if (state.finished && canChooseMajor && !majorChoiceSkipped) {
+    return (
+      <>
+        <MajorChoiceView
+          candidates={majorChoice.candidates}
+          disabled={pending}
+          onChoose={chooseMajor}
+          onSkip={() => setMajorChoiceSkipped(true)}
+        />
+        <Toast toast={toast} onClose={hideToast} />
+      </>
+    );
+  }
   if (state.finished) {
     return (
       <WaitingView
