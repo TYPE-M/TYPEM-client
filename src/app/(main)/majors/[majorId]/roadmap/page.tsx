@@ -13,6 +13,7 @@ import {
 } from "@/features/roadmap/load-roadmap";
 import { MAJOR_NOTICES } from "@/features/roadmap/major-notices";
 import { RoadmapChecklist } from "@/features/roadmap/roadmap-checklist";
+import { RoadmapSkeleton } from "@/features/roadmap/roadmap-skeleton";
 import { ROUTES } from "@/lib/routes";
 
 type Props = PageProps<"/majors/[majorId]/roadmap">;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function RoadmapPage({ params }: Props) {
   return (
-    <Suspense fallback={<div className="min-h-dvh" />}>
+    <Suspense fallback={<RoadmapSkeleton />}>
       <RoadmapContent params={params} />
     </Suspense>
   );

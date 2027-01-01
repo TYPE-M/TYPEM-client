@@ -8,6 +8,7 @@ import { CompareSelects } from "@/features/majors/compare-selects";
 import { CompareTable } from "@/features/majors/compare-table";
 import { pickPair } from "@/features/majors/fit";
 import { loadMajorsByIds, loadMajors } from "@/features/majors/load-majors";
+import { CompareSkeleton } from "@/features/majors/major-skeletons";
 import { getLastResult } from "@/features/results/last-result";
 import type { MajorDetail } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
@@ -25,7 +26,7 @@ export default function ComparePage({ searchParams }: Props) {
           다른 전공들도 확인하며 관심 있는 전공을 찾아보세요.
         </p>
       </header>
-      <Suspense fallback={<div className="min-h-dvh" />}>
+      <Suspense fallback={<CompareSkeleton />}>
         <Compare searchParams={searchParams} />
       </Suspense>
     </div>

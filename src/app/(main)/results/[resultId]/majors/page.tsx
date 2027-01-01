@@ -8,6 +8,7 @@ import { LoadFailed } from "@/components/ui/load-failed";
 import { findFit } from "@/features/majors/fit";
 import { loadMajorsByIds } from "@/features/majors/load-majors";
 import { MajorCard } from "@/features/majors/major-card";
+import { MajorCardsSkeleton } from "@/features/majors/major-skeletons";
 import { FitList } from "@/features/results/fit-list";
 import { loadResult } from "@/features/results/load-result";
 
@@ -21,7 +22,7 @@ type Props = PageProps<"/results/[resultId]/majors">;
 
 export default function ResultMajorsPage({ params }: Props) {
   return (
-    <Suspense fallback={<div className="min-h-dvh" />}>
+    <Suspense fallback={<MajorCardsSkeleton count={3} />}>
       <ResultMajors params={params} />
     </Suspense>
   );

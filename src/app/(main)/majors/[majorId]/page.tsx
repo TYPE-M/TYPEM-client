@@ -5,6 +5,7 @@ import { LoadFailed } from "@/components/ui/load-failed";
 import { MajorDetailView } from "@/features/majors/major-detail-view";
 import { loadMajor } from "@/features/majors/load-majors";
 import { getFullName } from "@/features/majors/major-name";
+import { MajorDetailSkeleton } from "@/features/majors/major-skeletons";
 
 type Props = PageProps<"/majors/[majorId]">;
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function MajorPage({ params }: Props) {
   return (
-    <Suspense fallback={<div className="min-h-dvh" />}>
+    <Suspense fallback={<MajorDetailSkeleton />}>
       <Major params={params} />
     </Suspense>
   );

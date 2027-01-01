@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { buttonStyles } from "@/components/ui/button";
 import { LoadFailed } from "@/components/ui/load-failed";
+import { Skeleton, SkeletonBox } from "@/components/ui/skeleton";
 import { logoutAction } from "@/features/auth/actions";
 import { MyResults } from "@/features/results/my-results";
 import { loadMyRoadmaps } from "@/features/roadmap/load-roadmap";
@@ -50,10 +51,8 @@ async function Roadmaps() {
 
 function ResultsSkeleton() {
   return (
-    <div
-      role="status"
-      aria-label="검사 결과를 불러오는 중"
-      className="h-81.25 animate-pulse rounded-lg bg-disabled motion-reduce:animate-none"
-    />
+    <Skeleton label="검사 결과를 불러오는 중" className="h-81.25">
+      <SkeletonBox className="h-full" />
+    </Skeleton>
   );
 }
