@@ -1,15 +1,13 @@
+import { Skeleton, SkeletonBox } from "@/components/ui/skeleton";
+
 export function ResultSkeleton() {
   return (
-    <div
-      role="status"
-      aria-label="결과를 불러오는 중"
-      className="flex animate-pulse flex-col gap-8 motion-reduce:animate-none"
-    >
-      <div className="h-100 rounded-lg bg-disabled" />
+    <Skeleton label="결과를 불러오는 중" className="flex flex-col gap-8">
+      <SkeletonBox className="h-100" />
       <div className="grid gap-6 xl:grid-cols-2">
-        <div className="h-84.5 rounded-lg bg-disabled" />
-        <div className="h-84.5 rounded-lg bg-disabled" />
+        <SkeletonBox className="h-84.5" />
+        <SkeletonBox className="h-84.5" />
       </div>
-    </div>
+    </Skeleton>
   );
 }
