@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { Count } from "@/components/ui/tag";
 import type { MajorSummary, Track } from "@/lib/api/types";
-import { ROUTES } from "@/lib/routes";
 import { loadMajors } from "./load-majors";
+import { TrackDetails } from "./track-details";
 import { TRACK_NAMES } from "./tracks";
+import { AllMajorsLink, MajorTreeLink } from "./tree-link";
 
 export async function MajorTree() {
   const majors = await loadMajors();
@@ -53,7 +53,10 @@ function TrackFolder({
 }) {
   const trackMajors = majors.filter((major) => major.track === track);
   return (
-    <details open={defaultOpen}>
+    <TrackDetails
+      majorIds={trackMajors.map(({ majorId }) => majorId)}
+      defaultOpen={defaultOpen}
+    >
       <summary className="flex cursor-pointer list-none items-center gap-2.5 rounded-sm px-2.5 py-1.5 hover:bg-subtle">
         <Icon name="folder" size={20} />
         <span className="flex-1">{TRACK_NAMES[track]}</span>
@@ -61,25 +64,14 @@ function TrackFolder({
       </summary>
       <ul className="mt-0.5 flex flex-col gap-0.5">
         {trackMajors.map((major) => (
-          <TreeLink key={major.majorId} href={ROUTES.major(major.majorId)}>
-            {major.name}
-          </TreeLink>
+          <MajorTreeLink
+            key={major.majorId}
+            majorId={major.majorId}
+            name={major.name}
+          />
         ))}
-        <TreeLink href={ROUTES.majors(track)}>전체 전공 보기</TreeLink>
+        <AllMajorsLink track={track} />
       </ul>
-    </details>
-  );
-}
-
-function TreeLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <li>
-      <Link
-        href={href}
-        className="block rounded-sm py-1.5 pr-2.5 pl-10 text-body hover:bg-subtle"
-      >
-        {children}
-      </Link>
-    </li>
+    </TrackDetails>
   );
 }
