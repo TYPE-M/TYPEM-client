@@ -2,10 +2,9 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { Count } from "@/components/ui/tag";
 import type { MajorSummary, Track } from "@/lib/api/types";
-import { ROUTES } from "@/lib/routes";
 import { loadMajors } from "./load-majors";
 import { TRACK_NAMES } from "./tracks";
-import { TreeLink } from "./tree-link";
+import { AllMajorsLink, MajorTreeLink } from "./tree-link";
 
 export async function MajorTree() {
   const majors = await loadMajors();
@@ -61,11 +60,13 @@ function TrackFolder({
       </summary>
       <ul className="mt-0.5 flex flex-col gap-0.5">
         {trackMajors.map((major) => (
-          <TreeLink key={major.majorId} href={ROUTES.major(major.majorId)}>
-            {major.name}
-          </TreeLink>
+          <MajorTreeLink
+            key={major.majorId}
+            majorId={major.majorId}
+            name={major.name}
+          />
         ))}
-        <TreeLink href={ROUTES.majors(track)}>전체 전공 보기</TreeLink>
+        <AllMajorsLink track={track} />
       </ul>
     </details>
   );
