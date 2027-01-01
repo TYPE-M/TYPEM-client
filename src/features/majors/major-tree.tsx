@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { Count } from "@/components/ui/tag";
 import type { MajorSummary, Track } from "@/lib/api/types";
 import { ROUTES } from "@/lib/routes";
 import { loadMajors } from "./load-majors";
 import { TRACK_NAMES } from "./tracks";
+import { TreeLink } from "./tree-link";
 
 export async function MajorTree() {
   const majors = await loadMajors();
@@ -68,18 +68,5 @@ function TrackFolder({
         <TreeLink href={ROUTES.majors(track)}>전체 전공 보기</TreeLink>
       </ul>
     </details>
-  );
-}
-
-function TreeLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <li>
-      <Link
-        href={href}
-        className="block rounded-sm py-1.5 pr-2.5 pl-10 text-body hover:bg-subtle"
-      >
-        {children}
-      </Link>
-    </li>
   );
 }
