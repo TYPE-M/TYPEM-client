@@ -47,7 +47,8 @@ function TreeLink({
       <Link
         href={href}
         aria-current={selected ? "page" : undefined}
-        className={`block rounded-sm py-1.5 pr-2.5 pl-10 ${
+        // 사이드바 아래에 고정된 프로필에 가려지지 않는 곳까지 스크롤한다.
+        className={`block scroll-mb-28 rounded-sm py-1.5 pr-2.5 pl-10 ${
           selected
             ? "bg-menu-selected font-medium text-brand"
             : "text-body hover:bg-subtle"

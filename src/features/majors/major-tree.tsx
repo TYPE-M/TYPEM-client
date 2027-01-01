@@ -3,6 +3,7 @@ import { Icon } from "@/components/ui/icon";
 import { Count } from "@/components/ui/tag";
 import type { MajorSummary, Track } from "@/lib/api/types";
 import { loadMajors } from "./load-majors";
+import { TrackDetails } from "./track-details";
 import { TRACK_NAMES } from "./tracks";
 import { AllMajorsLink, MajorTreeLink } from "./tree-link";
 
@@ -52,7 +53,10 @@ function TrackFolder({
 }) {
   const trackMajors = majors.filter((major) => major.track === track);
   return (
-    <details open={defaultOpen}>
+    <TrackDetails
+      majorIds={trackMajors.map(({ majorId }) => majorId)}
+      defaultOpen={defaultOpen}
+    >
       <summary className="flex cursor-pointer list-none items-center gap-2.5 rounded-sm px-2.5 py-1.5 hover:bg-subtle">
         <Icon name="folder" size={20} />
         <span className="flex-1">{TRACK_NAMES[track]}</span>
@@ -68,6 +72,6 @@ function TrackFolder({
         ))}
         <AllMajorsLink track={track} />
       </ul>
-    </details>
+    </TrackDetails>
   );
 }
