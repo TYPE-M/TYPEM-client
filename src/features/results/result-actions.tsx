@@ -8,6 +8,7 @@ import { Toast, useToast } from "@/components/ui/toast";
 import { REPEATED_PARAM, ROUTES } from "@/lib/routes";
 import { RESULT_TOASTS } from "./result-toasts";
 import { saveImage } from "./save-image";
+import { shareLink } from "./share-link";
 
 export function ResultActions({
   resultId,
@@ -29,14 +30,12 @@ export function ResultActions({
   }, [repeated, pathname]);
 
   async function share() {
-    try {
-      await navigator.clipboard.writeText(
-        window.location.origin + ROUTES.share(resultId),
-      );
-      showToast(RESULT_TOASTS.copied);
-    } catch {
-      showToast(RESULT_TOASTS.copyFailed);
-    }
+    const outcome = await shareLink(
+      window.location.origin + ROUTES.share(resultId),
+      `TYPE:M 추천 전공: ${majorName}`,
+    );
+    if (outcome === "copied") showToast(RESULT_TOASTS.copied);
+    if (outcome === "failed") showToast(RESULT_TOASTS.copyFailed);
   }
 
   async function save() {
